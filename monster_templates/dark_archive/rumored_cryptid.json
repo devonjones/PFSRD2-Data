@@ -94,29 +94,171 @@
         "change_category": "traits",
         "effects": [
           {
-            "name": "Rare",
-            "operation": "remove_item",
+            "operation": "replace",
+            "target": "$.creature_type.traits[?(@.name=='Uncommon')]",
+            "value": {
+              "alternate_link": {
+                "alternate_type": "legacy",
+                "aonid": 137,
+                "game-obj": "Traits",
+                "type": "alternate_link"
+              },
+              "classes": [
+                "rarity"
+              ],
+              "edition": "remastered",
+              "game-id": "e4b0e4f5f4b3d4cad3bea67ec077e297",
+              "game-obj": "Traits",
+              "links": [
+                {
+                  "alt": "Recall Knowledge",
+                  "aonid": 26,
+                  "game-obj": "Actions",
+                  "name": "Recall Knowledge",
+                  "type": "link"
+                }
+              ],
+              "name": "Rare",
+              "sources": [
+                {
+                  "errata": {
+                    "alt": "2.0",
+                    "aonid": 216,
+                    "game-obj": "Sources",
+                    "name": "2.0",
+                    "type": "link"
+                  },
+                  "link": {
+                    "alt": "Player Core pg. 11",
+                    "aonid": 216,
+                    "game-obj": "Sources",
+                    "name": "Player Core pg. 11",
+                    "type": "link"
+                  },
+                  "name": "Player Core",
+                  "page": 11,
+                  "type": "source"
+                }
+              ],
+              "text": "This rarity indicates that a rules element is very difficult to find in the game world. A rare feat, spell, item or the like is available to players only if the GM decides to include it in the game, typically through discovery during play. Creatures with this trait are rare. They typically can't be summoned. The DC of Recall Knowledge checks related to these creatures is increased by 5.",
+              "type": "trait"
+            }
+          },
+          {
+            "conditional": "$.creature_type.traits[?(@.name=='Uncommon')] == null && $.creature_type.traits[?(@.name=='Rare')] == null && $.creature_type.traits[?(@.name=='Unique')] == null",
+            "item": {
+              "alternate_link": {
+                "alternate_type": "legacy",
+                "aonid": 137,
+                "game-obj": "Traits",
+                "type": "alternate_link"
+              },
+              "classes": [
+                "rarity"
+              ],
+              "edition": "remastered",
+              "game-id": "e4b0e4f5f4b3d4cad3bea67ec077e297",
+              "game-obj": "Traits",
+              "links": [
+                {
+                  "alt": "Recall Knowledge",
+                  "aonid": 26,
+                  "game-obj": "Actions",
+                  "name": "Recall Knowledge",
+                  "type": "link"
+                }
+              ],
+              "name": "Rare",
+              "sources": [
+                {
+                  "errata": {
+                    "alt": "2.0",
+                    "aonid": 216,
+                    "game-obj": "Sources",
+                    "name": "2.0",
+                    "type": "link"
+                  },
+                  "link": {
+                    "alt": "Player Core pg. 11",
+                    "aonid": 216,
+                    "game-obj": "Sources",
+                    "name": "Player Core pg. 11",
+                    "type": "link"
+                  },
+                  "name": "Player Core",
+                  "page": 11,
+                  "type": "source"
+                }
+              ],
+              "text": "This rarity indicates that a rules element is very difficult to find in the game world. A rare feat, spell, item or the like is available to players only if the GM decides to include it in the game, typically through discovery during play. Creatures with this trait are rare. They typically can't be summoned. The DC of Recall Knowledge checks related to these creatures is increased by 5.",
+              "type": "trait"
+            },
+            "operation": "add_item",
             "target": "$.creature_type.traits"
           },
           {
-            "name": "Animal",
-            "operation": "remove_item",
+            "conditional": "$.creature_type.traits[?(@.name=='Rare')] != null",
+            "operation": "replace",
+            "target": "$.creature_type.rarity",
+            "value": "Rare"
+          },
+          {
+            "conditional": "$.creature_type.creature_types[?(@=='Animal')] != null",
+            "name": "Beast",
+            "operation": "add_item",
             "target": "$.creature_type.creature_types"
           },
           {
+            "conditional": "$.creature_type.creature_types[?(@=='Animal')] != null",
+            "item": {
+              "alternate_link": {
+                "alternate_type": "legacy",
+                "aonid": 20,
+                "game-obj": "Traits",
+                "type": "alternate_link"
+              },
+              "edition": "remastered",
+              "game-id": "28f1c378d01673d4b58ae0b8c7d35631",
+              "game-obj": "Traits",
+              "name": "Beast",
+              "sources": [
+                {
+                  "errata": {
+                    "alt": "2.0",
+                    "aonid": 216,
+                    "game-obj": "Sources",
+                    "name": "2.0",
+                    "type": "link"
+                  },
+                  "link": {
+                    "alt": "Player Core pg. 453",
+                    "aonid": 216,
+                    "game-obj": "Sources",
+                    "name": "Player Core pg. 453",
+                    "type": "link"
+                  },
+                  "name": "Player Core",
+                  "page": 453,
+                  "type": "source"
+                }
+              ],
+              "text": "A creature similar to an animal but with an Intelligence modifier of \u20133 or higher is usually a beast. Unlike an animal, a beast might be able to speak and reason.",
+              "type": "trait"
+            },
+            "operation": "add_item",
+            "target": "$.creature_type.traits"
+          },
+          {
+            "conditional": "$.creature_type.creature_types[?(@=='Animal')] != null",
             "name": "Animal",
             "operation": "remove_item",
             "target": "$.creature_type.traits"
           },
           {
-            "name": "Beast",
+            "conditional": "$.creature_type.creature_types[?(@=='Animal')] != null",
+            "name": "Animal",
             "operation": "remove_item",
             "target": "$.creature_type.creature_types"
-          },
-          {
-            "name": "Beast",
-            "operation": "remove_item",
-            "target": "$.creature_type.traits"
           }
         ],
         "links": [
@@ -367,7 +509,7 @@
             "type": "stat_block_section"
           },
           {
-            "ability_category": "special_sense",
+            "ability_category": "interaction",
             "ability_type": "ability",
             "links": [
               {
@@ -435,7 +577,7 @@
             ],
             "operation": "add_items",
             "source": "$.changes[*].abilities[?(@.name=='Burning Eyes')]",
-            "target": "$.defense.automatic_abilities"
+            "target": "$.senses.special_senses"
           },
           {
             "names": [
@@ -443,7 +585,7 @@
             ],
             "operation": "add_items",
             "source": "$.changes[*].abilities[?(@.name=='Creature Obscura')]",
-            "target": "$.defense.automatic_abilities"
+            "target": "$.interaction_abilities"
           },
           {
             "names": [
@@ -459,7 +601,7 @@
             ],
             "operation": "add_items",
             "source": "$.changes[*].abilities[?(@.name=='Obscura Vulnerability')]",
-            "target": "$.defense.automatic_abilities"
+            "target": "$.interaction_abilities"
           },
           {
             "names": [
@@ -485,7 +627,7 @@
       {
         "abilities": [
           {
-            "ability_category": "interaction",
+            "ability_category": "offensive",
             "ability_type": "ability",
             "name": "Hybrid Form",
             "subtype": "ability",
@@ -597,7 +739,7 @@
                   ],
                   "operation": "add_items",
                   "source": "$.changes[*].abilities[?(@.name=='Hybrid Form')]",
-                  "target": "$.defense.automatic_abilities"
+                  "target": "$.offense.offensive_actions"
                 },
                 {
                   "names": [

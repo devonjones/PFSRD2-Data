@@ -35,20 +35,23 @@
     "type": "section"
   },
   "monster_family": {
-    "changes": [
+    "adjustments": [
       {
-        "change_category": "level",
-        "effects": [
-          {
-            "operation": "adjustment",
-            "target": "$.creature_type.level",
-            "value": 2
-          }
-        ],
-        "subtype": "change",
-        "text": "Increase the dragon's level by 2 and change their statistics as follows.",
-        "type": "stat_block_section"
+        "hp_increase": "50",
+        "starting_level": "13-20",
+        "subtype": "adjustment",
+        "type": "stat_block_section",
+        "weakness": "15"
       },
+      {
+        "hp_increase": "90",
+        "starting_level": "21 or greater",
+        "subtype": "adjustment",
+        "type": "stat_block_section",
+        "weakness": "20"
+      }
+    ],
+    "changes": [
       {
         "change_category": "traits",
         "effects": [
@@ -168,13 +171,38 @@
         "change_category": "weaknesses",
         "effects": [
           {
+            "conditional": "$.creature_type.level >= 13 && $.creature_type.level <= 20",
             "item": {
               "name": "good",
               "subtype": "weakness",
-              "type": "stat_block_section"
+              "type": "stat_block_section",
+              "value": 15
             },
             "operation": "add_item",
             "target": "$.defense.hitpoints[*].weaknesses"
+          },
+          {
+            "conditional": "$.creature_type.level >= 21",
+            "item": {
+              "name": "good",
+              "subtype": "weakness",
+              "type": "stat_block_section",
+              "value": 20
+            },
+            "operation": "add_item",
+            "target": "$.defense.hitpoints[*].weaknesses"
+          },
+          {
+            "conditional": "$.creature_type.level >= 13 && $.creature_type.level <= 20",
+            "operation": "adjustment",
+            "target": "$.defense.hitpoints[*].hp",
+            "value": 50
+          },
+          {
+            "conditional": "$.creature_type.level >= 21",
+            "operation": "adjustment",
+            "target": "$.defense.hitpoints[*].hp",
+            "value": 90
           }
         ],
         "subtype": "change",
@@ -297,6 +325,19 @@
         ],
         "subtype": "change",
         "text": "- **7th** *contingency*, *energy aegis*, *spell turning*",
+        "type": "stat_block_section"
+      },
+      {
+        "change_category": "level",
+        "effects": [
+          {
+            "operation": "adjustment",
+            "target": "$.creature_type.level",
+            "value": 2
+          }
+        ],
+        "subtype": "change",
+        "text": "Increase the dragon's level by 2 and change their statistics as follows.",
         "type": "stat_block_section"
       }
     ],
@@ -647,7 +688,6 @@
               }
             },
             {
-              "ability_category": "automatic",
               "ability_type": "ability",
               "name": "Immunities",
               "subtype": "ability",

@@ -47,53 +47,6 @@
     "type": "section"
   },
   "monster_template": {
-    "abilities": [
-      {
-        "ability_category": "interaction",
-        "ability_type": "ability",
-        "links": [
-          {
-            "alt": "Seek",
-            "aonid": 2301,
-            "game-obj": "Actions",
-            "name": "Seek",
-            "type": "link"
-          },
-          {
-            "alt": "hidden",
-            "aonid": 79,
-            "game-obj": "Conditions",
-            "name": "hidden",
-            "type": "link"
-          },
-          {
-            "alt": "undetected",
-            "aonid": 96,
-            "game-obj": "Conditions",
-            "name": "undetected",
-            "type": "link"
-          },
-          {
-            "alt": "concealed",
-            "aonid": 62,
-            "game-obj": "Conditions",
-            "name": "concealed",
-            "type": "link"
-          }
-        ],
-        "name": "Keen Eyes",
-        "range": {
-          "range": 30,
-          "subtype": "range",
-          "text": "within 30 feet",
-          "type": "stat_block_section",
-          "unit": "feet"
-        },
-        "subtype": "ability",
-        "text": "The halfling gains a +2 circumstance bonus when using the Seek action to find hidden or undetected creatures within 30 feet of them. Whenever the halfling targets a creature that is concealed or hidden from them, reduce the DC of the flat check to 3 for a concealed target or 9 for a hidden one.",
-        "type": "stat_block_section"
-      }
-    ],
     "changes": [
       {
         "change_category": "size",
@@ -213,12 +166,62 @@
         "type": "stat_block_section"
       },
       {
+        "abilities": [
+          {
+            "ability_category": "interaction",
+            "ability_type": "ability",
+            "links": [
+              {
+                "alt": "Seek",
+                "aonid": 2301,
+                "game-obj": "Actions",
+                "name": "Seek",
+                "type": "link"
+              },
+              {
+                "alt": "hidden",
+                "aonid": 79,
+                "game-obj": "Conditions",
+                "name": "hidden",
+                "type": "link"
+              },
+              {
+                "alt": "undetected",
+                "aonid": 96,
+                "game-obj": "Conditions",
+                "name": "undetected",
+                "type": "link"
+              },
+              {
+                "alt": "concealed",
+                "aonid": 62,
+                "game-obj": "Conditions",
+                "name": "concealed",
+                "type": "link"
+              }
+            ],
+            "name": "Keen Eyes",
+            "range": {
+              "range": 30,
+              "subtype": "range",
+              "text": "within 30 feet",
+              "type": "stat_block_section",
+              "unit": "feet"
+            },
+            "subtype": "ability",
+            "text": "The halfling gains a +2 circumstance bonus when using the Seek action to find hidden or undetected creatures within 30 feet of them. Whenever the halfling targets a creature that is concealed or hidden from them, reduce the DC of the flat check to 3 for a concealed target or 9 for a hidden one.",
+            "type": "stat_block_section"
+          }
+        ],
         "change_category": "abilities",
         "effects": [
           {
+            "names": [
+              "Keen Eyes"
+            ],
             "operation": "add_items",
-            "source": "$.changes[*].abilities",
-            "target": "$.defense.automatic_abilities"
+            "source": "$.changes[*].abilities[?(@.name=='Keen Eyes')]",
+            "target": "$.interaction_abilities"
           }
         ],
         "subtype": "change",

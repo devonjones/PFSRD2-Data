@@ -46,56 +46,142 @@
     "text": "This product is licensed under the ORC License to be held in the Library of Congress and available online at various locations including paizo.com/orclicense, azoralaw.com/orclicense, and others. All warranties are disclaimed as set forth therein.",
     "type": "section"
   },
-  "links": [
-    {
-      "alt": "mythic abilities",
-      "aonid": 3341,
-      "game-obj": "Rules",
-      "name": "mythic abilities",
-      "type": "link"
-    }
-  ],
   "monster_template": {
-    "abilities": [
+    "changes": [
       {
-        "ability_category": "offensive",
-        "ability_type": "ability",
+        "abilities": [
+          {
+            "ability_category": "offensive",
+            "ability_type": "ability",
+            "links": [
+              {
+                "alt": "high spell DC and spell attack modifier",
+                "aonid": 2899,
+                "game-obj": "Rules",
+                "name": "high spell DC and spell attack modifier",
+                "type": "link"
+              }
+            ],
+            "name": "Devastating Magic",
+            "subtype": "ability",
+            "text": "A mythic caster uses the high spell DC and spell attack modifier for a creature of its level. If it's 11th level or higher, it instead uses the extreme spell DC and spell attack modifier.",
+            "type": "stat_block_section"
+          },
+          {
+            "ability_category": "interaction",
+            "ability_type": "ability",
+            "name": "Mythic Knowledge",
+            "subtype": "ability",
+            "text": "A mythic caster uses the extreme skill modifier for a creature of its level for the skill linked to its spellcasting tradition: Arcana for arcane, Nature for primal, Occultism for occult, or Religion for divine.",
+            "type": "stat_block_section"
+          },
+          {
+            "ability_category": "offensive",
+            "ability_type": "ability",
+            "name": "Mythic Power (Recharge Spell)",
+            "subtype": "ability",
+            "text": "A mythic caster of any level gains the Recharge mythic power action for spells.",
+            "type": "stat_block_section"
+          },
+          {
+            "ability_category": "automatic",
+            "ability_type": "ability",
+            "name": "Mythic Weakness (Extreme Frailty)",
+            "subtype": "ability",
+            "text": "A mythic caster relies on magic in combat and never develops the durability of other mythic creatures. It can't gain mythic resilience in Fortitude, mythic immunity to Strikes, or mythic resistance.",
+            "type": "stat_block_section"
+          }
+        ],
+        "change_category": "abilities",
+        "effects": [
+          {
+            "name": "Mythic",
+            "operation": "add_item",
+            "target": "$.creature_type.creature_types"
+          },
+          {
+            "item": {
+              "edition": "remastered",
+              "game-id": "40b5d9c5e49dbe2aea5d7ecf38d950f3",
+              "game-obj": "Traits",
+              "name": "Mythic",
+              "sources": [
+                {
+                  "link": {
+                    "alt": "War of Immortals pg. 69",
+                    "aonid": 232,
+                    "game-obj": "Sources",
+                    "name": "War of Immortals pg. 69",
+                    "type": "link"
+                  },
+                  "name": "War of Immortals",
+                  "page": 69,
+                  "type": "source"
+                }
+              ],
+              "text": "Options with this trait grant or utilize mythic power. Feats with the mythic trait can only be taken by mythic characters, who are typically characters with a mythic Calling.  \n  \n Monsters with the mythic trait have access to a pool of Mythic Points and are particularly strong for creatures of their level. Many mythic monsters are either resistant or entirely immune to attacks from non-mythic creatures and weapons.  \n  \n Spells with the mythic trait require the expenditure of a Mythic Point in order to be cast, and items with the mythic trait require the expenditure of a Mythic Point in order to use their activated abilities.  \n  \n Weapons with the mythic trait overcome the resistances and immunities of mythic monsters.",
+              "type": "trait"
+            },
+            "operation": "add_item",
+            "target": "$.creature_type.traits"
+          },
+          {
+            "names": [
+              "Mythic Power (Recharge Spell)"
+            ],
+            "operation": "add_items",
+            "source": "$.changes[*].abilities[?(@.name=='Mythic Power (Recharge Spell)')]",
+            "target": "$.offense.offensive_actions"
+          },
+          {
+            "names": [
+              "Mythic Weakness (Extreme Frailty)"
+            ],
+            "operation": "add_items",
+            "source": "$.changes[*].abilities[?(@.name=='Mythic Weakness (Extreme Frailty)')]",
+            "target": "$.defense.automatic_abilities"
+          },
+          {
+            "operation": "set_tradition_skill",
+            "target": "$.statistics.skills",
+            "value_from": "$.creature_type.level | extreme_for_level"
+          },
+          {
+            "conditional": "$.creature_type.level >= 11",
+            "operation": "raise_to",
+            "target": "$.offense.offensive_actions[*].spells.saving_throw.dc",
+            "value_from": "$.creature_type.level | extreme_spell_dc_for_level"
+          },
+          {
+            "conditional": "default",
+            "operation": "raise_to",
+            "target": "$.offense.offensive_actions[*].spells.saving_throw.dc",
+            "value_from": "$.creature_type.level | high_spell_dc_for_level"
+          },
+          {
+            "conditional": "$.creature_type.level >= 11",
+            "operation": "raise_to",
+            "target": "$.offense.offensive_actions[*].spells.spell_attack",
+            "value_from": "$.creature_type.level | extreme_spell_attack_for_level"
+          },
+          {
+            "conditional": "default",
+            "operation": "raise_to",
+            "target": "$.offense.offensive_actions[*].spells.spell_attack",
+            "value_from": "$.creature_type.level | high_spell_attack_for_level"
+          }
+        ],
         "links": [
           {
-            "alt": "high spell DC and spell attack modifier",
-            "aonid": 2899,
+            "alt": "mythic abilities",
+            "aonid": 3341,
             "game-obj": "Rules",
-            "name": "high spell DC and spell attack modifier",
+            "name": "mythic abilities",
             "type": "link"
           }
         ],
-        "name": "Devastating Magic",
-        "subtype": "ability",
-        "text": "A mythic caster uses the high spell DC and spell attack modifier for a creature of its level. If it's 11th level or higher, it instead uses the extreme spell DC and spell attack modifier.",
-        "type": "stat_block_section"
-      },
-      {
-        "ability_category": "offensive",
-        "ability_type": "ability",
-        "name": "Mythic Knowledge",
-        "subtype": "ability",
-        "text": "A mythic caster uses the extreme skill modifier for a creature of its level for the skill linked to its spellcasting tradition: Arcana for arcane, Nature for primal, Occultism for occult, or Religion for divine.",
-        "type": "stat_block_section"
-      },
-      {
-        "ability_category": "offensive",
-        "ability_type": "ability",
-        "name": "Mythic Power (Recharge Spell)",
-        "subtype": "ability",
-        "text": "A mythic caster of any level gains the Recharge mythic power action for spells.",
-        "type": "stat_block_section"
-      },
-      {
-        "ability_category": "automatic",
-        "ability_type": "ability",
-        "name": "Mythic Weakness (Extreme Frailty)",
-        "subtype": "ability",
-        "text": "A mythic caster relies on magic in combat and never develops the durability of other mythic creatures. It can't gain mythic resilience in Fortitude, mythic immunity to Strikes, or mythic resistance.",
+        "subtype": "change",
+        "text": "Add the listed mythic abilities up to the creature's level.",
         "type": "stat_block_section"
       }
     ],
@@ -149,6 +235,6 @@
       "type": "source"
     }
   ],
-  "text": "Add the listed mythic abilities up to the creature's level.  \n  \n Mythic casters are monsters or NPCs who supplement their spellcasting power with mythic might, often leading to them having more longevity than other spellcasters.",
+  "text": "Mythic casters are monsters or NPCs who supplement their spellcasting power with mythic might, often leading to them having more longevity than other spellcasters.",
   "type": "monster_template"
 }

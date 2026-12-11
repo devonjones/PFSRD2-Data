@@ -47,83 +47,6 @@
     "type": "section"
   },
   "monster_template": {
-    "abilities": [
-      {
-        "ability_category": "special_sense",
-        "ability_type": "ability",
-        "link": {
-          "alt": "Darkvision",
-          "aonid": 371,
-          "game-obj": "Rules",
-          "name": "Darkvision",
-          "type": "link"
-        },
-        "name": "Darkvision",
-        "subtype": "ability",
-        "type": "stat_block_section",
-        "universal_monster_ability": {
-          "ability_type": "universal_monster_ability",
-          "aonid": 59,
-          "edition": "remastered",
-          "game-id": "8ec277ab70576ba965a6c33f34a8773e",
-          "game-obj": "MonsterAbilities",
-          "links": [
-            {
-              "alt": "darkvision",
-              "aonid": 415,
-              "game-obj": "Rules",
-              "name": "darkvision",
-              "type": "link"
-            },
-            {
-              "alt": "darkness",
-              "aonid": 409,
-              "game-obj": "Rules",
-              "name": "darkness",
-              "type": "link"
-            },
-            {
-              "alt": "dim light",
-              "aonid": 408,
-              "game-obj": "Rules",
-              "name": "dim light",
-              "type": "link"
-            },
-            {
-              "alt": "darkness",
-              "aonid": 1480,
-              "game-obj": "Spells",
-              "name": "darkness",
-              "type": "link"
-            }
-          ],
-          "name": "Darkvision",
-          "sources": [
-            {
-              "errata": {
-                "alt": "1.1",
-                "aonid": 221,
-                "game-obj": "Sources",
-                "name": "1.1",
-                "type": "link"
-              },
-              "link": {
-                "alt": "Monster Core pg. 359",
-                "aonid": 221,
-                "game-obj": "Sources",
-                "name": "Monster Core pg. 359",
-                "type": "link"
-              },
-              "name": "Monster Core",
-              "page": 359,
-              "type": "source"
-            }
-          ],
-          "text": "A monster with darkvision can see perfectly well in areas of darkness and dim light, though such vision is in black and white only. Some forms of magical darkness, such as a 4th-level *darkness* spell, block normal darkvision. A monster with greater darkvision, however, can see through even these forms of magical darkness.",
-          "type": "ability"
-        }
-      }
-    ],
     "changes": [
       {
         "change_category": "size",
@@ -259,12 +182,92 @@
         "type": "stat_block_section"
       },
       {
+        "abilities": [
+          {
+            "ability_category": "special_sense",
+            "ability_type": "ability",
+            "link": {
+              "alt": "Darkvision",
+              "aonid": 371,
+              "game-obj": "Rules",
+              "name": "Darkvision",
+              "type": "link"
+            },
+            "name": "Darkvision",
+            "subtype": "ability",
+            "type": "stat_block_section",
+            "universal_monster_ability": {
+              "ability_type": "universal_monster_ability",
+              "aonid": 59,
+              "edition": "remastered",
+              "game-id": "8ec277ab70576ba965a6c33f34a8773e",
+              "game-obj": "MonsterAbilities",
+              "links": [
+                {
+                  "alt": "darkvision",
+                  "aonid": 415,
+                  "game-obj": "Rules",
+                  "name": "darkvision",
+                  "type": "link"
+                },
+                {
+                  "alt": "darkness",
+                  "aonid": 409,
+                  "game-obj": "Rules",
+                  "name": "darkness",
+                  "type": "link"
+                },
+                {
+                  "alt": "dim light",
+                  "aonid": 408,
+                  "game-obj": "Rules",
+                  "name": "dim light",
+                  "type": "link"
+                },
+                {
+                  "alt": "darkness",
+                  "aonid": 1480,
+                  "game-obj": "Spells",
+                  "name": "darkness",
+                  "type": "link"
+                }
+              ],
+              "name": "Darkvision",
+              "sources": [
+                {
+                  "errata": {
+                    "alt": "1.1",
+                    "aonid": 221,
+                    "game-obj": "Sources",
+                    "name": "1.1",
+                    "type": "link"
+                  },
+                  "link": {
+                    "alt": "Monster Core pg. 359",
+                    "aonid": 221,
+                    "game-obj": "Sources",
+                    "name": "Monster Core pg. 359",
+                    "type": "link"
+                  },
+                  "name": "Monster Core",
+                  "page": 359,
+                  "type": "source"
+                }
+              ],
+              "text": "A monster with darkvision can see perfectly well in areas of darkness and dim light, though such vision is in black and white only. Some forms of magical darkness, such as a 4th-level *darkness* spell, block normal darkvision. A monster with greater darkvision, however, can see through even these forms of magical darkness.",
+              "type": "ability"
+            }
+          }
+        ],
         "change_category": "abilities",
         "effects": [
           {
+            "names": [
+              "Darkvision"
+            ],
             "operation": "add_items",
-            "source": "$.changes[*].abilities",
-            "target": "$.defense.automatic_abilities"
+            "source": "$.changes[*].abilities[?(@.name=='Darkvision')]",
+            "target": "$.senses.special_senses"
           }
         ],
         "subtype": "change",

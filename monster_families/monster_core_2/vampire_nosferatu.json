@@ -58,20 +58,23 @@
     "type": "section"
   },
   "monster_family": {
-    "changes": [
+    "adjustments": [
       {
-        "change_category": "level",
-        "effects": [
-          {
-            "operation": "adjustment",
-            "target": "$.creature_type.level",
-            "value": 1
-          }
-        ],
-        "subtype": "change",
-        "text": "Increase the creature's level by 1 and change its statistics as follows.",
+        "fast_healing/resistance": "10",
+        "hp_decrease": "-40",
+        "starting_level": "8-14",
+        "subtype": "adjustment",
         "type": "stat_block_section"
       },
+      {
+        "fast_healing/resistance": "15",
+        "hp_decrease": "-60",
+        "starting_level": "15+",
+        "subtype": "adjustment",
+        "type": "stat_block_section"
+      }
+    ],
+    "changes": [
       {
         "change_category": "traits",
         "effects": [
@@ -363,6 +366,20 @@
       },
       {
         "change_category": "hit_points",
+        "effects": [
+          {
+            "conditional": "$.creature_type.level >= 8 && $.creature_type.level <= 14",
+            "operation": "adjustment",
+            "target": "$.defense.hitpoints[*].hp",
+            "value": -40
+          },
+          {
+            "conditional": "$.creature_type.level >= 15",
+            "operation": "adjustment",
+            "target": "$.defense.hitpoints[*].hp",
+            "value": -60
+          }
+        ],
         "subtype": "change",
         "text": "- Reduce HP by the amount listed on the table.",
         "type": "stat_block_section"
@@ -371,6 +388,93 @@
         "change_category": "resistances",
         "effects": [
           {
+            "conditional": "$.creature_type.level >= 8 && $.creature_type.level <= 14",
+            "item": {
+              "ability_type": "automatic",
+              "name": "Fast Healing",
+              "subtype": "ability",
+              "type": "stat_block_section",
+              "universal_monster_ability": {
+                "ability_type": "universal_monster_ability",
+                "aonid": 62,
+                "edition": "remastered",
+                "game-id": "0ef9d33a04f2132af69c1fb22a516b56",
+                "game-obj": "MonsterAbilities",
+                "name": "Fast Healing",
+                "sources": [
+                  {
+                    "errata": {
+                      "alt": "1.1",
+                      "aonid": 221,
+                      "game-obj": "Sources",
+                      "name": "1.1",
+                      "type": "link"
+                    },
+                    "link": {
+                      "alt": "Monster Core pg. 359",
+                      "aonid": 221,
+                      "game-obj": "Sources",
+                      "name": "Monster Core pg. 359",
+                      "type": "link"
+                    },
+                    "name": "Monster Core",
+                    "page": 359,
+                    "type": "source"
+                  }
+                ],
+                "text": "A monster with this ability regains the given number of Hit Points each round at the beginning of its turn.",
+                "type": "ability"
+              },
+              "value": 10
+            },
+            "operation": "add_item",
+            "target": "$.defense.hitpoints[*].automatic_abilities"
+          },
+          {
+            "conditional": "$.creature_type.level >= 15",
+            "item": {
+              "ability_type": "automatic",
+              "name": "Fast Healing",
+              "subtype": "ability",
+              "type": "stat_block_section",
+              "universal_monster_ability": {
+                "ability_type": "universal_monster_ability",
+                "aonid": 62,
+                "edition": "remastered",
+                "game-id": "0ef9d33a04f2132af69c1fb22a516b56",
+                "game-obj": "MonsterAbilities",
+                "name": "Fast Healing",
+                "sources": [
+                  {
+                    "errata": {
+                      "alt": "1.1",
+                      "aonid": 221,
+                      "game-obj": "Sources",
+                      "name": "1.1",
+                      "type": "link"
+                    },
+                    "link": {
+                      "alt": "Monster Core pg. 359",
+                      "aonid": 221,
+                      "game-obj": "Sources",
+                      "name": "Monster Core pg. 359",
+                      "type": "link"
+                    },
+                    "name": "Monster Core",
+                    "page": 359,
+                    "type": "source"
+                  }
+                ],
+                "text": "A monster with this ability regains the given number of Hit Points each round at the beginning of its turn.",
+                "type": "ability"
+              },
+              "value": 15
+            },
+            "operation": "add_item",
+            "target": "$.defense.hitpoints[*].automatic_abilities"
+          },
+          {
+            "conditional": "$.creature_type.level >= 8 && $.creature_type.level <= 14",
             "item": {
               "modifiers": [
                 {
@@ -381,7 +485,26 @@
               ],
               "name": "physical",
               "subtype": "resistance",
-              "type": "stat_block_section"
+              "type": "stat_block_section",
+              "value": 10
+            },
+            "operation": "add_item",
+            "target": "$.defense.hitpoints[*].resistances"
+          },
+          {
+            "conditional": "$.creature_type.level >= 15",
+            "item": {
+              "modifiers": [
+                {
+                  "name": "except magical wood",
+                  "subtype": "modifier",
+                  "type": "stat_block_section"
+                }
+              ],
+              "name": "physical",
+              "subtype": "resistance",
+              "type": "stat_block_section",
+              "value": 15
             },
             "operation": "add_item",
             "target": "$.defense.hitpoints[*].resistances"
@@ -537,6 +660,19 @@
         ],
         "subtype": "change",
         "text": "- **Sunlight** If exposed to direct sunlight, a nosferatu immediately becomes slowed 1. The slowed value increases by 1 each time the nosferatu ends their turn in sunlight, and the condition ends when they're no longer in sunlight. If the nosferatu loses all their actions in this way, they're destroyed.",
+        "type": "stat_block_section"
+      },
+      {
+        "change_category": "level",
+        "effects": [
+          {
+            "operation": "adjustment",
+            "target": "$.creature_type.level",
+            "value": 1
+          }
+        ],
+        "subtype": "change",
+        "text": "Increase the creature's level by 1 and change its statistics as follows.",
         "type": "stat_block_section"
       }
     ],
@@ -1216,7 +1352,6 @@
           }
         },
         {
-          "ability_category": "automatic",
           "ability_type": "ability",
           "links": [
             {
@@ -2601,7 +2736,6 @@
           }
         },
         {
-          "ability_category": "hp_automatic",
           "ability_type": "ability",
           "links": [
             {

@@ -47,25 +47,6 @@
     "type": "section"
   },
   "monster_template": {
-    "abilities": [
-      {
-        "ability_category": "interaction",
-        "ability_type": "ability",
-        "links": [
-          {
-            "alt": "hold their breath",
-            "aonid": 2436,
-            "game-obj": "Rules",
-            "name": "hold their breath",
-            "type": "link"
-          }
-        ],
-        "name": "Deep Breath",
-        "subtype": "ability",
-        "text": "The iruxi can hold their breath for 15 minutes.",
-        "type": "stat_block_section"
-      }
-    ],
     "changes": [
       {
         "change_category": "traits",
@@ -223,12 +204,34 @@
         "type": "stat_block_section"
       },
       {
+        "abilities": [
+          {
+            "ability_category": "interaction",
+            "ability_type": "ability",
+            "links": [
+              {
+                "alt": "hold their breath",
+                "aonid": 2436,
+                "game-obj": "Rules",
+                "name": "hold their breath",
+                "type": "link"
+              }
+            ],
+            "name": "Deep Breath",
+            "subtype": "ability",
+            "text": "The iruxi can hold their breath for 15 minutes.",
+            "type": "stat_block_section"
+          }
+        ],
         "change_category": "abilities",
         "effects": [
           {
+            "names": [
+              "Deep Breath"
+            ],
             "operation": "add_items",
-            "source": "$.changes[*].abilities",
-            "target": "$.defense.automatic_abilities"
+            "source": "$.changes[*].abilities[?(@.name=='Deep Breath')]",
+            "target": "$.interaction_abilities"
           }
         ],
         "subtype": "change",
