@@ -58,20 +58,37 @@
     "type": "section"
   },
   "monster_family": {
-    "changes": [
+    "adjustments": [
       {
-        "change_category": "level",
-        "effects": [
-          {
-            "operation": "adjustment",
-            "target": "$.creature_type.level",
-            "value": 1
-          }
-        ],
-        "subtype": "change",
-        "text": "Increase the creature's level by 1 and change its statistics as follows.",
-        "type": "stat_block_section"
+        "hp_increase": "+25",
+        "starting_level": "4 or lower",
+        "subtype": "adjustment",
+        "type": "stat_block_section",
+        "weakness_to_silver": "5"
       },
+      {
+        "hp_increase": "+35",
+        "starting_level": "5-7",
+        "subtype": "adjustment",
+        "type": "stat_block_section",
+        "weakness_to_silver": "7"
+      },
+      {
+        "hp_increase": "+50",
+        "starting_level": "8-14",
+        "subtype": "adjustment",
+        "type": "stat_block_section",
+        "weakness_to_silver": "10"
+      },
+      {
+        "hp_increase": "+75",
+        "starting_level": "15+",
+        "subtype": "adjustment",
+        "type": "stat_block_section",
+        "weakness_to_silver": "15"
+      }
+    ],
+    "changes": [
       {
         "change_category": "traits",
         "effects": [
@@ -300,16 +317,31 @@
         "type": "stat_block_section"
       },
       {
-        "change_category": "weaknesses",
+        "change_category": "hit_points",
         "effects": [
           {
-            "item": {
-              "name": "silver",
-              "subtype": "weakness",
-              "type": "stat_block_section"
-            },
-            "operation": "add_item",
-            "target": "$.defense.hitpoints[*].weaknesses"
+            "conditional": "$.creature_type.level <= 4",
+            "operation": "adjustment",
+            "target": "$.defense.hitpoints[*].hp",
+            "value": 25
+          },
+          {
+            "conditional": "$.creature_type.level >= 5 && $.creature_type.level <= 7",
+            "operation": "adjustment",
+            "target": "$.defense.hitpoints[*].hp",
+            "value": 35
+          },
+          {
+            "conditional": "$.creature_type.level >= 8 && $.creature_type.level <= 14",
+            "operation": "adjustment",
+            "target": "$.defense.hitpoints[*].hp",
+            "value": 50
+          },
+          {
+            "conditional": "$.creature_type.level >= 15",
+            "operation": "adjustment",
+            "target": "$.defense.hitpoints[*].hp",
+            "value": 75
           }
         ],
         "links": [
@@ -329,10 +361,45 @@
         "change_category": "weaknesses",
         "effects": [
           {
+            "conditional": "$.creature_type.level <= 4",
             "item": {
-              "name": "silver as shown on the table",
+              "name": "silver",
               "subtype": "weakness",
-              "type": "stat_block_section"
+              "type": "stat_block_section",
+              "value": 5
+            },
+            "operation": "add_item",
+            "target": "$.defense.hitpoints[*].weaknesses"
+          },
+          {
+            "conditional": "$.creature_type.level >= 5 && $.creature_type.level <= 7",
+            "item": {
+              "name": "silver",
+              "subtype": "weakness",
+              "type": "stat_block_section",
+              "value": 7
+            },
+            "operation": "add_item",
+            "target": "$.defense.hitpoints[*].weaknesses"
+          },
+          {
+            "conditional": "$.creature_type.level >= 8 && $.creature_type.level <= 14",
+            "item": {
+              "name": "silver",
+              "subtype": "weakness",
+              "type": "stat_block_section",
+              "value": 10
+            },
+            "operation": "add_item",
+            "target": "$.defense.hitpoints[*].weaknesses"
+          },
+          {
+            "conditional": "$.creature_type.level >= 15",
+            "item": {
+              "name": "silver",
+              "subtype": "weakness",
+              "type": "stat_block_section",
+              "value": 15
             },
             "operation": "add_item",
             "target": "$.defense.hitpoints[*].weaknesses"
@@ -340,6 +407,19 @@
         ],
         "subtype": "change",
         "text": "- The creature gains weakness to silver as shown on the table.",
+        "type": "stat_block_section"
+      },
+      {
+        "change_category": "level",
+        "effects": [
+          {
+            "operation": "adjustment",
+            "target": "$.creature_type.level",
+            "value": 1
+          }
+        ],
+        "subtype": "change",
+        "text": "Increase the creature's level by 1 and change its statistics as follows.",
         "type": "stat_block_section"
       }
     ],
@@ -845,7 +925,7 @@
           }
         },
         {
-          "ability_category": "special_sense",
+          "ability_category": "offensive",
           "ability_type": "affliction",
           "links": [
             {

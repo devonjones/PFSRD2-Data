@@ -76,20 +76,23 @@
     }
   ],
   "monster_family": {
-    "changes": [
+    "adjustments": [
       {
-        "change_category": "level",
-        "effects": [
-          {
-            "operation": "adjustment",
-            "target": "$.creature_type.level",
-            "value": 1
-          }
-        ],
-        "subtype": "change",
-        "text": "Increase the creature's level by 1 and change its statistics as follows:",
+        "fast_healing/resistance": "10",
+        "hp_decrease": "-40",
+        "starting_level": "8-14",
+        "subtype": "adjustment",
         "type": "stat_block_section"
       },
+      {
+        "fast_healing/resistance": "15",
+        "hp_decrease": "-60",
+        "starting_level": "15+",
+        "subtype": "adjustment",
+        "type": "stat_block_section"
+      }
+    ],
+    "changes": [
       {
         "change_category": "traits",
         "effects": [
@@ -420,6 +423,7 @@
         "change_category": "resistances",
         "effects": [
           {
+            "conditional": "$.creature_type.level >= 8 && $.creature_type.level <= 14",
             "item": {
               "ability_type": "automatic",
               "name": "Fast Healing",
@@ -455,10 +459,90 @@
                 ],
                 "text": "A monster with this ability regains the given number of Hit Points each round at the beginning of its turn.",
                 "type": "ability"
-              }
+              },
+              "value": 10
             },
             "operation": "add_item",
             "target": "$.defense.hitpoints[*].automatic_abilities"
+          },
+          {
+            "conditional": "$.creature_type.level >= 15",
+            "item": {
+              "ability_type": "automatic",
+              "name": "Fast Healing",
+              "subtype": "ability",
+              "type": "stat_block_section",
+              "universal_monster_ability": {
+                "ability_type": "universal_monster_ability",
+                "aonid": 62,
+                "edition": "remastered",
+                "game-id": "0ef9d33a04f2132af69c1fb22a516b56",
+                "game-obj": "MonsterAbilities",
+                "name": "Fast Healing",
+                "sources": [
+                  {
+                    "errata": {
+                      "alt": "1.1",
+                      "aonid": 221,
+                      "game-obj": "Sources",
+                      "name": "1.1",
+                      "type": "link"
+                    },
+                    "link": {
+                      "alt": "Monster Core pg. 359",
+                      "aonid": 221,
+                      "game-obj": "Sources",
+                      "name": "Monster Core pg. 359",
+                      "type": "link"
+                    },
+                    "name": "Monster Core",
+                    "page": 359,
+                    "type": "source"
+                  }
+                ],
+                "text": "A monster with this ability regains the given number of Hit Points each round at the beginning of its turn.",
+                "type": "ability"
+              },
+              "value": 15
+            },
+            "operation": "add_item",
+            "target": "$.defense.hitpoints[*].automatic_abilities"
+          },
+          {
+            "conditional": "$.creature_type.level >= 8 && $.creature_type.level <= 14",
+            "item": {
+              "modifiers": [
+                {
+                  "name": "except silver weapons or weapons that shed at least 5 feet of bright light",
+                  "subtype": "modifier",
+                  "type": "stat_block_section"
+                }
+              ],
+              "name": "all physical",
+              "subtype": "resistance",
+              "type": "stat_block_section",
+              "value": 10
+            },
+            "operation": "add_item",
+            "target": "$.defense.hitpoints[*].resistances"
+          },
+          {
+            "conditional": "$.creature_type.level >= 15",
+            "item": {
+              "modifiers": [
+                {
+                  "name": "except silver weapons or weapons that shed at least 5 feet of bright light",
+                  "subtype": "modifier",
+                  "type": "stat_block_section"
+                }
+              ],
+              "name": "all physical",
+              "subtype": "resistance",
+              "type": "stat_block_section",
+              "value": 15
+            },
+            "operation": "add_item",
+            "target": "$.defense.hitpoints[*].resistances"
           }
         ],
         "links": [
@@ -650,6 +734,19 @@
         ],
         "subtype": "change",
         "text": "- **Water Revulsion** A strigoi cannot cross a significant source of running water (such as a creek, river, or waves on a seashore). A strigoi capable of flight can cross running water provided it approaches no closer than 10 feet to the liquid's surface. If forced into running water against its will, the strigoi becomes slowed 2 and gains the fleeing condition as long as it remains in the water. At the end of any turn in which the strigoi remains in running water, it must succeed at a DC 5 flat check or be destroyed.",
+        "type": "stat_block_section"
+      },
+      {
+        "change_category": "level",
+        "effects": [
+          {
+            "operation": "adjustment",
+            "target": "$.creature_type.level",
+            "value": 1
+          }
+        ],
+        "subtype": "change",
+        "text": "Increase the creature's level by 1 and change its statistics as follows:",
         "type": "stat_block_section"
       }
     ],
@@ -1132,7 +1229,6 @@
           }
         },
         {
-          "ability_category": "automatic",
           "ability_type": "ability",
           "links": [
             {
@@ -1834,7 +1930,7 @@
           "type": "stat_block_section"
         },
         {
-          "ability_category": "interaction",
+          "ability_category": "offensive",
           "ability_type": "ability",
           "name": "Fly Speed",
           "subtype": "ability",
@@ -1863,6 +1959,14 @@
             {
               "damage_type": "void",
               "formula": "1d6",
+              "level_scaling": {
+                "additive": true,
+                "increment": "1d6",
+                "per_levels": 2,
+                "start_level": 2,
+                "subtype": "level_scaling",
+                "type": "stat_block_section"
+              },
               "subtype": "attack_damage",
               "type": "stat_block_section"
             }

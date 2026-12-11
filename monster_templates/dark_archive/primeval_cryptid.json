@@ -128,34 +128,177 @@
         "change_category": "traits",
         "effects": [
           {
-            "name": "Uncommon",
-            "operation": "remove_item",
+            "operation": "replace",
+            "target": "$.creature_type.traits[?(@.name=='Uncommon')]",
+            "value": {
+              "alternate_link": {
+                "alternate_type": "legacy",
+                "aonid": 137,
+                "game-obj": "Traits",
+                "type": "alternate_link"
+              },
+              "classes": [
+                "rarity"
+              ],
+              "edition": "remastered",
+              "game-id": "e4b0e4f5f4b3d4cad3bea67ec077e297",
+              "game-obj": "Traits",
+              "links": [
+                {
+                  "alt": "Recall Knowledge",
+                  "aonid": 26,
+                  "game-obj": "Actions",
+                  "name": "Recall Knowledge",
+                  "type": "link"
+                }
+              ],
+              "name": "Rare",
+              "sources": [
+                {
+                  "errata": {
+                    "alt": "2.0",
+                    "aonid": 216,
+                    "game-obj": "Sources",
+                    "name": "2.0",
+                    "type": "link"
+                  },
+                  "link": {
+                    "alt": "Player Core pg. 11",
+                    "aonid": 216,
+                    "game-obj": "Sources",
+                    "name": "Player Core pg. 11",
+                    "type": "link"
+                  },
+                  "name": "Player Core",
+                  "page": 11,
+                  "type": "source"
+                }
+              ],
+              "text": "This rarity indicates that a rules element is very difficult to find in the game world. A rare feat, spell, item or the like is available to players only if the GM decides to include it in the game, typically through discovery during play. Creatures with this trait are rare. They typically can't be summoned. The DC of Recall Knowledge checks related to these creatures is increased by 5.",
+              "type": "trait"
+            }
+          },
+          {
+            "conditional": "$.creature_type.traits[?(@.name=='Uncommon')] == null && $.creature_type.traits[?(@.name=='Rare')] == null && $.creature_type.traits[?(@.name=='Unique')] == null",
+            "item": {
+              "alternate_link": {
+                "alternate_type": "legacy",
+                "aonid": 159,
+                "game-obj": "Traits",
+                "type": "alternate_link"
+              },
+              "classes": [
+                "rarity"
+              ],
+              "edition": "remastered",
+              "game-id": "f31704572455b8d77a8bd97c0045fde6",
+              "game-obj": "Traits",
+              "links": [
+                {
+                  "alt": "Recall Knowledge",
+                  "aonid": 26,
+                  "game-obj": "Actions",
+                  "name": "Recall Knowledge",
+                  "type": "link"
+                }
+              ],
+              "name": "Uncommon",
+              "sources": [
+                {
+                  "errata": {
+                    "alt": "2.0",
+                    "aonid": 216,
+                    "game-obj": "Sources",
+                    "name": "2.0",
+                    "type": "link"
+                  },
+                  "link": {
+                    "alt": "Player Core pg. 11",
+                    "aonid": 216,
+                    "game-obj": "Sources",
+                    "name": "Player Core pg. 11",
+                    "type": "link"
+                  },
+                  "name": "Player Core",
+                  "page": 11,
+                  "type": "source"
+                }
+              ],
+              "text": "Something of uncommon rarity requires special training or comes from a particular culture or part of the world. Some character choices give access to uncommon options, and the GM can choose to allow access for anyone. Less is known about uncommon creatures than common creatures. They typically can't be summoned. The DC of Recall Knowledge checks related to these creature is increased by 2.",
+              "type": "trait"
+            },
+            "operation": "add_item",
             "target": "$.creature_type.traits"
           },
           {
-            "name": "Rare",
-            "operation": "remove_item",
-            "target": "$.creature_type.traits"
+            "conditional": "$.creature_type.traits[?(@.name=='Rare')] != null",
+            "operation": "replace",
+            "target": "$.creature_type.rarity",
+            "value": "Rare"
           },
           {
-            "name": "Animal",
-            "operation": "remove_item",
+            "conditional": "$.creature_type.traits[?(@.name=='Uncommon')] != null",
+            "operation": "replace",
+            "target": "$.creature_type.rarity",
+            "value": "Uncommon"
+          },
+          {
+            "conditional": "$.creature_type.creature_types[?(@=='Animal')] != null",
+            "name": "Beast",
+            "operation": "add_item",
             "target": "$.creature_type.creature_types"
           },
           {
+            "conditional": "$.creature_type.creature_types[?(@=='Animal')] != null",
+            "item": {
+              "alternate_link": {
+                "alternate_type": "legacy",
+                "aonid": 20,
+                "game-obj": "Traits",
+                "type": "alternate_link"
+              },
+              "edition": "remastered",
+              "game-id": "28f1c378d01673d4b58ae0b8c7d35631",
+              "game-obj": "Traits",
+              "name": "Beast",
+              "sources": [
+                {
+                  "errata": {
+                    "alt": "2.0",
+                    "aonid": 216,
+                    "game-obj": "Sources",
+                    "name": "2.0",
+                    "type": "link"
+                  },
+                  "link": {
+                    "alt": "Player Core pg. 453",
+                    "aonid": 216,
+                    "game-obj": "Sources",
+                    "name": "Player Core pg. 453",
+                    "type": "link"
+                  },
+                  "name": "Player Core",
+                  "page": 453,
+                  "type": "source"
+                }
+              ],
+              "text": "A creature similar to an animal but with an Intelligence modifier of \u20133 or higher is usually a beast. Unlike an animal, a beast might be able to speak and reason.",
+              "type": "trait"
+            },
+            "operation": "add_item",
+            "target": "$.creature_type.traits"
+          },
+          {
+            "conditional": "$.creature_type.creature_types[?(@=='Animal')] != null",
             "name": "Animal",
             "operation": "remove_item",
             "target": "$.creature_type.traits"
           },
           {
-            "name": "Beast",
+            "conditional": "$.creature_type.creature_types[?(@=='Animal')] != null",
+            "name": "Animal",
             "operation": "remove_item",
             "target": "$.creature_type.creature_types"
-          },
-          {
-            "name": "Beast",
-            "operation": "remove_item",
-            "target": "$.creature_type.traits"
           }
         ],
         "links": [
@@ -526,7 +669,7 @@
             }
           },
           {
-            "ability_category": "reactive",
+            "ability_category": "automatic",
             "ability_type": "ability",
             "name": "Broken Arsenal",
             "subtype": "ability",
@@ -574,11 +717,15 @@
               {
                 "damage_type": "bludgeoning",
                 "formula": "1d6",
-                "subtype": "attack_damage",
-                "type": "stat_block_section"
-              },
-              {
-                "formula": "2d6",
+                "level_scaling": {
+                  "additive": false,
+                  "increment": "1d6",
+                  "minimum": "2d6",
+                  "per_levels": 1,
+                  "start_level": 1,
+                  "subtype": "level_scaling",
+                  "type": "stat_block_section"
+                },
                 "subtype": "attack_damage",
                 "type": "stat_block_section"
               }
@@ -610,6 +757,201 @@
             },
             "subtype": "ability",
             "type": "stat_block_section"
+          }
+        ],
+        "change_category": "abilities",
+        "effects": [
+          {
+            "operation": "select",
+            "selection": {
+              "description": "Primeval cryptids gain two abilities from the list below. You can add more than two abilities if you wish to make an especially tough primeval cryptid, but you might need to weaken it in some other way to avoid making it too powerful.",
+              "max": 4,
+              "min": 2,
+              "options": [
+                {
+                  "names": [
+                    "Stench"
+                  ],
+                  "operation": "add_items",
+                  "source": "$.changes[*].abilities[?(@.name=='Stench')]",
+                  "target": "$.defense.automatic_abilities"
+                },
+                {
+                  "names": [
+                    "Broken Arsenal"
+                  ],
+                  "operation": "add_items",
+                  "source": "$.changes[*].abilities[?(@.name=='Broken Arsenal')]",
+                  "target": "$.defense.automatic_abilities"
+                },
+                {
+                  "names": [
+                    "Grasp for Life"
+                  ],
+                  "operation": "add_items",
+                  "source": "$.changes[*].abilities[?(@.name=='Grasp for Life')]",
+                  "target": "$.defense.reactive_abilities"
+                },
+                {
+                  "effects": [
+                    {
+                      "names": [
+                        "Shockwave"
+                      ],
+                      "operation": "add_items",
+                      "source": "$.changes[*].abilities[?(@.name=='Shockwave')]",
+                      "target": "$.offense.offensive_actions"
+                    },
+                    {
+                      "conditional": "$.creature_type.level <= 2",
+                      "operation": "replace",
+                      "target": "$.offense.offensive_actions[?(@.name=='Shockwave')].ability.damage[?(@.formula=='1d6')].formula",
+                      "value": "2d6"
+                    },
+                    {
+                      "conditional": "$.creature_type.level >= 3 && $.creature_type.level <= 3",
+                      "operation": "replace",
+                      "target": "$.offense.offensive_actions[?(@.name=='Shockwave')].ability.damage[?(@.formula=='1d6')].formula",
+                      "value": "3d6"
+                    },
+                    {
+                      "conditional": "$.creature_type.level >= 4 && $.creature_type.level <= 4",
+                      "operation": "replace",
+                      "target": "$.offense.offensive_actions[?(@.name=='Shockwave')].ability.damage[?(@.formula=='1d6')].formula",
+                      "value": "4d6"
+                    },
+                    {
+                      "conditional": "$.creature_type.level >= 5 && $.creature_type.level <= 5",
+                      "operation": "replace",
+                      "target": "$.offense.offensive_actions[?(@.name=='Shockwave')].ability.damage[?(@.formula=='1d6')].formula",
+                      "value": "5d6"
+                    },
+                    {
+                      "conditional": "$.creature_type.level >= 6 && $.creature_type.level <= 6",
+                      "operation": "replace",
+                      "target": "$.offense.offensive_actions[?(@.name=='Shockwave')].ability.damage[?(@.formula=='1d6')].formula",
+                      "value": "6d6"
+                    },
+                    {
+                      "conditional": "$.creature_type.level >= 7 && $.creature_type.level <= 7",
+                      "operation": "replace",
+                      "target": "$.offense.offensive_actions[?(@.name=='Shockwave')].ability.damage[?(@.formula=='1d6')].formula",
+                      "value": "7d6"
+                    },
+                    {
+                      "conditional": "$.creature_type.level >= 8 && $.creature_type.level <= 8",
+                      "operation": "replace",
+                      "target": "$.offense.offensive_actions[?(@.name=='Shockwave')].ability.damage[?(@.formula=='1d6')].formula",
+                      "value": "8d6"
+                    },
+                    {
+                      "conditional": "$.creature_type.level >= 9 && $.creature_type.level <= 9",
+                      "operation": "replace",
+                      "target": "$.offense.offensive_actions[?(@.name=='Shockwave')].ability.damage[?(@.formula=='1d6')].formula",
+                      "value": "9d6"
+                    },
+                    {
+                      "conditional": "$.creature_type.level >= 10 && $.creature_type.level <= 10",
+                      "operation": "replace",
+                      "target": "$.offense.offensive_actions[?(@.name=='Shockwave')].ability.damage[?(@.formula=='1d6')].formula",
+                      "value": "10d6"
+                    },
+                    {
+                      "conditional": "$.creature_type.level >= 11 && $.creature_type.level <= 11",
+                      "operation": "replace",
+                      "target": "$.offense.offensive_actions[?(@.name=='Shockwave')].ability.damage[?(@.formula=='1d6')].formula",
+                      "value": "11d6"
+                    },
+                    {
+                      "conditional": "$.creature_type.level >= 12 && $.creature_type.level <= 12",
+                      "operation": "replace",
+                      "target": "$.offense.offensive_actions[?(@.name=='Shockwave')].ability.damage[?(@.formula=='1d6')].formula",
+                      "value": "12d6"
+                    },
+                    {
+                      "conditional": "$.creature_type.level >= 13 && $.creature_type.level <= 13",
+                      "operation": "replace",
+                      "target": "$.offense.offensive_actions[?(@.name=='Shockwave')].ability.damage[?(@.formula=='1d6')].formula",
+                      "value": "13d6"
+                    },
+                    {
+                      "conditional": "$.creature_type.level >= 14 && $.creature_type.level <= 14",
+                      "operation": "replace",
+                      "target": "$.offense.offensive_actions[?(@.name=='Shockwave')].ability.damage[?(@.formula=='1d6')].formula",
+                      "value": "14d6"
+                    },
+                    {
+                      "conditional": "$.creature_type.level >= 15 && $.creature_type.level <= 15",
+                      "operation": "replace",
+                      "target": "$.offense.offensive_actions[?(@.name=='Shockwave')].ability.damage[?(@.formula=='1d6')].formula",
+                      "value": "15d6"
+                    },
+                    {
+                      "conditional": "$.creature_type.level >= 16 && $.creature_type.level <= 16",
+                      "operation": "replace",
+                      "target": "$.offense.offensive_actions[?(@.name=='Shockwave')].ability.damage[?(@.formula=='1d6')].formula",
+                      "value": "16d6"
+                    },
+                    {
+                      "conditional": "$.creature_type.level >= 17 && $.creature_type.level <= 17",
+                      "operation": "replace",
+                      "target": "$.offense.offensive_actions[?(@.name=='Shockwave')].ability.damage[?(@.formula=='1d6')].formula",
+                      "value": "17d6"
+                    },
+                    {
+                      "conditional": "$.creature_type.level >= 18 && $.creature_type.level <= 18",
+                      "operation": "replace",
+                      "target": "$.offense.offensive_actions[?(@.name=='Shockwave')].ability.damage[?(@.formula=='1d6')].formula",
+                      "value": "18d6"
+                    },
+                    {
+                      "conditional": "$.creature_type.level >= 19 && $.creature_type.level <= 19",
+                      "operation": "replace",
+                      "target": "$.offense.offensive_actions[?(@.name=='Shockwave')].ability.damage[?(@.formula=='1d6')].formula",
+                      "value": "19d6"
+                    },
+                    {
+                      "conditional": "$.creature_type.level >= 20 && $.creature_type.level <= 20",
+                      "operation": "replace",
+                      "target": "$.offense.offensive_actions[?(@.name=='Shockwave')].ability.damage[?(@.formula=='1d6')].formula",
+                      "value": "20d6"
+                    },
+                    {
+                      "conditional": "$.creature_type.level >= 21 && $.creature_type.level <= 21",
+                      "operation": "replace",
+                      "target": "$.offense.offensive_actions[?(@.name=='Shockwave')].ability.damage[?(@.formula=='1d6')].formula",
+                      "value": "21d6"
+                    },
+                    {
+                      "conditional": "$.creature_type.level >= 22 && $.creature_type.level <= 22",
+                      "operation": "replace",
+                      "target": "$.offense.offensive_actions[?(@.name=='Shockwave')].ability.damage[?(@.formula=='1d6')].formula",
+                      "value": "22d6"
+                    },
+                    {
+                      "conditional": "$.creature_type.level >= 23 && $.creature_type.level <= 23",
+                      "operation": "replace",
+                      "target": "$.offense.offensive_actions[?(@.name=='Shockwave')].ability.damage[?(@.formula=='1d6')].formula",
+                      "value": "23d6"
+                    },
+                    {
+                      "conditional": "$.creature_type.level >= 24 && $.creature_type.level <= 24",
+                      "operation": "replace",
+                      "target": "$.offense.offensive_actions[?(@.name=='Shockwave')].ability.damage[?(@.formula=='1d6')].formula",
+                      "value": "24d6"
+                    },
+                    {
+                      "conditional": "$.creature_type.level >= 25",
+                      "operation": "replace",
+                      "target": "$.offense.offensive_actions[?(@.name=='Shockwave')].ability.damage[?(@.formula=='1d6')].formula",
+                      "value": "25d6"
+                    }
+                  ]
+                }
+              ],
+              "type": "select"
+            },
+            "target": "$.defense.automatic_abilities"
           }
         ],
         "subtype": "change",

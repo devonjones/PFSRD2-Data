@@ -85,14 +85,41 @@
           {
             "operation": "select",
             "selection": {
-              "description": "optionally add Mindless",
+              "description": "Mindless, or not mindless (adds Necril)",
               "max": 1,
-              "min": 0,
+              "min": 1,
               "options": [
                 {
-                  "name": "Mindless",
-                  "operation": "add_item",
-                  "target": "$.creature_type.creature_types"
+                  "effects": [
+                    {
+                      "name": "Mindless",
+                      "operation": "add_item",
+                      "target": "$.creature_type.creature_types"
+                    },
+                    {
+                      "item": {
+                        "name": "mental",
+                        "subtype": "immunity",
+                        "type": "stat_block_section"
+                      },
+                      "operation": "add_item",
+                      "target": "$.defense.hitpoints[*].immunities"
+                    }
+                  ]
+                },
+                {
+                  "default": true,
+                  "effects": [
+                    {
+                      "item": {
+                        "name": "Necril",
+                        "subtype": "language",
+                        "type": "stat_block_section"
+                      },
+                      "operation": "add_item",
+                      "target": "$.statistics.languages.languages"
+                    }
+                  ]
                 }
               ],
               "type": "select"
@@ -122,17 +149,6 @@
       },
       {
         "change_category": "languages",
-        "effects": [
-          {
-            "item": {
-              "name": "Necril",
-              "subtype": "language",
-              "type": "stat_block_section"
-            },
-            "operation": "add_item",
-            "target": "$.statistics.languages.languages"
-          }
-        ],
         "links": [
           {
             "alt": "Necril",

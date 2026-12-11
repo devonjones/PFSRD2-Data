@@ -94,6 +94,58 @@
         "change_category": "traits",
         "effects": [
           {
+            "operation": "replace",
+            "target": "$.creature_type.traits[?(@.name=='Uncommon')]",
+            "value": {
+              "alternate_link": {
+                "alternate_type": "legacy",
+                "aonid": 137,
+                "game-obj": "Traits",
+                "type": "alternate_link"
+              },
+              "classes": [
+                "rarity"
+              ],
+              "edition": "remastered",
+              "game-id": "e4b0e4f5f4b3d4cad3bea67ec077e297",
+              "game-obj": "Traits",
+              "links": [
+                {
+                  "alt": "Recall Knowledge",
+                  "aonid": 26,
+                  "game-obj": "Actions",
+                  "name": "Recall Knowledge",
+                  "type": "link"
+                }
+              ],
+              "name": "Rare",
+              "sources": [
+                {
+                  "errata": {
+                    "alt": "2.0",
+                    "aonid": 216,
+                    "game-obj": "Sources",
+                    "name": "2.0",
+                    "type": "link"
+                  },
+                  "link": {
+                    "alt": "Player Core pg. 11",
+                    "aonid": 216,
+                    "game-obj": "Sources",
+                    "name": "Player Core pg. 11",
+                    "type": "link"
+                  },
+                  "name": "Player Core",
+                  "page": 11,
+                  "type": "source"
+                }
+              ],
+              "text": "This rarity indicates that a rules element is very difficult to find in the game world. A rare feat, spell, item or the like is available to players only if the GM decides to include it in the game, typically through discovery during play. Creatures with this trait are rare. They typically can't be summoned. The DC of Recall Knowledge checks related to these creatures is increased by 5.",
+              "type": "trait"
+            }
+          },
+          {
+            "conditional": "$.creature_type.traits[?(@.name=='Uncommon')] == null && $.creature_type.traits[?(@.name=='Rare')] == null && $.creature_type.traits[?(@.name=='Unique')] == null",
             "item": {
               "alternate_link": {
                 "alternate_type": "legacy",
@@ -143,6 +195,12 @@
             },
             "operation": "add_item",
             "target": "$.creature_type.traits"
+          },
+          {
+            "conditional": "$.creature_type.traits[?(@.name=='Rare')] != null",
+            "operation": "replace",
+            "target": "$.creature_type.rarity",
+            "value": "Rare"
           }
         ],
         "links": [
@@ -321,6 +379,14 @@
             "damage": [
               {
                 "formula": "1d6",
+                "level_scaling": {
+                  "additive": true,
+                  "increment": "1d6",
+                  "per_levels": 2,
+                  "start_level": 3,
+                  "subtype": "level_scaling",
+                  "type": "stat_block_section"
+                },
                 "subtype": "attack_damage",
                 "type": "stat_block_section"
               }
@@ -355,7 +421,7 @@
             "type": "stat_block_section"
           },
           {
-            "ability_category": "hp_automatic",
+            "ability_category": "automatic",
             "ability_type": "ability",
             "name": "Shifting Iridescence",
             "subtype": "ability",
@@ -459,12 +525,88 @@
                   "target": "$.defense.automatic_abilities"
                 },
                 {
-                  "names": [
-                    "Explosive End"
-                  ],
-                  "operation": "add_items",
-                  "source": "$.changes[*].abilities[?(@.name=='Explosive End')]",
-                  "target": "$.interaction_abilities"
+                  "effects": [
+                    {
+                      "names": [
+                        "Explosive End"
+                      ],
+                      "operation": "add_items",
+                      "source": "$.changes[*].abilities[?(@.name=='Explosive End')]",
+                      "target": "$.interaction_abilities"
+                    },
+                    {
+                      "conditional": "$.creature_type.level >= 3 && $.creature_type.level <= 4",
+                      "operation": "replace",
+                      "target": "$.interaction_abilities[?(@.name=='Explosive End')].damage[?(@.formula=='1d6')].formula",
+                      "value": "2d6"
+                    },
+                    {
+                      "conditional": "$.creature_type.level >= 5 && $.creature_type.level <= 6",
+                      "operation": "replace",
+                      "target": "$.interaction_abilities[?(@.name=='Explosive End')].damage[?(@.formula=='1d6')].formula",
+                      "value": "3d6"
+                    },
+                    {
+                      "conditional": "$.creature_type.level >= 7 && $.creature_type.level <= 8",
+                      "operation": "replace",
+                      "target": "$.interaction_abilities[?(@.name=='Explosive End')].damage[?(@.formula=='1d6')].formula",
+                      "value": "4d6"
+                    },
+                    {
+                      "conditional": "$.creature_type.level >= 9 && $.creature_type.level <= 10",
+                      "operation": "replace",
+                      "target": "$.interaction_abilities[?(@.name=='Explosive End')].damage[?(@.formula=='1d6')].formula",
+                      "value": "5d6"
+                    },
+                    {
+                      "conditional": "$.creature_type.level >= 11 && $.creature_type.level <= 12",
+                      "operation": "replace",
+                      "target": "$.interaction_abilities[?(@.name=='Explosive End')].damage[?(@.formula=='1d6')].formula",
+                      "value": "6d6"
+                    },
+                    {
+                      "conditional": "$.creature_type.level >= 13 && $.creature_type.level <= 14",
+                      "operation": "replace",
+                      "target": "$.interaction_abilities[?(@.name=='Explosive End')].damage[?(@.formula=='1d6')].formula",
+                      "value": "7d6"
+                    },
+                    {
+                      "conditional": "$.creature_type.level >= 15 && $.creature_type.level <= 16",
+                      "operation": "replace",
+                      "target": "$.interaction_abilities[?(@.name=='Explosive End')].damage[?(@.formula=='1d6')].formula",
+                      "value": "8d6"
+                    },
+                    {
+                      "conditional": "$.creature_type.level >= 17 && $.creature_type.level <= 18",
+                      "operation": "replace",
+                      "target": "$.interaction_abilities[?(@.name=='Explosive End')].damage[?(@.formula=='1d6')].formula",
+                      "value": "9d6"
+                    },
+                    {
+                      "conditional": "$.creature_type.level >= 19 && $.creature_type.level <= 20",
+                      "operation": "replace",
+                      "target": "$.interaction_abilities[?(@.name=='Explosive End')].damage[?(@.formula=='1d6')].formula",
+                      "value": "10d6"
+                    },
+                    {
+                      "conditional": "$.creature_type.level >= 21 && $.creature_type.level <= 22",
+                      "operation": "replace",
+                      "target": "$.interaction_abilities[?(@.name=='Explosive End')].damage[?(@.formula=='1d6')].formula",
+                      "value": "11d6"
+                    },
+                    {
+                      "conditional": "$.creature_type.level >= 23 && $.creature_type.level <= 24",
+                      "operation": "replace",
+                      "target": "$.interaction_abilities[?(@.name=='Explosive End')].damage[?(@.formula=='1d6')].formula",
+                      "value": "12d6"
+                    },
+                    {
+                      "conditional": "$.creature_type.level >= 25",
+                      "operation": "replace",
+                      "target": "$.interaction_abilities[?(@.name=='Explosive End')].damage[?(@.formula=='1d6')].formula",
+                      "value": "13d6"
+                    }
+                  ]
                 },
                 {
                   "names": [
@@ -480,7 +622,7 @@
                   ],
                   "operation": "add_items",
                   "source": "$.changes[*].abilities[?(@.name=='Marrowlance')]",
-                  "target": "$.defense.automatic_abilities"
+                  "target": "$.offense.offensive_actions"
                 }
               ],
               "type": "select"

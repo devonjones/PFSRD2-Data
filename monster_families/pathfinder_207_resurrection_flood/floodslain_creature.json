@@ -47,20 +47,33 @@
     "type": "section"
   },
   "monster_family": {
-    "changes": [
+    "adjustments": [
       {
-        "change_category": "level",
-        "effects": [
-          {
-            "operation": "adjustment",
-            "target": "$.creature_type.level",
-            "value": 1
-          }
-        ],
-        "subtype": "change",
-        "text": "Increase the creature's level by 1 and change its statistics as follows.",
+        "hp_increase": "+10",
+        "starting_level": "1 or lower",
+        "subtype": "adjustment",
         "type": "stat_block_section"
       },
+      {
+        "hp_increase": "+15",
+        "starting_level": "2-4",
+        "subtype": "adjustment",
+        "type": "stat_block_section"
+      },
+      {
+        "hp_increase": "+20",
+        "starting_level": "5-19",
+        "subtype": "adjustment",
+        "type": "stat_block_section"
+      },
+      {
+        "hp_increase": "+30",
+        "starting_level": "20+",
+        "subtype": "adjustment",
+        "type": "stat_block_section"
+      }
+    ],
+    "changes": [
       {
         "change_category": "traits",
         "effects": [
@@ -239,6 +252,32 @@
       },
       {
         "change_category": "hit_points",
+        "effects": [
+          {
+            "conditional": "$.creature_type.level <= 1",
+            "operation": "adjustment",
+            "target": "$.defense.hitpoints[*].hp",
+            "value": 10
+          },
+          {
+            "conditional": "$.creature_type.level >= 2 && $.creature_type.level <= 4",
+            "operation": "adjustment",
+            "target": "$.defense.hitpoints[*].hp",
+            "value": 15
+          },
+          {
+            "conditional": "$.creature_type.level >= 5 && $.creature_type.level <= 19",
+            "operation": "adjustment",
+            "target": "$.defense.hitpoints[*].hp",
+            "value": 20
+          },
+          {
+            "conditional": "$.creature_type.level >= 20",
+            "operation": "adjustment",
+            "target": "$.defense.hitpoints[*].hp",
+            "value": 30
+          }
+        ],
         "subtype": "change",
         "text": "- Increase its Hit Points as shown on the table below.",
         "type": "stat_block_section"
@@ -274,6 +313,19 @@
         ],
         "subtype": "change",
         "text": "It also loses any traits that represented its life as a living creature, such as human and humanoid.",
+        "type": "stat_block_section"
+      },
+      {
+        "change_category": "level",
+        "effects": [
+          {
+            "operation": "adjustment",
+            "target": "$.creature_type.level",
+            "value": 1
+          }
+        ],
+        "subtype": "change",
+        "text": "Increase the creature's level by 1 and change its statistics as follows.",
         "type": "stat_block_section"
       }
     ],
@@ -629,7 +681,6 @@
           }
         },
         {
-          "ability_category": "automatic",
           "ability_type": "ability",
           "links": [
             {
@@ -754,7 +805,7 @@
           "type": "stat_block_section"
         },
         {
-          "ability_category": "hp_automatic",
+          "ability_category": "automatic",
           "ability_type": "ability",
           "name": "Hard to Burn",
           "subtype": "ability",
@@ -815,7 +866,7 @@
           "type": "stat_block_section"
         },
         {
-          "ability_category": "special_sense",
+          "ability_category": "offensive",
           "ability_type": "ability",
           "name": "Swimmer",
           "subtype": "ability",
@@ -844,6 +895,15 @@
             {
               "damage_type": "bludgeoning",
               "formula": "1d8",
+              "level_scaling": {
+                "additive": false,
+                "increment": "1d8",
+                "minimum": "1d8",
+                "per_levels": 1,
+                "start_level": 1,
+                "subtype": "level_scaling",
+                "type": "stat_block_section"
+              },
               "subtype": "attack_damage",
               "type": "stat_block_section"
             }

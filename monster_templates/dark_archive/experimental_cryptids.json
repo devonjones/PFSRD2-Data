@@ -279,7 +279,7 @@
             }
           },
           {
-            "ability_category": "hp_automatic",
+            "ability_category": "automatic",
             "ability_type": "ability",
             "links": [
               {
@@ -310,7 +310,7 @@
             "type": "stat_block_section"
           },
           {
-            "ability_category": "special_sense",
+            "ability_category": "automatic",
             "ability_type": "ability",
             "links": [
               {
@@ -390,6 +390,14 @@
             "damage": [
               {
                 "formula": "1d6",
+                "level_scaling": {
+                  "additive": false,
+                  "increment": "1d6",
+                  "per_levels": 1,
+                  "start_level": 1,
+                  "subtype": "level_scaling",
+                  "type": "stat_block_section"
+                },
                 "subtype": "attack_damage",
                 "type": "stat_block_section"
               }
@@ -451,6 +459,31 @@
               "subtype": "action_type",
               "type": "stat_block_section"
             },
+            "damage": [
+              {
+                "formula": "1d6",
+                "level_scaling": {
+                  "steps": [
+                    {
+                      "formula": "2d6",
+                      "min_level": 9
+                    },
+                    {
+                      "formula": "3d6",
+                      "min_level": 15
+                    },
+                    {
+                      "formula": "4d6",
+                      "min_level": 18
+                    }
+                  ],
+                  "subtype": "level_scaling",
+                  "type": "stat_block_section"
+                },
+                "subtype": "attack_damage",
+                "type": "stat_block_section"
+              }
+            ],
             "name": "Power Surge",
             "saving_throw": [
               {
@@ -515,6 +548,168 @@
             "operation": "add_items",
             "source": "$.changes[*].abilities[?(@.name=='Power Surge')]",
             "target": "$.offense.offensive_actions"
+          },
+          {
+            "conditional": "$.creature_type.level >= 2 && $.creature_type.level <= 2",
+            "operation": "replace",
+            "target": "$.offense.offensive_actions[?(@.name=='Energy Wave')].ability.damage[?(@.formula=='1d6')].formula",
+            "value": "2d6"
+          },
+          {
+            "conditional": "$.creature_type.level >= 3 && $.creature_type.level <= 3",
+            "operation": "replace",
+            "target": "$.offense.offensive_actions[?(@.name=='Energy Wave')].ability.damage[?(@.formula=='1d6')].formula",
+            "value": "3d6"
+          },
+          {
+            "conditional": "$.creature_type.level >= 4 && $.creature_type.level <= 4",
+            "operation": "replace",
+            "target": "$.offense.offensive_actions[?(@.name=='Energy Wave')].ability.damage[?(@.formula=='1d6')].formula",
+            "value": "4d6"
+          },
+          {
+            "conditional": "$.creature_type.level >= 5 && $.creature_type.level <= 5",
+            "operation": "replace",
+            "target": "$.offense.offensive_actions[?(@.name=='Energy Wave')].ability.damage[?(@.formula=='1d6')].formula",
+            "value": "5d6"
+          },
+          {
+            "conditional": "$.creature_type.level >= 6 && $.creature_type.level <= 6",
+            "operation": "replace",
+            "target": "$.offense.offensive_actions[?(@.name=='Energy Wave')].ability.damage[?(@.formula=='1d6')].formula",
+            "value": "6d6"
+          },
+          {
+            "conditional": "$.creature_type.level >= 7 && $.creature_type.level <= 7",
+            "operation": "replace",
+            "target": "$.offense.offensive_actions[?(@.name=='Energy Wave')].ability.damage[?(@.formula=='1d6')].formula",
+            "value": "7d6"
+          },
+          {
+            "conditional": "$.creature_type.level >= 8 && $.creature_type.level <= 8",
+            "operation": "replace",
+            "target": "$.offense.offensive_actions[?(@.name=='Energy Wave')].ability.damage[?(@.formula=='1d6')].formula",
+            "value": "8d6"
+          },
+          {
+            "conditional": "$.creature_type.level >= 9 && $.creature_type.level <= 9",
+            "operation": "replace",
+            "target": "$.offense.offensive_actions[?(@.name=='Energy Wave')].ability.damage[?(@.formula=='1d6')].formula",
+            "value": "9d6"
+          },
+          {
+            "conditional": "$.creature_type.level >= 10 && $.creature_type.level <= 10",
+            "operation": "replace",
+            "target": "$.offense.offensive_actions[?(@.name=='Energy Wave')].ability.damage[?(@.formula=='1d6')].formula",
+            "value": "10d6"
+          },
+          {
+            "conditional": "$.creature_type.level >= 11 && $.creature_type.level <= 11",
+            "operation": "replace",
+            "target": "$.offense.offensive_actions[?(@.name=='Energy Wave')].ability.damage[?(@.formula=='1d6')].formula",
+            "value": "11d6"
+          },
+          {
+            "conditional": "$.creature_type.level >= 12 && $.creature_type.level <= 12",
+            "operation": "replace",
+            "target": "$.offense.offensive_actions[?(@.name=='Energy Wave')].ability.damage[?(@.formula=='1d6')].formula",
+            "value": "12d6"
+          },
+          {
+            "conditional": "$.creature_type.level >= 13 && $.creature_type.level <= 13",
+            "operation": "replace",
+            "target": "$.offense.offensive_actions[?(@.name=='Energy Wave')].ability.damage[?(@.formula=='1d6')].formula",
+            "value": "13d6"
+          },
+          {
+            "conditional": "$.creature_type.level >= 14 && $.creature_type.level <= 14",
+            "operation": "replace",
+            "target": "$.offense.offensive_actions[?(@.name=='Energy Wave')].ability.damage[?(@.formula=='1d6')].formula",
+            "value": "14d6"
+          },
+          {
+            "conditional": "$.creature_type.level >= 15 && $.creature_type.level <= 15",
+            "operation": "replace",
+            "target": "$.offense.offensive_actions[?(@.name=='Energy Wave')].ability.damage[?(@.formula=='1d6')].formula",
+            "value": "15d6"
+          },
+          {
+            "conditional": "$.creature_type.level >= 16 && $.creature_type.level <= 16",
+            "operation": "replace",
+            "target": "$.offense.offensive_actions[?(@.name=='Energy Wave')].ability.damage[?(@.formula=='1d6')].formula",
+            "value": "16d6"
+          },
+          {
+            "conditional": "$.creature_type.level >= 17 && $.creature_type.level <= 17",
+            "operation": "replace",
+            "target": "$.offense.offensive_actions[?(@.name=='Energy Wave')].ability.damage[?(@.formula=='1d6')].formula",
+            "value": "17d6"
+          },
+          {
+            "conditional": "$.creature_type.level >= 18 && $.creature_type.level <= 18",
+            "operation": "replace",
+            "target": "$.offense.offensive_actions[?(@.name=='Energy Wave')].ability.damage[?(@.formula=='1d6')].formula",
+            "value": "18d6"
+          },
+          {
+            "conditional": "$.creature_type.level >= 19 && $.creature_type.level <= 19",
+            "operation": "replace",
+            "target": "$.offense.offensive_actions[?(@.name=='Energy Wave')].ability.damage[?(@.formula=='1d6')].formula",
+            "value": "19d6"
+          },
+          {
+            "conditional": "$.creature_type.level >= 20 && $.creature_type.level <= 20",
+            "operation": "replace",
+            "target": "$.offense.offensive_actions[?(@.name=='Energy Wave')].ability.damage[?(@.formula=='1d6')].formula",
+            "value": "20d6"
+          },
+          {
+            "conditional": "$.creature_type.level >= 21 && $.creature_type.level <= 21",
+            "operation": "replace",
+            "target": "$.offense.offensive_actions[?(@.name=='Energy Wave')].ability.damage[?(@.formula=='1d6')].formula",
+            "value": "21d6"
+          },
+          {
+            "conditional": "$.creature_type.level >= 22 && $.creature_type.level <= 22",
+            "operation": "replace",
+            "target": "$.offense.offensive_actions[?(@.name=='Energy Wave')].ability.damage[?(@.formula=='1d6')].formula",
+            "value": "22d6"
+          },
+          {
+            "conditional": "$.creature_type.level >= 23 && $.creature_type.level <= 23",
+            "operation": "replace",
+            "target": "$.offense.offensive_actions[?(@.name=='Energy Wave')].ability.damage[?(@.formula=='1d6')].formula",
+            "value": "23d6"
+          },
+          {
+            "conditional": "$.creature_type.level >= 24 && $.creature_type.level <= 24",
+            "operation": "replace",
+            "target": "$.offense.offensive_actions[?(@.name=='Energy Wave')].ability.damage[?(@.formula=='1d6')].formula",
+            "value": "24d6"
+          },
+          {
+            "conditional": "$.creature_type.level >= 25",
+            "operation": "replace",
+            "target": "$.offense.offensive_actions[?(@.name=='Energy Wave')].ability.damage[?(@.formula=='1d6')].formula",
+            "value": "25d6"
+          },
+          {
+            "conditional": "$.creature_type.level >= 9 && $.creature_type.level <= 14",
+            "operation": "replace",
+            "target": "$.offense.offensive_actions[?(@.name=='Power Surge')].ability.damage[?(@.formula=='1d6')].formula",
+            "value": "2d6"
+          },
+          {
+            "conditional": "$.creature_type.level >= 15 && $.creature_type.level <= 17",
+            "operation": "replace",
+            "target": "$.offense.offensive_actions[?(@.name=='Power Surge')].ability.damage[?(@.formula=='1d6')].formula",
+            "value": "3d6"
+          },
+          {
+            "conditional": "$.creature_type.level >= 18",
+            "operation": "replace",
+            "target": "$.offense.offensive_actions[?(@.name=='Power Surge')].ability.damage[?(@.formula=='1d6')].formula",
+            "value": "4d6"
           }
         ],
         "links": [

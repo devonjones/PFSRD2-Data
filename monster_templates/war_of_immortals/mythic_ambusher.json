@@ -46,56 +46,123 @@
     "text": "This product is licensed under the ORC License to be held in the Library of Congress and available online at various locations including paizo.com/orclicense, azoralaw.com/orclicense, and others. All warranties are disclaimed as set forth therein.",
     "type": "section"
   },
-  "links": [
-    {
-      "alt": "mythic abilities",
-      "aonid": 3341,
-      "game-obj": "Rules",
-      "name": "mythic abilities",
-      "type": "link"
-    }
-  ],
   "monster_template": {
-    "abilities": [
+    "changes": [
       {
-        "ability_category": "interaction",
-        "ability_type": "ability",
+        "abilities": [
+          {
+            "ability_category": "interaction",
+            "ability_type": "ability",
+            "links": [
+              {
+                "alt": "extreme skill value",
+                "aonid": 2885,
+                "game-obj": "Rules",
+                "name": "extreme skill value",
+                "type": "link"
+              }
+            ],
+            "name": "Ambush Excellence",
+            "subtype": "ability",
+            "text": "A mythic ambusher is exceptional at hiding itself. It uses the extreme skill value for a creature of its level as its Stealth modifier.",
+            "type": "stat_block_section"
+          },
+          {
+            "ability_category": "automatic",
+            "ability_type": "ability",
+            "name": "Mythic Weakness (Frailty)",
+            "subtype": "ability",
+            "text": "A mythic ambusher relies on stealth and subterfuge. It can't gain mythic immunity to Strikes or mythic resistance.",
+            "type": "stat_block_section"
+          },
+          {
+            "ability_category": "automatic",
+            "ability_type": "ability",
+            "name": "Hazard Immunity",
+            "subtype": "ability",
+            "text": "A mythic ambusher never triggers the reactions of hazards in its own lair and is immune to the negative consequences of damaging area effects created by hazards in its lair.",
+            "type": "stat_block_section"
+          },
+          {
+            "ability_category": "automatic",
+            "ability_type": "ability",
+            "name": "Mythic Resilience",
+            "subtype": "ability",
+            "text": "A mythic ambusher of any level gains mythic resilience for Reflex saving throws. It gains mythic resilience for its other saves at 7th and 13th level as normal.",
+            "type": "stat_block_section"
+          }
+        ],
+        "change_category": "abilities",
+        "effects": [
+          {
+            "name": "Mythic",
+            "operation": "add_item",
+            "target": "$.creature_type.creature_types"
+          },
+          {
+            "item": {
+              "edition": "remastered",
+              "game-id": "40b5d9c5e49dbe2aea5d7ecf38d950f3",
+              "game-obj": "Traits",
+              "name": "Mythic",
+              "sources": [
+                {
+                  "link": {
+                    "alt": "War of Immortals pg. 69",
+                    "aonid": 232,
+                    "game-obj": "Sources",
+                    "name": "War of Immortals pg. 69",
+                    "type": "link"
+                  },
+                  "name": "War of Immortals",
+                  "page": 69,
+                  "type": "source"
+                }
+              ],
+              "text": "Options with this trait grant or utilize mythic power. Feats with the mythic trait can only be taken by mythic characters, who are typically characters with a mythic Calling.  \n  \n Monsters with the mythic trait have access to a pool of Mythic Points and are particularly strong for creatures of their level. Many mythic monsters are either resistant or entirely immune to attacks from non-mythic creatures and weapons.  \n  \n Spells with the mythic trait require the expenditure of a Mythic Point in order to be cast, and items with the mythic trait require the expenditure of a Mythic Point in order to use their activated abilities.  \n  \n Weapons with the mythic trait overcome the resistances and immunities of mythic monsters.",
+              "type": "trait"
+            },
+            "operation": "add_item",
+            "target": "$.creature_type.traits"
+          },
+          {
+            "item": {
+              "name": "Stealth",
+              "subtype": "skill",
+              "type": "stat_block_section"
+            },
+            "operation": "add_item",
+            "target": "$.statistics.skills",
+            "value_from": "$.statistics.skills | extreme_for_level"
+          },
+          {
+            "names": [
+              "Hazard Immunity"
+            ],
+            "operation": "add_items",
+            "source": "$.changes[*].abilities[?(@.name=='Hazard Immunity')]",
+            "target": "$.defense.automatic_abilities"
+          },
+          {
+            "names": [
+              "Mythic Weakness (Frailty)"
+            ],
+            "operation": "add_items",
+            "source": "$.changes[*].abilities[?(@.name=='Mythic Weakness (Frailty)')]",
+            "target": "$.defense.automatic_abilities"
+          }
+        ],
         "links": [
           {
-            "alt": "extreme skill value",
-            "aonid": 2885,
+            "alt": "mythic abilities",
+            "aonid": 3341,
             "game-obj": "Rules",
-            "name": "extreme skill value",
+            "name": "mythic abilities",
             "type": "link"
           }
         ],
-        "name": "Ambush Excellence",
-        "subtype": "ability",
-        "text": "A mythic ambusher is exceptional at hiding itself. It uses the extreme skill value for a creature of its level as its Stealth modifier.",
-        "type": "stat_block_section"
-      },
-      {
-        "ability_category": "special_sense",
-        "ability_type": "ability",
-        "name": "Mythic Weakness",
-        "subtype": "ability",
-        "text": "(Frailty) A mythic ambusher relies on stealth and subterfuge. It can't gain mythic immunity to Strikes or mythic resistance.",
-        "type": "stat_block_section"
-      },
-      {
-        "ability_category": "automatic",
-        "ability_type": "ability",
-        "name": "Hazard Immunity",
-        "subtype": "ability",
-        "text": "A mythic ambusher never triggers the reactions of hazards in its own lair and is immune to the negative consequences of damaging area effects created by hazards in its lair.",
-        "type": "stat_block_section"
-      },
-      {
-        "ability_category": "automatic",
-        "ability_type": "ability",
-        "name": "Mythic Resilience",
-        "subtype": "ability",
-        "text": "A mythic ambusher of any level gains mythic resilience for Reflex saving throws. It gains mythic resilience for its other saves at 7th and 13th level as normal.",
+        "subtype": "change",
+        "text": "Add the listed mythic abilities up to the creature's level.",
         "type": "stat_block_section"
       }
     ],
@@ -149,6 +216,6 @@
       "type": "source"
     }
   ],
-  "text": "Add the listed mythic abilities up to the creature's level.  \n  \n Mythic ambushers are monsters that lie in wait, often using their mythic power to conceal themselves or otherwise prepare their lairs for unfortunate intruders.",
+  "text": "Mythic ambushers are monsters that lie in wait, often using their mythic power to conceal themselves or otherwise prepare their lairs for unfortunate intruders.",
   "type": "monster_template"
 }

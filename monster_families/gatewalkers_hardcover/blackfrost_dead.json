@@ -67,6 +67,58 @@
         "change_category": "traits",
         "effects": [
           {
+            "operation": "replace",
+            "target": "$.creature_type.traits[?(@.name=='Uncommon')]",
+            "value": {
+              "alternate_link": {
+                "alternate_type": "legacy",
+                "aonid": 137,
+                "game-obj": "Traits",
+                "type": "alternate_link"
+              },
+              "classes": [
+                "rarity"
+              ],
+              "edition": "remastered",
+              "game-id": "e4b0e4f5f4b3d4cad3bea67ec077e297",
+              "game-obj": "Traits",
+              "links": [
+                {
+                  "alt": "Recall Knowledge",
+                  "aonid": 26,
+                  "game-obj": "Actions",
+                  "name": "Recall Knowledge",
+                  "type": "link"
+                }
+              ],
+              "name": "Rare",
+              "sources": [
+                {
+                  "errata": {
+                    "alt": "2.0",
+                    "aonid": 216,
+                    "game-obj": "Sources",
+                    "name": "2.0",
+                    "type": "link"
+                  },
+                  "link": {
+                    "alt": "Player Core pg. 11",
+                    "aonid": 216,
+                    "game-obj": "Sources",
+                    "name": "Player Core pg. 11",
+                    "type": "link"
+                  },
+                  "name": "Player Core",
+                  "page": 11,
+                  "type": "source"
+                }
+              ],
+              "text": "This rarity indicates that a rules element is very difficult to find in the game world. A rare feat, spell, item or the like is available to players only if the GM decides to include it in the game, typically through discovery during play. Creatures with this trait are rare. They typically can't be summoned. The DC of Recall Knowledge checks related to these creatures is increased by 5.",
+              "type": "trait"
+            }
+          },
+          {
+            "conditional": "$.creature_type.traits[?(@.name=='Uncommon')] == null && $.creature_type.traits[?(@.name=='Rare')] == null && $.creature_type.traits[?(@.name=='Unique')] == null",
             "item": {
               "alternate_link": {
                 "alternate_type": "legacy",
@@ -116,6 +168,12 @@
             },
             "operation": "add_item",
             "target": "$.creature_type.traits"
+          },
+          {
+            "conditional": "$.creature_type.traits[?(@.name=='Rare')] != null",
+            "operation": "replace",
+            "target": "$.creature_type.rarity",
+            "value": "Rare"
           }
         ],
         "subtype": "change",
@@ -431,6 +489,15 @@
             {
               "damage_type": "mental",
               "formula": "1d4",
+              "level_scaling": {
+                "additive": false,
+                "increment": "1d4",
+                "minimum": "2d4",
+                "per_levels": 1,
+                "start_level": 1,
+                "subtype": "level_scaling",
+                "type": "stat_block_section"
+              },
               "subtype": "attack_damage",
               "type": "stat_block_section"
             }
@@ -530,6 +597,15 @@
             {
               "damage_type": "cold",
               "formula": "1d8",
+              "level_scaling": {
+                "additive": false,
+                "increment": "1d8",
+                "minimum": "3d8",
+                "per_levels": 1,
+                "start_level": 1,
+                "subtype": "level_scaling",
+                "type": "stat_block_section"
+              },
               "subtype": "attack_damage",
               "type": "stat_block_section"
             },
