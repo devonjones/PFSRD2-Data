@@ -1999,19 +1999,6 @@
         "type": "stat_block_section",
         "value": 34
       },
-      "automatic_abilities": [
-        {
-          "ability_type": "automatic",
-          "action_type": {
-            "name": "Free Action",
-            "subtype": "action_type",
-            "type": "stat_block_section"
-          },
-          "name": "Shadow Escape",
-          "subtype": "ability",
-          "type": "stat_block_section"
-        }
-      ],
       "hitpoints": [
         {
           "automatic_abilities": [
@@ -2236,6 +2223,21 @@
           ]
         }
       ],
+      "reactive_abilities": [
+        {
+          "ability_type": "reactive",
+          "action_type": {
+            "name": "Free Action",
+            "subtype": "action_type",
+            "type": "stat_block_section"
+          },
+          "effect": "The strigoi uses Shadow Form. They can take move actions to move toward their coffin even though they're at 0 HP. While at 0 HP in this form, the strigoi is unaffected by further damage. Once the strigoi reaches their coffin, or if they haven't done so within 2 hours, they automatically return to their physical form, unconscious.",
+          "name": "Shadow Escape",
+          "subtype": "ability",
+          "trigger": "The strigoi is reduced to 0 HP",
+          "type": "stat_block_section"
+        }
+      ],
       "saves": {
         "fort": {
           "name": "Fort",
@@ -2418,8 +2420,18 @@
         {
           "ability": {
             "ability_type": "offensive",
+            "links": [
+              {
+                "alt": "true vampire",
+                "aonid": 480,
+                "game-obj": "MonsterFamilies",
+                "name": "true vampire",
+                "type": "link"
+              }
+            ],
             "name": "Create Servitor",
             "subtype": "ability",
+            "text": "As true vampire, but the victim must have been slain either by Domain of Dusk or Drink Essence. A victim that's 8th level or higher becomes a strigoi servant, while a lower-level victim instead becomes a moroi vampire.",
             "traits": [
               {
                 "alternate_link": {
@@ -2810,8 +2822,27 @@
               "subtype": "action_type",
               "type": "stat_block_section"
             },
+            "links": [
+              {
+                "alt": "stunned 1",
+                "aonid": 36,
+                "game-obj": "Conditions",
+                "name": "stunned 1",
+                "type": "link"
+              }
+            ],
             "name": "Shadow Form",
+            "saving_throw": [
+              {
+                "dc": 16,
+                "save_type": "Flat Check",
+                "subtype": "save_dc",
+                "text": "DC 16 flat check",
+                "type": "stat_block_section"
+              }
+            ],
             "subtype": "ability",
+            "text": "The strigoi reverts to pure shadow and absorbs its body and its gear into the darkness, or it shifts back to its physical form. In shadow form, the strigoi gains a climb Speed equal to its land Speed and can move through any gap that isn't airtight. However, it can only move along solid surfaces that aren't highly reflective, not liquid or mirrored surfaces. If the surface it's on is destroyed, the strigoi returns to physical form and is stunned 1. The strigoi loses fast healing while in shadow form but can remain in shadow form indefinitely. A strigoi that is exposed to sunlight while in shadow form becomes slowed 2 and must attempt a DC 16 flat check at the end of each of its turns. If it fails this flat check, it is destroyed, the shadow vanishing with a blood-curdling wail.",
             "traits": [
               {
                 "alternate_link": {
