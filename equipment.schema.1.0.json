@@ -88,6 +88,30 @@
         "requirement": {
           "type": "string"
         },
+        "restricted_to": {
+          "additionalProperties": false,
+          "description": "The one body part this usage works with, and the words that say so, in their printed place (\"tail only, \", \" (grabbed by claws only)\").",
+          "properties": {
+            "body_part": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "printed": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "body_part",
+            "printed"
+          ],
+          "type": "object"
+        },
+        "roll": {
+          "description": "The roll that selects this row of a random table (\"3\", \"1–2\").",
+          "pattern": "^\\d+(–\\d+)?$",
+          "type": "string"
+        },
         "saving_throw": {
           "$ref": "#/definitions/save_dc"
         },

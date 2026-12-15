@@ -80,7 +80,7 @@
           "$ref": "#/definitions/modifiers"
         },
         "name": {
-          "$comment": "Wheel of Misery's d6 rows still parse as abilities named 1-6, so hazard ability names have no minLength yet. Add minLength 2 here when PFSRD2-Parser-2lpx (random tables) lands.",
+          "minLength": 2,
           "pattern": "\\w",
           "type": "string"
         },
@@ -97,6 +97,30 @@
           "type": "string"
         },
         "requirements": {
+          "type": "string"
+        },
+        "restricted_to": {
+          "additionalProperties": false,
+          "description": "The one body part this usage works with, and the words that say so, in their printed place (\"tail only, \", \" (grabbed by claws only)\").",
+          "properties": {
+            "body_part": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "printed": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "body_part",
+            "printed"
+          ],
+          "type": "object"
+        },
+        "roll": {
+          "description": "The roll that selects this row of a random table (\"3\", \"1–2\").",
+          "pattern": "^\\d+(–\\d+)?$",
           "type": "string"
         },
         "saving_throw": {
@@ -482,11 +506,22 @@
             "shepherd's touch"
           ]
         },
+        "damage_word": {
+          "description": "The print says \"<type> damage\".",
+          "type": "boolean"
+        },
         "effect": {
           "type": "string"
         },
         "formula": {
           "type": "string"
+        },
+        "joiner": {
+          "description": "The word joining this damage to the previous entry.",
+          "enum": [
+            "plus",
+            "and"
+          ]
         },
         "level_scaling": {
           "$ref": "#/definitions/level_scaling"
