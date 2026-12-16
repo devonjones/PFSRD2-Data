@@ -25,6 +25,10 @@
           },
           "type": "array"
         },
+        "as_creature": {
+          "description": "Change Shape: the creature whose shapes this usage borrows, printed as \"as vampire\".",
+          "type": "string"
+        },
         "context": {
           "type": "string"
         },
@@ -44,6 +48,12 @@
           },
           "type": "array"
         },
+        "dc_separator": {
+          "description": "The separator printed before a UMA usage's DC when it is not a comma.",
+          "enum": [
+            ";"
+          ]
+        },
         "degree_effects": {
           "additionalItems": false,
           "items": {
@@ -59,6 +69,38 @@
         },
         "failure": {
           "type": "string"
+        },
+        "forms": {
+          "additionalItems": false,
+          "description": "Change Shape: the shapes a usage prints in short form.",
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "details": {
+                "description": "What changes in this shape, as printed after \"with\".",
+                "type": "string"
+              },
+              "form": {
+                "type": "string"
+              },
+              "size": {
+                "enum": [
+                  "Tiny",
+                  "Small",
+                  "Medium",
+                  "Large",
+                  "Huge",
+                  "Gargantuan"
+                ]
+              }
+            },
+            "required": [
+              "form",
+              "details"
+            ],
+            "type": "object"
+          },
+          "type": "array"
         },
         "frequency": {
           "type": "string"
@@ -99,6 +141,34 @@
         "requirements": {
           "type": "string"
         },
+        "restricted_to": {
+          "additionalProperties": false,
+          "description": "The one body part this usage works with, and the words that say so, in their printed place (\"tail only, \", \" (grabbed by claws only)\").",
+          "properties": {
+            "body_part": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "printed": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "body_part",
+            "printed"
+          ],
+          "type": "object"
+        },
+        "roll": {
+          "description": "The roll that selects this row of a random table (\"3\", \"1–2\").",
+          "pattern": "^\\d+(–\\d+)?$",
+          "type": "string"
+        },
+        "rupture": {
+          "description": "Swallow Whole's Rupture value.",
+          "type": "integer"
+        },
         "saving_throw": {
           "additionalItems": false,
           "items": {
@@ -127,11 +197,55 @@
         "success": {
           "type": "string"
         },
+        "target_size": {
+          "additionalProperties": false,
+          "description": "Largest creature size a UMA usage affects (Swallow Whole, Trample).",
+          "properties": {
+            "or_smaller": {
+              "type": "boolean"
+            },
+            "printed": {
+              "description": "The size as printed, when the book's capitalization differs.",
+              "type": "string"
+            },
+            "size": {
+              "enum": [
+                "Tiny",
+                "Small",
+                "Medium",
+                "Large",
+                "Huge",
+                "Gargantuan"
+              ]
+            }
+          },
+          "required": [
+            "size",
+            "or_smaller"
+          ],
+          "type": "object"
+        },
         "text": {
           "type": "string"
         },
         "traits": {
           "$ref": "#/definitions/traits"
+        },
+        "trample_strike": {
+          "additionalProperties": false,
+          "description": "The Strike a Trample usage makes.",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "name"
+          ],
+          "type": "object"
         },
         "trigger": {
           "type": "string"
@@ -144,6 +258,14 @@
         },
         "universal_monster_ability": {
           "$ref": "#/definitions/universal_monster_ability"
+        },
+        "unparsed_prefix": {
+          "description": "Printed text before the UMA usage parameters that no field captures.",
+          "type": "string"
+        },
+        "unparsed_suffix": {
+          "description": "Printed text after the UMA usage parameters that no field captures.",
+          "type": "string"
         },
         "value": {
           "type": "integer"
@@ -220,6 +342,22 @@
         "type",
         "subtype"
       ],
+      "type": "object"
+    },
+    "adjustment": {
+      "additionalProperties": true,
+      "properties": {
+        "subtype": {
+          "enum": [
+            "adjustment"
+          ]
+        },
+        "type": {
+          "enum": [
+            "stat_block_section"
+          ]
+        }
+      },
       "type": "object"
     },
     "affliction_stage": {
@@ -502,11 +640,22 @@
             "shepherd's touch"
           ]
         },
+        "damage_word": {
+          "description": "The print says \"<type> damage\".",
+          "type": "boolean"
+        },
         "effect": {
           "type": "string"
         },
         "formula": {
           "type": "string"
+        },
+        "joiner": {
+          "description": "The word joining this damage to the previous entry.",
+          "enum": [
+            "plus",
+            "and"
+          ]
         },
         "level_scaling": {
           "$ref": "#/definitions/level_scaling"
@@ -940,6 +1089,42 @@
       ],
       "type": "object"
     },
+    "equivalent_link": {
+      "additionalProperties": false,
+      "properties": {
+        "edition": {
+          "enum": [
+            "legacy",
+            "remastered"
+          ]
+        },
+        "entry_type": {
+          "enum": [
+            "monster_templates",
+            "monster_families"
+          ]
+        },
+        "game_id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "equivalent_link"
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "game_id",
+        "entry_type",
+        "name",
+        "edition"
+      ],
+      "type": "object"
+    },
     "family": {
       "additionalProperties": false,
       "properties": {
@@ -955,6 +1140,9 @@
             "remastered"
           ]
         },
+        "equivalent_link": {
+          "$ref": "#/definitions/equivalent_link"
+        },
         "game-id": {
           "type": "string"
         },
@@ -962,6 +1150,9 @@
           "enum": [
             "MonsterFamilies"
           ]
+        },
+        "image": {
+          "$ref": "#/definitions/image"
         },
         "license": {
           "$ref": "#/definitions/license"
@@ -983,6 +1174,13 @@
               "additionalItems": false,
               "items": {
                 "type": "object"
+              },
+              "type": "array"
+            },
+            "adjustments": {
+              "additionalItems": false,
+              "items": {
+                "$ref": "#/definitions/adjustment"
               },
               "type": "array"
             },

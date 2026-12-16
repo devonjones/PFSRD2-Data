@@ -22,40 +22,6 @@
         "name": "Core Rulebook",
         "text": "**Pathfinder Core Rulebook (Second Edition)** \u00a9 2019, Paizo Inc.; Designers: Logan Bonner, Jason Bulmahn, Stephen Radney-MacFarland, and Mark Seifter.",
         "type": "section"
-      },
-      {
-        "name": "Attribution",
-        "sections": [
-          {
-            "name": "Player Core",
-            "text": "***Pathfinder Player Core*** \u00a9 2023 Paizo Inc., Designed by Logan Bonner, Jason Bulmahn, Stephen Radney-MacFarland, and Mark Seifter. Authors: Alexander Augunas, Kate Baker, Logan Bonner, Jason Bulmahn, Carlos Cabrera, Calder CaDavid, James Case, Eleanor Ferron, Steven Hammond, Joan Hong, Vanessa Hoskins, James Jacobs, Jenny Jarzabski, Erik Keith, Dustin Knight, Lyz Liddell, Luis Loza, Patchen Mortimer, Dennis Muldoon, Stephen Radney-MacFarland, Mikhail Rekun, David N. Ross, Michael Sayre, Mark Seifter, Kendra Leigh Speedling, Mark Thompson, Clark Valentine, Andrew White, Landon Winkler, and Linda Zayas-Palmer",
-            "type": "section"
-          }
-        ],
-        "text": "This product is based on the following Licensed Material:",
-        "type": "section"
-      },
-      {
-        "name": "Attributing us",
-        "sections": [
-          {
-            "name": "Pathfinder Open Reference",
-            "text": "\u00a9 2023 Masterwork Tools LLC, Authors: Devon Jones, Monica Jones.",
-            "type": "section"
-          }
-        ],
-        "text": "If you use our Licensed Material in your own published works, please credit us as follows:",
-        "type": "section"
-      },
-      {
-        "name": "Reserved Material",
-        "text": "Reserved Material elements in this product include, but may not be limited to: [none]",
-        "type": "section"
-      },
-      {
-        "name": "Expressly Designated Licensed Material",
-        "text": "The following elements are owned by the Licensor and would otherwise constitute Reserved Material and are hereby designated as Licensed Material: [None].",
-        "type": "section"
       }
     ],
     "subtype": "license",
@@ -132,6 +98,36 @@
           "type": "link"
         },
         "monster_family": {
+          "adjustments": [
+            {
+              "hp_increase": "+25",
+              "starting_level": "4 or lower",
+              "subtype": "adjustment",
+              "type": "stat_block_section",
+              "weakness_to_silver": "5"
+            },
+            {
+              "hp_increase": "+35",
+              "starting_level": "5-7",
+              "subtype": "adjustment",
+              "type": "stat_block_section",
+              "weakness_to_silver": "7"
+            },
+            {
+              "hp_increase": "+50",
+              "starting_level": "8-14",
+              "subtype": "adjustment",
+              "type": "stat_block_section",
+              "weakness_to_silver": "10"
+            },
+            {
+              "hp_increase": "+75",
+              "starting_level": "15+",
+              "subtype": "adjustment",
+              "type": "stat_block_section",
+              "weakness_to_silver": "15"
+            }
+          ],
           "changes": [
             {
               "change_category": "traits",
@@ -142,9 +138,87 @@
                   "target": "$.creature_type.creature_types"
                 },
                 {
+                  "item": {
+                    "alternate_link": {
+                      "alternate_type": "legacy",
+                      "aonid": 20,
+                      "game-obj": "Traits",
+                      "type": "alternate_link"
+                    },
+                    "edition": "remastered",
+                    "game-id": "28f1c378d01673d4b58ae0b8c7d35631",
+                    "game-obj": "Traits",
+                    "name": "Beast",
+                    "sources": [
+                      {
+                        "errata": {
+                          "alt": "2.0",
+                          "aonid": 216,
+                          "game-obj": "Sources",
+                          "name": "2.0",
+                          "type": "link"
+                        },
+                        "link": {
+                          "alt": "Player Core pg. 453",
+                          "aonid": 216,
+                          "game-obj": "Sources",
+                          "name": "Player Core pg. 453",
+                          "type": "link"
+                        },
+                        "name": "Player Core",
+                        "page": 453,
+                        "type": "source"
+                      }
+                    ],
+                    "text": "A creature similar to an animal but with an Intelligence modifier of \u20133 or higher is usually a beast. Unlike an animal, a beast might be able to speak and reason.",
+                    "type": "trait"
+                  },
+                  "operation": "add_item",
+                  "target": "$.creature_type.traits"
+                },
+                {
                   "name": "Werecreature",
                   "operation": "add_item",
                   "target": "$.creature_type.creature_types"
+                },
+                {
+                  "item": {
+                    "alternate_link": {
+                      "alternate_type": "legacy",
+                      "aonid": 243,
+                      "game-obj": "Traits",
+                      "type": "alternate_link"
+                    },
+                    "edition": "remastered",
+                    "game-id": "b4b387c0343a147a1f652dcecc1dbb26",
+                    "game-obj": "Traits",
+                    "name": "Werecreature",
+                    "sources": [
+                      {
+                        "errata": {
+                          "alt": "2.0",
+                          "aonid": 218,
+                          "game-obj": "Sources",
+                          "name": "2.0",
+                          "type": "link"
+                        },
+                        "link": {
+                          "alt": "GM Core pg. 335",
+                          "aonid": 218,
+                          "game-obj": "Sources",
+                          "name": "GM Core pg. 335",
+                          "type": "link"
+                        },
+                        "name": "GM Core",
+                        "page": 335,
+                        "type": "source"
+                      }
+                    ],
+                    "text": "These shapechanging creatures either are naturally able to shift between animal, humanoid, and hybrid forms or are afflicted with a curse that forces them to shift involuntarily.",
+                    "type": "trait"
+                  },
+                  "operation": "add_item",
+                  "target": "$.creature_type.traits"
                 }
               ],
               "subtype": "change",
@@ -153,13 +227,6 @@
             },
             {
               "change_category": "size",
-              "effects": [
-                {
-                  "operation": "size_increment",
-                  "target": "$.creature_type.size",
-                  "value": 1
-                }
-              ],
               "subtype": "change",
               "text": "- Increase its size by one category if the animal is a larger size than the base humanoid.",
               "type": "stat_block_section"
@@ -175,6 +242,11 @@
                 {
                   "operation": "adjustment",
                   "target": "$.offense.offensive_actions[*].attack.bonus.bonuses",
+                  "value": 1
+                },
+                {
+                  "operation": "adjustment",
+                  "target": "$.offense.offensive_actions[*].spells.spell_attack",
                   "value": 1
                 },
                 {
@@ -257,6 +329,11 @@
                   },
                   "operation": "add_item",
                   "target": "$.offense.offensive_actions[*].ability.damage"
+                },
+                {
+                  "item": "+2 damage (Werecreature, limited use)",
+                  "operation": "add_item",
+                  "target": "$.offense.offensive_actions[*].spells.notes"
                 }
               ],
               "subtype": "change",
@@ -264,16 +341,31 @@
               "type": "stat_block_section"
             },
             {
-              "change_category": "weaknesses",
+              "change_category": "hit_points",
               "effects": [
                 {
-                  "item": {
-                    "name": "silver",
-                    "subtype": "weakness",
-                    "type": "stat_block_section"
-                  },
-                  "operation": "add_item",
-                  "target": "$.defense.hitpoints[*].weaknesses"
+                  "conditional": "$.creature_type.level <= 4",
+                  "operation": "adjustment",
+                  "target": "$.defense.hitpoints[*].hp",
+                  "value": 25
+                },
+                {
+                  "conditional": "$.creature_type.level >= 5 && $.creature_type.level <= 7",
+                  "operation": "adjustment",
+                  "target": "$.defense.hitpoints[*].hp",
+                  "value": 35
+                },
+                {
+                  "conditional": "$.creature_type.level >= 8 && $.creature_type.level <= 14",
+                  "operation": "adjustment",
+                  "target": "$.defense.hitpoints[*].hp",
+                  "value": 50
+                },
+                {
+                  "conditional": "$.creature_type.level >= 15",
+                  "operation": "adjustment",
+                  "target": "$.defense.hitpoints[*].hp",
+                  "value": 75
                 }
               ],
               "subtype": "change",
@@ -284,10 +376,45 @@
               "change_category": "weaknesses",
               "effects": [
                 {
+                  "conditional": "$.creature_type.level <= 4",
                   "item": {
-                    "name": "silver as shown on the table",
+                    "name": "silver",
                     "subtype": "weakness",
-                    "type": "stat_block_section"
+                    "type": "stat_block_section",
+                    "value": 5
+                  },
+                  "operation": "add_item",
+                  "target": "$.defense.hitpoints[*].weaknesses"
+                },
+                {
+                  "conditional": "$.creature_type.level >= 5 && $.creature_type.level <= 7",
+                  "item": {
+                    "name": "silver",
+                    "subtype": "weakness",
+                    "type": "stat_block_section",
+                    "value": 7
+                  },
+                  "operation": "add_item",
+                  "target": "$.defense.hitpoints[*].weaknesses"
+                },
+                {
+                  "conditional": "$.creature_type.level >= 8 && $.creature_type.level <= 14",
+                  "item": {
+                    "name": "silver",
+                    "subtype": "weakness",
+                    "type": "stat_block_section",
+                    "value": 10
+                  },
+                  "operation": "add_item",
+                  "target": "$.defense.hitpoints[*].weaknesses"
+                },
+                {
+                  "conditional": "$.creature_type.level >= 15",
+                  "item": {
+                    "name": "silver",
+                    "subtype": "weakness",
+                    "type": "stat_block_section",
+                    "value": 15
                   },
                   "operation": "add_item",
                   "target": "$.defense.hitpoints[*].weaknesses"
@@ -295,6 +422,19 @@
               ],
               "subtype": "change",
               "text": "- The creature gains weakness to silver as shown on the table.",
+              "type": "stat_block_section"
+            },
+            {
+              "change_category": "level",
+              "effects": [
+                {
+                  "operation": "adjustment",
+                  "target": "$.creature_type.level",
+                  "value": 1
+                }
+              ],
+              "subtype": "change",
+              "text": "Increase the creature's level by 1 and change its statistics as follows.",
               "type": "stat_block_section"
             }
           ],
@@ -304,125 +444,466 @@
             {
               "changes": [
                 {
-                  "abilities": [
+                  "change_category": "abilities",
+                  "effects": [
                     {
-                      "ability_category": "special_sense",
-                      "ability_type": "ability",
-                      "name": "Senses",
-                      "subtype": "ability",
-                      "text": "The werecreature gains all the senses of the animal.",
-                      "type": "stat_block_section"
+                      "operation": "add_items",
+                      "source": "$.sections[?(@.name=='Creating Werecreatures')].sections[?(@.name=='Werecreature Abilities')].abilities",
+                      "target": "$.defense.automatic_abilities"
+                    }
+                  ],
+                  "links": [
+                    {
+                      "alt": "divination",
+                      "aonid": 47,
+                      "game-obj": "Traits",
+                      "name": "divination",
+                      "type": "link"
                     },
                     {
-                      "ability_category": "interaction",
-                      "ability_type": "ability",
-                      "name": "Animal Empathy",
-                      "subtype": "ability",
-                      "text": "A werecreature can communicate with animals of the same general kind.",
-                      "traits": [
-                        {
-                          "edition": "legacy",
-                          "game-id": "dc277f983a39bb74b92ffada679a9c8a",
-                          "game-obj": "Traits",
-                          "name": "Divination",
-                          "sources": [
-                            {
-                              "errata": {
-                                "alt": "4.0",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "4.0",
-                                "type": "link"
-                              },
-                              "link": {
-                                "alt": "Core Rulebook pg. 631",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "Core Rulebook pg. 631",
-                                "type": "link"
-                              },
-                              "name": "Core Rulebook",
-                              "page": 631,
-                              "type": "source"
-                            }
-                          ],
-                          "text": "The divination school of magic typically involves obtaining or transferring information, or predicting events.",
-                          "type": "trait"
-                        },
-                        {
-                          "alternate_link": {
-                            "alternate_type": "remastered",
-                            "aonid": 676,
-                            "game-obj": "Traits",
-                            "type": "alternate_link"
-                          },
-                          "edition": "legacy",
-                          "game-id": "e96c6783f38a842d8fbd4231a853c319",
-                          "game-obj": "Traits",
-                          "links": [
-                            {
-                              "alt": "magical",
-                              "aonid": 103,
-                              "game-obj": "Traits",
-                              "name": "magical",
+                      "alt": "primal",
+                      "aonid": 134,
+                      "game-obj": "Traits",
+                      "name": "primal",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "concentrate",
+                      "aonid": 32,
+                      "game-obj": "Traits",
+                      "name": "concentrate",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "polymorph",
+                      "aonid": 127,
+                      "game-obj": "Traits",
+                      "name": "polymorph",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "primal",
+                      "aonid": 134,
+                      "game-obj": "Traits",
+                      "name": "primal",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "transmutation",
+                      "aonid": 157,
+                      "game-obj": "Traits",
+                      "name": "transmutation",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "curse",
+                      "aonid": 38,
+                      "game-obj": "Traits",
+                      "name": "curse",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "necromancy",
+                      "aonid": 117,
+                      "game-obj": "Traits",
+                      "name": "necromancy",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "primal",
+                      "aonid": 134,
+                      "game-obj": "Traits",
+                      "name": "primal",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "polymorph",
+                      "aonid": 127,
+                      "game-obj": "Traits",
+                      "name": "polymorph",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "primal",
+                      "aonid": 134,
+                      "game-obj": "Traits",
+                      "name": "primal",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "transmutation",
+                      "aonid": 157,
+                      "game-obj": "Traits",
+                      "name": "transmutation",
+                      "type": "link"
+                    }
+                  ],
+                  "subtype": "change",
+                  "text": "Werecreature Abilities",
+                  "type": "stat_block_section"
+                },
+                {
+                  "change_category": "senses",
+                  "subtype": "change",
+                  "text": "**Senses** The werecreature gains all the senses of the animal.",
+                  "type": "stat_block_section"
+                }
+              ],
+              "name": "Werecreature Abilities",
+              "subtype": "monster_family",
+              "type": "stat_block_section"
+            }
+          ],
+          "type": "stat_block_section"
+        },
+        "name": "Werecreature",
+        "sections": [
+          {
+            "name": "Afflicted and True Werecreatures",
+            "sources": [
+              {
+                "link": {
+                  "alt": "Bestiary pg. 328",
+                  "aonid": 2,
+                  "game-obj": "Sources",
+                  "name": "Bestiary pg. 328",
+                  "type": "link"
+                },
+                "name": "Bestiary",
+                "page": 328,
+                "type": "source"
+              }
+            ],
+            "text": "Werecreatures come in two types: those afflicted with the curse and those born with it (\u201ctrue werecreatures\u201d).  \n One can be born a true werecreature to any werecreature parent. A true werecreature is always a werecreature and retains the same memories and most of the same statistics in all forms. A true werecreature also has full control over its shapechanging except during the full moon, when the transformation is irresistible. There is no known way to break the curse on a true werecreature.  \n Affected werewolves received their curse from the bite of another werecreature (which could\u2019ve been an afflicted or true werecreature). An afflicted werecreature may be unaware of its curse because it retains no memories of its transformations, gets no benefit from being a werecreature when not transformed, and has no conscious control over its transformation. An afflicted werecreature\u2019s curse can be removed like any other.",
+            "type": "section"
+          },
+          {
+            "name": "Creating Werecreatures",
+            "sections": [
+              {
+                "abilities": [
+                  {
+                    "ability_category": "interaction",
+                    "ability_type": "ability",
+                    "name": "Animal Empathy",
+                    "subtype": "ability",
+                    "text": "A werecreature can communicate with animals of the same general kind.",
+                    "traits": [
+                      {
+                        "edition": "legacy",
+                        "game-id": "dc277f983a39bb74b92ffada679a9c8a",
+                        "game-obj": "Traits",
+                        "name": "Divination",
+                        "sources": [
+                          {
+                            "errata": {
+                              "alt": "4.0",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "4.0",
                               "type": "link"
-                            }
-                          ],
-                          "name": "Primal",
-                          "sources": [
-                            {
-                              "errata": {
-                                "alt": "4.0",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "4.0",
-                                "type": "link"
-                              },
-                              "link": {
-                                "alt": "Core Rulebook pg. 635",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "Core Rulebook pg. 635",
-                                "type": "link"
-                              },
-                              "name": "Core Rulebook",
-                              "page": 635,
-                              "type": "source"
-                            }
-                          ],
-                          "text": "This magic comes from the primal tradition, connecting to the natural world and instinct. Anything with this trait is magical.",
-                          "type": "trait"
-                        }
-                      ],
+                            },
+                            "link": {
+                              "alt": "Core Rulebook pg. 631",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "Core Rulebook pg. 631",
+                              "type": "link"
+                            },
+                            "name": "Core Rulebook",
+                            "page": 631,
+                            "type": "source"
+                          }
+                        ],
+                        "text": "The divination school of magic typically involves obtaining or transferring information, or predicting events.",
+                        "type": "trait"
+                      },
+                      {
+                        "alternate_link": {
+                          "alternate_type": "remastered",
+                          "aonid": 676,
+                          "game-obj": "Traits",
+                          "type": "alternate_link"
+                        },
+                        "edition": "legacy",
+                        "game-id": "e96c6783f38a842d8fbd4231a853c319",
+                        "game-obj": "Traits",
+                        "links": [
+                          {
+                            "alt": "magical",
+                            "aonid": 103,
+                            "game-obj": "Traits",
+                            "name": "magical",
+                            "type": "link"
+                          }
+                        ],
+                        "name": "Primal",
+                        "sources": [
+                          {
+                            "errata": {
+                              "alt": "4.0",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "4.0",
+                              "type": "link"
+                            },
+                            "link": {
+                              "alt": "Core Rulebook pg. 635",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "Core Rulebook pg. 635",
+                              "type": "link"
+                            },
+                            "name": "Core Rulebook",
+                            "page": 635,
+                            "type": "source"
+                          }
+                        ],
+                        "text": "This magic comes from the primal tradition, connecting to the natural world and instinct. Anything with this trait is magical.",
+                        "type": "trait"
+                      }
+                    ],
+                    "type": "stat_block_section"
+                  },
+                  {
+                    "ability_category": "offensive",
+                    "ability_type": "ability",
+                    "name": "Claws",
+                    "subtype": "ability",
+                    "text": "The werecreature gains a claw Strike (an agile unarmed attack that deals slashing damage). If it had any agile attacks, the damage dealt by its claws should be roughly the same as the damage dealt by those attacks. If it had only non-agile attacks, its claws should deal three-quarters that damage.",
+                    "type": "stat_block_section"
+                  },
+                  {
+                    "ability_category": "offensive",
+                    "ability_type": "ability",
+                    "name": "Jaws",
+                    "subtype": "ability",
+                    "text": "The creature gains a jaws Strike (an unarmed attack that deals piercing damage) that inflicts its curse of the werecreature. If it had any non-agile attacks, the damage dealt by its jaws should be roughly the same as the damage dealt by those attacks. If it had only agile attacks, its jaws should deal one-third more damage.",
+                    "type": "stat_block_section"
+                  },
+                  {
+                    "ability_category": "offensive",
+                    "ability_type": "ability",
+                    "action_type": {
+                      "name": "One Action",
+                      "subtype": "action_type",
                       "type": "stat_block_section"
                     },
-                    {
-                      "ability_category": "offensive",
-                      "ability_type": "ability",
-                      "name": "Claws",
-                      "subtype": "ability",
-                      "text": "The werecreature gains a claw Strike (an agile unarmed attack that deals slashing damage). If it had any agile attacks, the damage dealt by its claws should be roughly the same as the damage dealt by those attacks. If it had only non-agile attacks, its claws should deal three-quarters that damage.",
-                      "type": "stat_block_section"
-                    },
-                    {
-                      "ability_category": "offensive",
-                      "ability_type": "ability",
-                      "name": "Jaws",
-                      "subtype": "ability",
-                      "text": "The creature gains a jaws Strike (an unarmed attack that deals piercing damage) that inflicts its curse of the werecreature. If it had any non-agile attacks, the damage dealt by its jaws should be roughly the same as the damage dealt by those attacks. If it had only agile attacks, its jaws should deal one-third more damage.",
-                      "type": "stat_block_section"
-                    },
-                    {
-                      "ability_category": "offensive",
-                      "ability_type": "ability",
+                    "name": "Change Shape",
+                    "subtype": "ability",
+                    "text": "The werecreature changes into its humanoid, hybrid, or animal shape. Each shape has a specific, persistent appearance. A true werecreature's natural form is its hybrid shape. In humanoid shape, the werecreature uses its original humanoid size, loses its jaws and claws Strikes, and gains a melee fist Strike that deals bludgeoning damage equal to the slashing damage dealt by its claw. In animal shape, its Speed and size change to that of the animal, it gains any special Strike effects of the animal that it didn't already have (such as Grab), and it loses its weapon Strikes.",
+                    "traits": [
+                      {
+                        "alternate_link": {
+                          "alternate_type": "remastered",
+                          "aonid": 561,
+                          "game-obj": "Traits",
+                          "type": "alternate_link"
+                        },
+                        "edition": "legacy",
+                        "game-id": "54ee4c00d9eb2a8f3bf241ba59fd178c",
+                        "game-obj": "Traits",
+                        "name": "Concentrate",
+                        "sources": [
+                          {
+                            "errata": {
+                              "alt": "4.0",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "4.0",
+                              "type": "link"
+                            },
+                            "link": {
+                              "alt": "Core Rulebook pg. 630",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "Core Rulebook pg. 630",
+                              "type": "link"
+                            },
+                            "name": "Core Rulebook",
+                            "page": 630,
+                            "type": "source"
+                          }
+                        ],
+                        "text": "An action with this trait requires a degree of mental concentration and discipline.",
+                        "type": "trait"
+                      },
+                      {
+                        "alternate_link": {
+                          "alternate_type": "remastered",
+                          "aonid": 670,
+                          "game-obj": "Traits",
+                          "type": "alternate_link"
+                        },
+                        "edition": "legacy",
+                        "game-id": "6d788fe75ea327ff408ebd8044323228",
+                        "game-obj": "Traits",
+                        "links": [
+                          {
+                            "alt": "counteract",
+                            "aonid": 371,
+                            "game-obj": "Rules",
+                            "name": "counteract",
+                            "type": "link"
+                          },
+                          {
+                            "alt": "magical",
+                            "aonid": 103,
+                            "game-obj": "Traits",
+                            "name": "magical",
+                            "type": "link"
+                          },
+                          {
+                            "alt": "manipulate",
+                            "aonid": 104,
+                            "game-obj": "Traits",
+                            "name": "manipulate",
+                            "type": "link"
+                          }
+                        ],
+                        "name": "Polymorph",
+                        "sources": [
+                          {
+                            "errata": {
+                              "alt": "4.0",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "4.0",
+                              "type": "link"
+                            },
+                            "link": {
+                              "alt": "Core Rulebook pg. 635",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "Core Rulebook pg. 635",
+                              "type": "link"
+                            },
+                            "name": "Core Rulebook",
+                            "page": 635,
+                            "type": "source"
+                          }
+                        ],
+                        "text": "These effects transform the target into a new form. A target can't be under the effect of more than one polymorph effect at a time. If it comes under the effect of a second polymorph effect, the second polymorph effect attempts to counteract the first. If it succeeds, it takes effect, and if it fails, the spell has no effect on that target. Any Strikes specifically granted by a polymorph effect are magical. Unless otherwise stated, polymorph spells don't allow the target to take on the appearance of a specific individual creature, but rather just a generic creature of a general type or ancestry.  \n  \n If you take on a battle form with a polymorph spell, the special statistics can be adjusted only by circumstance bonuses, status bonuses, and penalties. Unless otherwise noted, the battle form prevents you from casting spells, speaking, and using most manipulate actions that require hands. (If there's doubt about whether you can use an action, the GM decides.) Your gear is absorbed into you; the constant abilities of your gear still function, but you can't activate any items.",
+                        "type": "trait"
+                      },
+                      {
+                        "alternate_link": {
+                          "alternate_type": "remastered",
+                          "aonid": 676,
+                          "game-obj": "Traits",
+                          "type": "alternate_link"
+                        },
+                        "edition": "legacy",
+                        "game-id": "e96c6783f38a842d8fbd4231a853c319",
+                        "game-obj": "Traits",
+                        "links": [
+                          {
+                            "alt": "magical",
+                            "aonid": 103,
+                            "game-obj": "Traits",
+                            "name": "magical",
+                            "type": "link"
+                          }
+                        ],
+                        "name": "Primal",
+                        "sources": [
+                          {
+                            "errata": {
+                              "alt": "4.0",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "4.0",
+                              "type": "link"
+                            },
+                            "link": {
+                              "alt": "Core Rulebook pg. 635",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "Core Rulebook pg. 635",
+                              "type": "link"
+                            },
+                            "name": "Core Rulebook",
+                            "page": 635,
+                            "type": "source"
+                          }
+                        ],
+                        "text": "This magic comes from the primal tradition, connecting to the natural world and instinct. Anything with this trait is magical.",
+                        "type": "trait"
+                      },
+                      {
+                        "edition": "legacy",
+                        "game-id": "e15261ef9d67eae23579ccf106d27c86",
+                        "game-obj": "Traits",
+                        "name": "Transmutation",
+                        "sources": [
+                          {
+                            "errata": {
+                              "alt": "4.0",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "4.0",
+                              "type": "link"
+                            },
+                            "link": {
+                              "alt": "Core Rulebook pg. 637",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "Core Rulebook pg. 637",
+                              "type": "link"
+                            },
+                            "name": "Core Rulebook",
+                            "page": 637,
+                            "type": "source"
+                          }
+                        ],
+                        "text": "Effects and magic items with this trait are associated with the transmutation school of magic, typically changing something\u2019s form.",
+                        "type": "trait"
+                      }
+                    ],
+                    "type": "stat_block_section",
+                    "universal_monster_ability": {
+                      "ability_type": "universal_monster_ability",
                       "action_type": {
                         "name": "One Action",
                         "subtype": "action_type",
                         "type": "stat_block_section"
                       },
+                      "aonid": 8,
+                      "edition": "legacy",
+                      "game-id": "7564ef41c1e467932029913cee1f7b20",
+                      "game-obj": "MonsterAbilities",
+                      "links": [
+                        {
+                          "alt": "Impersonate",
+                          "aonid": 46,
+                          "game-obj": "Actions",
+                          "name": "Impersonate",
+                          "type": "link"
+                        },
+                        {
+                          "alt": "Deception",
+                          "aonid": 5,
+                          "game-obj": "Skills",
+                          "name": "Deception",
+                          "type": "link"
+                        }
+                      ],
                       "name": "Change Shape",
-                      "subtype": "ability",
-                      "text": "The werecreature changes into its humanoid, hybrid, or animal shape. Each shape has a specific, persistent appearance. A true werecreature's natural form is its hybrid shape. In humanoid shape, the werecreature uses its original humanoid size, loses its jaws and claws Strikes, and gains a melee fist Strike that deals bludgeoning damage equal to the slashing damage dealt by its claw. In animal shape, its Speed and size change to that of the animal, it gains any special Strike effects of the animal that it didn't already have (such as Grab), and it loses its weapon Strikes.",
+                      "sources": [
+                        {
+                          "link": {
+                            "alt": "Bestiary pg. 342",
+                            "aonid": 2,
+                            "game-obj": "Sources",
+                            "name": "Bestiary pg. 342",
+                            "type": "link"
+                          },
+                          "name": "Bestiary",
+                          "page": 342,
+                          "type": "source"
+                        }
+                      ],
+                      "text": "The monster changes its shape indefinitely. It can use this action again to return to its natural shape or adopt a new shape. Unless otherwise noted, a monster cannot use Change Shape to appear as a specific individual. Using Change Shape counts as creating a disguise for the Impersonate use of Deception. The monster's transformation automatically defeats Perception DCs to determine whether the creature is a member of the ancestry or creature type into which it transformed, and it gains a +4 status bonus to its Deception DC to prevent others from seeing through its disguise. Change Shape abilities specify what shapes the monster can adopt. The monster doesn't gain any special abilities of the new shape, only its physical form. For example, in each shape, it replaces its normal Speeds and Strikes, and might potentially change its senses or size. Any changes are listed in its stat block.",
                       "traits": [
                         {
                           "alternate_link": {
@@ -518,6 +999,35 @@
                           "type": "trait"
                         },
                         {
+                          "edition": "legacy",
+                          "game-id": "e15261ef9d67eae23579ccf106d27c86",
+                          "game-obj": "Traits",
+                          "name": "Transmutation",
+                          "sources": [
+                            {
+                              "errata": {
+                                "alt": "4.0",
+                                "aonid": 1,
+                                "game-obj": "Sources",
+                                "name": "4.0",
+                                "type": "link"
+                              },
+                              "link": {
+                                "alt": "Core Rulebook pg. 637",
+                                "aonid": 1,
+                                "game-obj": "Sources",
+                                "name": "Core Rulebook pg. 637",
+                                "type": "link"
+                              },
+                              "name": "Core Rulebook",
+                              "page": 637,
+                              "type": "source"
+                            }
+                          ],
+                          "text": "Effects and magic items with this trait are associated with the transmutation school of magic, typically changing something\u2019s form.",
+                          "type": "trait"
+                        },
+                        {
                           "alternate_link": {
                             "alternate_type": "remastered",
                             "aonid": 676,
@@ -560,566 +1070,384 @@
                           ],
                           "text": "This magic comes from the primal tradition, connecting to the natural world and instinct. Anything with this trait is magical.",
                           "type": "trait"
-                        },
-                        {
-                          "edition": "legacy",
-                          "game-id": "e15261ef9d67eae23579ccf106d27c86",
-                          "game-obj": "Traits",
-                          "name": "Transmutation",
-                          "sources": [
-                            {
-                              "errata": {
-                                "alt": "4.0",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "4.0",
-                                "type": "link"
-                              },
-                              "link": {
-                                "alt": "Core Rulebook pg. 637",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "Core Rulebook pg. 637",
-                                "type": "link"
-                              },
-                              "name": "Core Rulebook",
-                              "page": 637,
-                              "type": "source"
-                            }
-                          ],
-                          "text": "Effects and magic items with this trait are associated with the transmutation school of magic, typically changing something\u2019s form.",
-                          "type": "trait"
                         }
                       ],
-                      "type": "stat_block_section",
-                      "universal_monster_ability": {
-                        "ability_type": "universal_monster_ability",
-                        "action_type": {
-                          "name": "One Action",
-                          "subtype": "action_type",
-                          "type": "stat_block_section"
+                      "type": "ability"
+                    }
+                  },
+                  {
+                    "ability_category": "offensive",
+                    "ability_type": "ability",
+                    "name": "Curse of the Werecreature",
+                    "subtype": "ability",
+                    "text": "This curse affects only humanoids. Saving Throw Fortitude DC is the standard DC for the werecreature's new level \u2013 1. On each full moon, the cursed creature must succeed at another Fortitude save or turn into the same kind of werecreature until dawn. The creature is under the GM's control and goes on a rampage for half the night before falling unconscious until dawn.",
+                    "traits": [
+                      {
+                        "alternate_link": {
+                          "alternate_type": "remastered",
+                          "aonid": 566,
+                          "game-obj": "Traits",
+                          "type": "alternate_link"
                         },
-                        "aonid": 8,
                         "edition": "legacy",
-                        "game-id": "7564ef41c1e467932029913cee1f7b20",
-                        "game-obj": "MonsterAbilities",
+                        "game-id": "5c4ada7e08838a63cdcd0d80ecc9c0e7",
+                        "game-obj": "Traits",
                         "links": [
                           {
-                            "alt": "Impersonate",
-                            "aonid": 46,
-                            "game-obj": "Actions",
-                            "name": "Impersonate",
-                            "type": "link"
-                          },
-                          {
-                            "alt": "Deception",
-                            "aonid": 5,
-                            "game-obj": "Skills",
-                            "name": "Deception",
+                            "alt": "magical",
+                            "aonid": 103,
+                            "game-obj": "Traits",
+                            "name": "magical",
                             "type": "link"
                           }
                         ],
-                        "name": "Change Shape",
+                        "name": "Curse",
                         "sources": [
                           {
-                            "link": {
-                              "alt": "Bestiary pg. 342",
-                              "aonid": 2,
+                            "errata": {
+                              "alt": "4.0",
+                              "aonid": 1,
                               "game-obj": "Sources",
-                              "name": "Bestiary pg. 342",
+                              "name": "4.0",
                               "type": "link"
                             },
-                            "name": "Bestiary",
-                            "page": 342,
+                            "link": {
+                              "alt": "Core Rulebook pg. 630",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "Core Rulebook pg. 630",
+                              "type": "link"
+                            },
+                            "name": "Core Rulebook",
+                            "page": 630,
                             "type": "source"
                           }
                         ],
-                        "text": "The monster changes its shape indefinitely. It can use this action again to return to its natural shape or adopt a new shape. Unless otherwise noted, a monster cannot use Change Shape to appear as a specific individual. Using Change Shape counts as creating a disguise for the Impersonate use of Deception. The monster's transformation automatically defeats Perception DCs to determine whether the creature is a member of the ancestry or creature type into which it transformed, and it gains a +4 status bonus to its Deception DC to prevent others from seeing through its disguise. Change Shape abilities specify what shapes the monster can adopt. The monster doesn't gain any special abilities of the new shape, only its physical form. For example, in each shape, it replaces its normal Speeds and Strikes, and might potentially change its senses or size. Any changes are listed in its stat block.",
-                        "traits": [
+                        "text": "A curse is an effect that places some long-term affliction on a creature. Curses are always magical and are typically the result of a spell or trap. Effects with this trait can be removed only by effects that specifically target curses.   \n  \nAfflictions with this trait are manifestations of potent ill will. A curse either lasts a specified amount of time or can be removed only by certain actions a character must perform or conditions they must meet. A curse with stages follows the rules for afflictions. (_Gamemastery Guide_ pg. 251)",
+                        "type": "trait"
+                      },
+                      {
+                        "edition": "legacy",
+                        "game-id": "43f6a564e13fcacc75648269d2f58f98",
+                        "game-obj": "Traits",
+                        "name": "Necromancy",
+                        "sources": [
                           {
-                            "alternate_link": {
-                              "alternate_type": "remastered",
-                              "aonid": 561,
-                              "game-obj": "Traits",
-                              "type": "alternate_link"
+                            "errata": {
+                              "alt": "4.0",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "4.0",
+                              "type": "link"
                             },
-                            "edition": "legacy",
-                            "game-id": "54ee4c00d9eb2a8f3bf241ba59fd178c",
-                            "game-obj": "Traits",
-                            "name": "Concentrate",
-                            "sources": [
-                              {
-                                "errata": {
-                                  "alt": "4.0",
-                                  "aonid": 1,
-                                  "game-obj": "Sources",
-                                  "name": "4.0",
-                                  "type": "link"
-                                },
-                                "link": {
-                                  "alt": "Core Rulebook pg. 630",
-                                  "aonid": 1,
-                                  "game-obj": "Sources",
-                                  "name": "Core Rulebook pg. 630",
-                                  "type": "link"
-                                },
-                                "name": "Core Rulebook",
-                                "page": 630,
-                                "type": "source"
-                              }
-                            ],
-                            "text": "An action with this trait requires a degree of mental concentration and discipline.",
-                            "type": "trait"
-                          },
-                          {
-                            "alternate_link": {
-                              "alternate_type": "remastered",
-                              "aonid": 670,
-                              "game-obj": "Traits",
-                              "type": "alternate_link"
+                            "link": {
+                              "alt": "Core Rulebook pg. 634",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "Core Rulebook pg. 634",
+                              "type": "link"
                             },
-                            "edition": "legacy",
-                            "game-id": "6d788fe75ea327ff408ebd8044323228",
-                            "game-obj": "Traits",
-                            "links": [
-                              {
-                                "alt": "counteract",
-                                "aonid": 371,
-                                "game-obj": "Rules",
-                                "name": "counteract",
-                                "type": "link"
-                              },
-                              {
-                                "alt": "magical",
-                                "aonid": 103,
-                                "game-obj": "Traits",
-                                "name": "magical",
-                                "type": "link"
-                              },
-                              {
-                                "alt": "manipulate",
-                                "aonid": 104,
-                                "game-obj": "Traits",
-                                "name": "manipulate",
-                                "type": "link"
-                              }
-                            ],
-                            "name": "Polymorph",
-                            "sources": [
-                              {
-                                "errata": {
-                                  "alt": "4.0",
-                                  "aonid": 1,
-                                  "game-obj": "Sources",
-                                  "name": "4.0",
-                                  "type": "link"
-                                },
-                                "link": {
-                                  "alt": "Core Rulebook pg. 635",
-                                  "aonid": 1,
-                                  "game-obj": "Sources",
-                                  "name": "Core Rulebook pg. 635",
-                                  "type": "link"
-                                },
-                                "name": "Core Rulebook",
-                                "page": 635,
-                                "type": "source"
-                              }
-                            ],
-                            "text": "These effects transform the target into a new form. A target can't be under the effect of more than one polymorph effect at a time. If it comes under the effect of a second polymorph effect, the second polymorph effect attempts to counteract the first. If it succeeds, it takes effect, and if it fails, the spell has no effect on that target. Any Strikes specifically granted by a polymorph effect are magical. Unless otherwise stated, polymorph spells don't allow the target to take on the appearance of a specific individual creature, but rather just a generic creature of a general type or ancestry.  \n  \n If you take on a battle form with a polymorph spell, the special statistics can be adjusted only by circumstance bonuses, status bonuses, and penalties. Unless otherwise noted, the battle form prevents you from casting spells, speaking, and using most manipulate actions that require hands. (If there's doubt about whether you can use an action, the GM decides.) Your gear is absorbed into you; the constant abilities of your gear still function, but you can't activate any items.",
-                            "type": "trait"
-                          },
-                          {
-                            "edition": "legacy",
-                            "game-id": "e15261ef9d67eae23579ccf106d27c86",
-                            "game-obj": "Traits",
-                            "name": "Transmutation",
-                            "sources": [
-                              {
-                                "errata": {
-                                  "alt": "4.0",
-                                  "aonid": 1,
-                                  "game-obj": "Sources",
-                                  "name": "4.0",
-                                  "type": "link"
-                                },
-                                "link": {
-                                  "alt": "Core Rulebook pg. 637",
-                                  "aonid": 1,
-                                  "game-obj": "Sources",
-                                  "name": "Core Rulebook pg. 637",
-                                  "type": "link"
-                                },
-                                "name": "Core Rulebook",
-                                "page": 637,
-                                "type": "source"
-                              }
-                            ],
-                            "text": "Effects and magic items with this trait are associated with the transmutation school of magic, typically changing something\u2019s form.",
-                            "type": "trait"
-                          },
-                          {
-                            "alternate_link": {
-                              "alternate_type": "remastered",
-                              "aonid": 676,
-                              "game-obj": "Traits",
-                              "type": "alternate_link"
-                            },
-                            "edition": "legacy",
-                            "game-id": "e96c6783f38a842d8fbd4231a853c319",
-                            "game-obj": "Traits",
-                            "links": [
-                              {
-                                "alt": "magical",
-                                "aonid": 103,
-                                "game-obj": "Traits",
-                                "name": "magical",
-                                "type": "link"
-                              }
-                            ],
-                            "name": "Primal",
-                            "sources": [
-                              {
-                                "errata": {
-                                  "alt": "4.0",
-                                  "aonid": 1,
-                                  "game-obj": "Sources",
-                                  "name": "4.0",
-                                  "type": "link"
-                                },
-                                "link": {
-                                  "alt": "Core Rulebook pg. 635",
-                                  "aonid": 1,
-                                  "game-obj": "Sources",
-                                  "name": "Core Rulebook pg. 635",
-                                  "type": "link"
-                                },
-                                "name": "Core Rulebook",
-                                "page": 635,
-                                "type": "source"
-                              }
-                            ],
-                            "text": "This magic comes from the primal tradition, connecting to the natural world and instinct. Anything with this trait is magical.",
-                            "type": "trait"
+                            "name": "Core Rulebook",
+                            "page": 634,
+                            "type": "source"
                           }
                         ],
-                        "type": "ability"
+                        "text": "Effects and magic items with this trait are associated with the necromancy school of magic, typically involving forces of life and death.",
+                        "type": "trait"
+                      },
+                      {
+                        "alternate_link": {
+                          "alternate_type": "remastered",
+                          "aonid": 676,
+                          "game-obj": "Traits",
+                          "type": "alternate_link"
+                        },
+                        "edition": "legacy",
+                        "game-id": "e96c6783f38a842d8fbd4231a853c319",
+                        "game-obj": "Traits",
+                        "links": [
+                          {
+                            "alt": "magical",
+                            "aonid": 103,
+                            "game-obj": "Traits",
+                            "name": "magical",
+                            "type": "link"
+                          }
+                        ],
+                        "name": "Primal",
+                        "sources": [
+                          {
+                            "errata": {
+                              "alt": "4.0",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "4.0",
+                              "type": "link"
+                            },
+                            "link": {
+                              "alt": "Core Rulebook pg. 635",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "Core Rulebook pg. 635",
+                              "type": "link"
+                            },
+                            "name": "Core Rulebook",
+                            "page": 635,
+                            "type": "source"
+                          }
+                        ],
+                        "text": "This magic comes from the primal tradition, connecting to the natural world and instinct. Anything with this trait is magical.",
+                        "type": "trait"
                       }
-                    },
-                    {
-                      "ability_category": "special_sense",
-                      "ability_type": "ability",
-                      "name": "Curse of the Werecreature",
-                      "subtype": "ability",
-                      "text": "This curse affects only humanoids. Saving Throw Fortitude DC is the standard DC for the werecreature's new level \u2013 1. On each full moon, the cursed creature must succeed at another Fortitude save or turn into the same kind of werecreature until dawn. The creature is under the GM's control and goes on a rampage for half the night before falling unconscious until dawn.",
-                      "traits": [
-                        {
-                          "alternate_link": {
-                            "alternate_type": "remastered",
-                            "aonid": 566,
-                            "game-obj": "Traits",
-                            "type": "alternate_link"
-                          },
-                          "edition": "legacy",
-                          "game-id": "5c4ada7e08838a63cdcd0d80ecc9c0e7",
+                    ],
+                    "type": "stat_block_section"
+                  },
+                  {
+                    "ability_category": "offensive",
+                    "ability_type": "ability",
+                    "name": "Moon Frenzy",
+                    "subtype": "ability",
+                    "text": "When a full moon appears in the night sky, the werecreature must enter hybrid form, can't Change Shape thereafter, becomes one size larger, increases its reach by 5 feet, and increases the damage of its jaws Strike (or a similar Strike) by 2. When the moon sets or the sun rises, the werecreature returns to humanoid form and is fatigued for 2d4 hours.",
+                    "traits": [
+                      {
+                        "alternate_link": {
+                          "alternate_type": "remastered",
+                          "aonid": 670,
                           "game-obj": "Traits",
-                          "links": [
-                            {
-                              "alt": "magical",
-                              "aonid": 103,
-                              "game-obj": "Traits",
-                              "name": "magical",
-                              "type": "link"
-                            }
-                          ],
-                          "name": "Curse",
-                          "sources": [
-                            {
-                              "errata": {
-                                "alt": "4.0",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "4.0",
-                                "type": "link"
-                              },
-                              "link": {
-                                "alt": "Core Rulebook pg. 630",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "Core Rulebook pg. 630",
-                                "type": "link"
-                              },
-                              "name": "Core Rulebook",
-                              "page": 630,
-                              "type": "source"
-                            }
-                          ],
-                          "text": "A curse is an effect that places some long-term affliction on a creature. Curses are always magical and are typically the result of a spell or trap. Effects with this trait can be removed only by effects that specifically target curses.   \n  \nAfflictions with this trait are manifestations of potent ill will. A curse either lasts a specified amount of time or can be removed only by certain actions a character must perform or conditions they must meet. A curse with stages follows the rules for afflictions. (_Gamemastery Guide_ pg. 251)",
-                          "type": "trait"
+                          "type": "alternate_link"
                         },
-                        {
-                          "edition": "legacy",
-                          "game-id": "43f6a564e13fcacc75648269d2f58f98",
-                          "game-obj": "Traits",
-                          "name": "Necromancy",
-                          "sources": [
-                            {
-                              "errata": {
-                                "alt": "4.0",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "4.0",
-                                "type": "link"
-                              },
-                              "link": {
-                                "alt": "Core Rulebook pg. 634",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "Core Rulebook pg. 634",
-                                "type": "link"
-                              },
-                              "name": "Core Rulebook",
-                              "page": 634,
-                              "type": "source"
-                            }
-                          ],
-                          "text": "Effects and magic items with this trait are associated with the necromancy school of magic, typically involving forces of life and death.",
-                          "type": "trait"
-                        },
-                        {
-                          "alternate_link": {
-                            "alternate_type": "remastered",
-                            "aonid": 676,
-                            "game-obj": "Traits",
-                            "type": "alternate_link"
+                        "edition": "legacy",
+                        "game-id": "6d788fe75ea327ff408ebd8044323228",
+                        "game-obj": "Traits",
+                        "links": [
+                          {
+                            "alt": "counteract",
+                            "aonid": 371,
+                            "game-obj": "Rules",
+                            "name": "counteract",
+                            "type": "link"
                           },
-                          "edition": "legacy",
-                          "game-id": "e96c6783f38a842d8fbd4231a853c319",
-                          "game-obj": "Traits",
-                          "links": [
-                            {
-                              "alt": "magical",
-                              "aonid": 103,
-                              "game-obj": "Traits",
-                              "name": "magical",
-                              "type": "link"
-                            }
-                          ],
-                          "name": "Primal",
-                          "sources": [
-                            {
-                              "errata": {
-                                "alt": "4.0",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "4.0",
-                                "type": "link"
-                              },
-                              "link": {
-                                "alt": "Core Rulebook pg. 635",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "Core Rulebook pg. 635",
-                                "type": "link"
-                              },
-                              "name": "Core Rulebook",
-                              "page": 635,
-                              "type": "source"
-                            }
-                          ],
-                          "text": "This magic comes from the primal tradition, connecting to the natural world and instinct. Anything with this trait is magical.",
-                          "type": "trait"
-                        }
-                      ],
-                      "type": "stat_block_section"
-                    },
-                    {
-                      "ability_category": "offensive",
-                      "ability_type": "ability",
-                      "name": "Moon Frenzy",
-                      "subtype": "ability",
-                      "text": "When a full moon appears in the night sky, the werecreature must enter hybrid form, can't Change Shape thereafter, becomes one size larger, increases its reach by 5 feet, and increases the damage of its jaws Strike (or a similar Strike) by 2. When the moon sets or the sun rises, the werecreature returns to humanoid form and is fatigued for 2d4 hours.",
-                      "traits": [
-                        {
-                          "alternate_link": {
-                            "alternate_type": "remastered",
-                            "aonid": 670,
+                          {
+                            "alt": "magical",
+                            "aonid": 103,
                             "game-obj": "Traits",
-                            "type": "alternate_link"
+                            "name": "magical",
+                            "type": "link"
                           },
-                          "edition": "legacy",
-                          "game-id": "6d788fe75ea327ff408ebd8044323228",
-                          "game-obj": "Traits",
-                          "links": [
-                            {
-                              "alt": "counteract",
-                              "aonid": 371,
-                              "game-obj": "Rules",
-                              "name": "counteract",
+                          {
+                            "alt": "manipulate",
+                            "aonid": 104,
+                            "game-obj": "Traits",
+                            "name": "manipulate",
+                            "type": "link"
+                          }
+                        ],
+                        "name": "Polymorph",
+                        "sources": [
+                          {
+                            "errata": {
+                              "alt": "4.0",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "4.0",
                               "type": "link"
                             },
-                            {
-                              "alt": "magical",
-                              "aonid": 103,
-                              "game-obj": "Traits",
-                              "name": "magical",
+                            "link": {
+                              "alt": "Core Rulebook pg. 635",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "Core Rulebook pg. 635",
                               "type": "link"
                             },
-                            {
-                              "alt": "manipulate",
-                              "aonid": 104,
-                              "game-obj": "Traits",
-                              "name": "manipulate",
-                              "type": "link"
-                            }
-                          ],
-                          "name": "Polymorph",
-                          "sources": [
-                            {
-                              "errata": {
-                                "alt": "4.0",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "4.0",
-                                "type": "link"
-                              },
-                              "link": {
-                                "alt": "Core Rulebook pg. 635",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "Core Rulebook pg. 635",
-                                "type": "link"
-                              },
-                              "name": "Core Rulebook",
-                              "page": 635,
-                              "type": "source"
-                            }
-                          ],
-                          "text": "These effects transform the target into a new form. A target can't be under the effect of more than one polymorph effect at a time. If it comes under the effect of a second polymorph effect, the second polymorph effect attempts to counteract the first. If it succeeds, it takes effect, and if it fails, the spell has no effect on that target. Any Strikes specifically granted by a polymorph effect are magical. Unless otherwise stated, polymorph spells don't allow the target to take on the appearance of a specific individual creature, but rather just a generic creature of a general type or ancestry.  \n  \n If you take on a battle form with a polymorph spell, the special statistics can be adjusted only by circumstance bonuses, status bonuses, and penalties. Unless otherwise noted, the battle form prevents you from casting spells, speaking, and using most manipulate actions that require hands. (If there's doubt about whether you can use an action, the GM decides.) Your gear is absorbed into you; the constant abilities of your gear still function, but you can't activate any items.",
-                          "type": "trait"
+                            "name": "Core Rulebook",
+                            "page": 635,
+                            "type": "source"
+                          }
+                        ],
+                        "text": "These effects transform the target into a new form. A target can't be under the effect of more than one polymorph effect at a time. If it comes under the effect of a second polymorph effect, the second polymorph effect attempts to counteract the first. If it succeeds, it takes effect, and if it fails, the spell has no effect on that target. Any Strikes specifically granted by a polymorph effect are magical. Unless otherwise stated, polymorph spells don't allow the target to take on the appearance of a specific individual creature, but rather just a generic creature of a general type or ancestry.  \n  \n If you take on a battle form with a polymorph spell, the special statistics can be adjusted only by circumstance bonuses, status bonuses, and penalties. Unless otherwise noted, the battle form prevents you from casting spells, speaking, and using most manipulate actions that require hands. (If there's doubt about whether you can use an action, the GM decides.) Your gear is absorbed into you; the constant abilities of your gear still function, but you can't activate any items.",
+                        "type": "trait"
+                      },
+                      {
+                        "alternate_link": {
+                          "alternate_type": "remastered",
+                          "aonid": 676,
+                          "game-obj": "Traits",
+                          "type": "alternate_link"
                         },
-                        {
-                          "alternate_link": {
-                            "alternate_type": "remastered",
-                            "aonid": 676,
+                        "edition": "legacy",
+                        "game-id": "e96c6783f38a842d8fbd4231a853c319",
+                        "game-obj": "Traits",
+                        "links": [
+                          {
+                            "alt": "magical",
+                            "aonid": 103,
                             "game-obj": "Traits",
-                            "type": "alternate_link"
-                          },
-                          "edition": "legacy",
-                          "game-id": "e96c6783f38a842d8fbd4231a853c319",
-                          "game-obj": "Traits",
-                          "links": [
-                            {
-                              "alt": "magical",
-                              "aonid": 103,
-                              "game-obj": "Traits",
-                              "name": "magical",
+                            "name": "magical",
+                            "type": "link"
+                          }
+                        ],
+                        "name": "Primal",
+                        "sources": [
+                          {
+                            "errata": {
+                              "alt": "4.0",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "4.0",
                               "type": "link"
-                            }
-                          ],
-                          "name": "Primal",
-                          "sources": [
-                            {
-                              "errata": {
-                                "alt": "4.0",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "4.0",
-                                "type": "link"
-                              },
-                              "link": {
-                                "alt": "Core Rulebook pg. 635",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "Core Rulebook pg. 635",
-                                "type": "link"
-                              },
-                              "name": "Core Rulebook",
-                              "page": 635,
-                              "type": "source"
-                            }
-                          ],
-                          "text": "This magic comes from the primal tradition, connecting to the natural world and instinct. Anything with this trait is magical.",
-                          "type": "trait"
-                        },
-                        {
-                          "edition": "legacy",
-                          "game-id": "e15261ef9d67eae23579ccf106d27c86",
-                          "game-obj": "Traits",
-                          "name": "Transmutation",
-                          "sources": [
-                            {
-                              "errata": {
-                                "alt": "4.0",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "4.0",
-                                "type": "link"
-                              },
-                              "link": {
-                                "alt": "Core Rulebook pg. 637",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "Core Rulebook pg. 637",
-                                "type": "link"
-                              },
-                              "name": "Core Rulebook",
-                              "page": 637,
-                              "type": "source"
-                            }
-                          ],
-                          "text": "Effects and magic items with this trait are associated with the transmutation school of magic, typically changing something\u2019s form.",
-                          "type": "trait"
-                        }
-                      ],
-                      "type": "stat_block_section"
-                    }
-                  ],
-                  "change_category": "abilities",
-                  "effects": [
-                    {
-                      "operation": "add_items",
-                      "source": "$.monster_family.subtypes[*].changes[*].abilities",
-                      "target": "$.defense.automatic_abilities"
-                    }
-                  ],
-                  "subtype": "change",
-                  "text": "Werecreature Abilities",
-                  "type": "stat_block_section"
-                }
-              ],
-              "name": "Werecreature Abilities",
-              "subtype": "monster_family",
-              "text": "All werecreatures gain the following abilities, some of which match an ability of the animal the werecreature transforms into. You might also need to adjust some abilities that conflict with the theme of the werecreature (such as abilities with a conflicting alignment trait).",
-              "type": "stat_block_section"
-            }
-          ],
-          "type": "stat_block_section"
-        },
-        "name": "Werecreature",
-        "sections": [
-          {
-            "name": "Afflicted and True Werecreatures",
-            "sources": [
-              {
-                "link": {
-                  "alt": "Bestiary pg. 328",
-                  "aonid": 2,
-                  "game-obj": "Sources",
-                  "name": "Bestiary pg. 328",
-                  "type": "link"
-                },
-                "name": "Bestiary",
-                "page": 328,
-                "type": "source"
-              }
-            ],
-            "text": "Werecreatures come in two types: those afflicted with the curse and those born with it (\u201ctrue werecreatures\u201d).  \n One can be born a true werecreature to any werecreature parent. A true werecreature is always a werecreature and retains the same memories and most of the same statistics in all forms. A true werecreature also has full control over its shapechanging except during the full moon, when the transformation is irresistible. There is no known way to break the curse on a true werecreature.  \n Affected werewolves received their curse from the bite of another werecreature (which could\u2019ve been an afflicted or true werecreature). An afflicted werecreature may be unaware of its curse because it retains no memories of its transformations, gets no benefit from being a werecreature when not transformed, and has no conscious control over its transformation. An afflicted werecreature\u2019s curse can be removed like any other.",
-            "type": "section"
-          },
-          {
-            "name": "Creating Werecreatures",
-            "sections": [
+                            },
+                            "link": {
+                              "alt": "Core Rulebook pg. 635",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "Core Rulebook pg. 635",
+                              "type": "link"
+                            },
+                            "name": "Core Rulebook",
+                            "page": 635,
+                            "type": "source"
+                          }
+                        ],
+                        "text": "This magic comes from the primal tradition, connecting to the natural world and instinct. Anything with this trait is magical.",
+                        "type": "trait"
+                      },
+                      {
+                        "edition": "legacy",
+                        "game-id": "e15261ef9d67eae23579ccf106d27c86",
+                        "game-obj": "Traits",
+                        "name": "Transmutation",
+                        "sources": [
+                          {
+                            "errata": {
+                              "alt": "4.0",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "4.0",
+                              "type": "link"
+                            },
+                            "link": {
+                              "alt": "Core Rulebook pg. 637",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "Core Rulebook pg. 637",
+                              "type": "link"
+                            },
+                            "name": "Core Rulebook",
+                            "page": 637,
+                            "type": "source"
+                          }
+                        ],
+                        "text": "Effects and magic items with this trait are associated with the transmutation school of magic, typically changing something\u2019s form.",
+                        "type": "trait"
+                      }
+                    ],
+                    "type": "stat_block_section"
+                  }
+                ],
+                "links": [
+                  {
+                    "alt": "divination",
+                    "aonid": 47,
+                    "game-obj": "Traits",
+                    "name": "divination",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "primal",
+                    "aonid": 134,
+                    "game-obj": "Traits",
+                    "name": "primal",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "concentrate",
+                    "aonid": 32,
+                    "game-obj": "Traits",
+                    "name": "concentrate",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "polymorph",
+                    "aonid": 127,
+                    "game-obj": "Traits",
+                    "name": "polymorph",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "primal",
+                    "aonid": 134,
+                    "game-obj": "Traits",
+                    "name": "primal",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "transmutation",
+                    "aonid": 157,
+                    "game-obj": "Traits",
+                    "name": "transmutation",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "curse",
+                    "aonid": 38,
+                    "game-obj": "Traits",
+                    "name": "curse",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "necromancy",
+                    "aonid": 117,
+                    "game-obj": "Traits",
+                    "name": "necromancy",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "primal",
+                    "aonid": 134,
+                    "game-obj": "Traits",
+                    "name": "primal",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "polymorph",
+                    "aonid": 127,
+                    "game-obj": "Traits",
+                    "name": "polymorph",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "primal",
+                    "aonid": 134,
+                    "game-obj": "Traits",
+                    "name": "primal",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "transmutation",
+                    "aonid": 157,
+                    "game-obj": "Traits",
+                    "name": "transmutation",
+                    "type": "link"
+                  }
+                ],
+                "name": "Werecreature Abilities",
+                "sources": [
+                  {
+                    "link": {
+                      "alt": "Bestiary pg. 328",
+                      "aonid": 2,
+                      "game-obj": "Sources",
+                      "name": "Bestiary pg. 328",
+                      "type": "link"
+                    },
+                    "name": "Bestiary",
+                    "page": 328,
+                    "type": "source"
+                  }
+                ],
+                "text": "All werecreatures gain the following abilities, some of which match an ability of the animal the werecreature transforms into. You might also need to adjust some abilities that conflict with the theme of the werecreature (such as abilities with a conflicting alignment trait).  \n**Senses** The werecreature gains all the senses of the animal.  \n**Animal Empathy** (divination, primal) A werecreature can communicate with animals of the same general kind.  \n**Claws** The werecreature gains a claw Strike (an agile unarmed attack that deals slashing damage). If it had any agile attacks, the damage dealt by its claws should be roughly the same as the damage dealt by those attacks. If it had only non-agile attacks, its claws should deal three-quarters that damage.  \n**Jaws** The creature gains a jaws Strike (an unarmed attack that deals piercing damage) that inflicts its curse of the werecreature. If it had any non-agile attacks, the damage dealt by its jaws should be roughly the same as the damage dealt by those attacks. If it had only agile attacks, its jaws should deal one-third more damage.  \n**Change Shape** [#] (concentrate, polymorph, primal, transmutation) The werecreature changes into its humanoid, hybrid, or animal shape. Each shape has a specific, persistent appearance. A true werecreature's natural form is its hybrid shape. In humanoid shape, the werecreature uses its original humanoid size, loses its jaws and claws Strikes, and gains a melee fist Strike that deals bludgeoning damage equal to the slashing damage dealt by its claw. In animal shape, its Speed and size change to that of the animal, it gains any special Strike effects of the animal that it didn't already have (such as Grab), and it loses its weapon Strikes.  \n**Curse of the Werecreature** (curse, necromancy, primal) This curse affects only humanoids. Saving Throw Fortitude DC is the standard DC for the werecreature's new level \u2013 1. On each full moon, the cursed creature must succeed at another Fortitude save or turn into the same kind of werecreature until dawn. The creature is under the GM's control and goes on a rampage for half the night before falling unconscious until dawn.  \n**Moon Frenzy** (polymorph, primal, transmutation) When a full moon appears in the night sky, the werecreature must enter hybrid form, can't Change Shape thereafter, becomes one size larger, increases its reach by 5 feet, and increases the damage of its jaws Strike (or a similar Strike) by 2. When the moon sets or the sun rises, the werecreature returns to humanoid form and is fatigued for 2d4 hours.",
+                "type": "section"
+              },
               {
                 "name": "Building Werecreatures",
                 "sources": [
@@ -2261,6 +2589,17 @@
               "subtype": "action_type",
               "type": "stat_block_section"
             },
+            "forms": [
+              {
+                "details": "fist +10 for 1d4+2 bludgeoning",
+                "form": "Human"
+              },
+              {
+                "details": "Speed 30 feet, climb 10 feet",
+                "form": "rat",
+                "size": "Small"
+              }
+            ],
             "links": [
               {
                 "alt": "Change Shape",
@@ -2654,7 +2993,8 @@
                 }
               ],
               "type": "ability"
-            }
+            },
+            "unparsed_suffix": "."
           },
           "name": "Change Shape",
           "offensive_action_type": "ability",

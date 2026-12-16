@@ -138,6 +138,11 @@
                 },
                 {
                   "operation": "adjustment",
+                  "target": "$.offense.offensive_actions[*].spells.spell_attack",
+                  "value": 1
+                },
+                {
+                  "operation": "adjustment",
                   "target": "$.offense.offensive_actions[*].spells.saving_throw.dc",
                   "value": 1
                 },
@@ -188,6 +193,39 @@
                   "name": "Wood",
                   "operation": "add_item",
                   "target": "$.creature_type.creature_types"
+                },
+                {
+                  "item": {
+                    "edition": "remastered",
+                    "game-id": "7c548a9e0a2647c082989720b3de0a87",
+                    "game-obj": "Traits",
+                    "name": "Wood",
+                    "sources": [
+                      {
+                        "errata": {
+                          "alt": "2.0",
+                          "aonid": 216,
+                          "game-obj": "Sources",
+                          "name": "2.0",
+                          "type": "link"
+                        },
+                        "link": {
+                          "alt": "Player Core pg. 463",
+                          "aonid": 216,
+                          "game-obj": "Sources",
+                          "name": "Player Core pg. 463",
+                          "type": "link"
+                        },
+                        "name": "Player Core",
+                        "page": 463,
+                        "type": "source"
+                      }
+                    ],
+                    "text": "Effects with the wood trait conjure or manipulate wood. Those that manipulate wood have no effect in an area without wood. Creatures with this trait consist primarily of wood or have a connection to magical wood.  \n  \nThese planes consist of trees and other flora latticed in organic patterns. Wood planes are often perfectly constructed to match their desired purpose or environment but aren\u2019t usually outright hostile to visitors.",
+                    "type": "trait"
+                  },
+                  "operation": "add_item",
+                  "target": "$.creature_type.traits"
                 }
               ],
               "links": [
@@ -211,19 +249,7 @@
               "type": "stat_block_section"
             },
             {
-              "change_category": "damage",
-              "effects": [
-                {
-                  "item": {
-                    "name": "Splinter",
-                    "subtype": "offensive_action",
-                    "type": "stat_block_section"
-                  },
-                  "operation": "add_item",
-                  "target": "$.offense.offensive_actions",
-                  "value_from": "$.offense.offensive_actions[*].attack.damage | min"
-                }
-              ],
+              "change_category": "strikes",
               "links": [
                 {
                   "alt": "brawling",
@@ -251,334 +277,84 @@
             {
               "changes": [
                 {
-                  "abilities": [
-                    {
-                      "ability_category": "interaction",
-                      "ability_type": "ability",
-                      "area": [
-                        {
-                          "shape": "burst",
-                          "size": 20,
-                          "subtype": "area",
-                          "text": "20-foot burst",
-                          "type": "stat_block_section",
-                          "unit": "feet"
-                        }
-                      ],
-                      "damage": [
-                        {
-                          "damage_type": "bludgeoning",
-                          "formula": "1d6",
-                          "subtype": "attack_damage",
-                          "type": "stat_block_section"
-                        }
-                      ],
-                      "links": [
-                        {
-                          "alt": "basic",
-                          "aonid": 329,
-                          "game-obj": "Rules",
-                          "name": "basic",
-                          "type": "link"
-                        }
-                      ],
-                      "name": "Explosive End",
-                      "subtype": "ability",
-                      "text": "When the woodblessed dies, the planar portal inside of them collapses, causing them to explode in a 20-foot burst of vines that deal 1d6 bludgeoning damage per level to all creatures with a basic Reflex save against the woodblessed's spell DC. The woodblessed's body is completely consumed, though their root network and gear remain behind.",
-                      "traits": [
-                        {
-                          "alternate_link": {
-                            "alternate_type": "legacy",
-                            "aonid": 134,
-                            "game-obj": "Traits",
-                            "type": "alternate_link"
-                          },
-                          "edition": "remastered",
-                          "game-id": "60a4f011afd1e0fac8211bd01108d104",
-                          "game-obj": "Traits",
-                          "name": "Primal",
-                          "sources": [
-                            {
-                              "errata": {
-                                "alt": "2.0",
-                                "aonid": 216,
-                                "game-obj": "Sources",
-                                "name": "2.0",
-                                "type": "link"
-                              },
-                              "link": {
-                                "alt": "Player Core pg. 460",
-                                "aonid": 216,
-                                "game-obj": "Sources",
-                                "name": "Player Core pg. 460",
-                                "type": "link"
-                              },
-                              "name": "Player Core",
-                              "page": 460,
-                              "type": "source"
-                            }
-                          ],
-                          "text": "This magic comes from the primal tradition, connecting to the natural world and instinct. Anything with this trait is magical.  \n  \nA creature with this trait is primarily constituted of or has a strong connection to primal magic.",
-                          "type": "trait"
-                        },
-                        {
-                          "edition": "remastered",
-                          "game-id": "7c548a9e0a2647c082989720b3de0a87",
-                          "game-obj": "Traits",
-                          "name": "Wood",
-                          "sources": [
-                            {
-                              "errata": {
-                                "alt": "2.0",
-                                "aonid": 216,
-                                "game-obj": "Sources",
-                                "name": "2.0",
-                                "type": "link"
-                              },
-                              "link": {
-                                "alt": "Player Core pg. 463",
-                                "aonid": 216,
-                                "game-obj": "Sources",
-                                "name": "Player Core pg. 463",
-                                "type": "link"
-                              },
-                              "name": "Player Core",
-                              "page": 463,
-                              "type": "source"
-                            }
-                          ],
-                          "text": "Effects with the wood trait conjure or manipulate wood. Those that manipulate wood have no effect in an area without wood. Creatures with this trait consist primarily of wood or have a connection to magical wood.  \n  \nThese planes consist of trees and other flora latticed in organic patterns. Wood planes are often perfectly constructed to match their desired purpose or environment but aren\u2019t usually outright hostile to visitors.",
-                          "type": "trait"
-                        }
-                      ],
-                      "type": "stat_block_section"
-                    },
-                    {
-                      "ability_category": "interaction",
-                      "ability_type": "ability",
-                      "name": "Luminant Aura",
-                      "range": {
-                        "range": 20,
-                        "subtype": "range",
-                        "text": "20 feet",
-                        "type": "stat_block_section",
-                        "unit": "feet"
-                      },
-                      "subtype": "ability",
-                      "text": "The volatile planar energy coursing through a woodblessed's veins fills the area with dim light.",
-                      "traits": [
-                        {
-                          "alternate_link": {
-                            "alternate_type": "legacy",
-                            "aonid": 206,
-                            "game-obj": "Traits",
-                            "type": "alternate_link"
-                          },
-                          "edition": "remastered",
-                          "game-id": "5315505cfd3f3ba2685e9747898193b2",
-                          "game-obj": "Traits",
-                          "name": "Aura",
-                          "sources": [
-                            {
-                              "errata": {
-                                "alt": "2.0",
-                                "aonid": 216,
-                                "game-obj": "Sources",
-                                "name": "2.0",
-                                "type": "link"
-                              },
-                              "link": {
-                                "alt": "Player Core pg. 453",
-                                "aonid": 216,
-                                "game-obj": "Sources",
-                                "name": "Player Core pg. 453",
-                                "type": "link"
-                              },
-                              "name": "Player Core",
-                              "page": 453,
-                              "type": "source"
-                            }
-                          ],
-                          "text": "An aura is an emanation that continually ebbs out from you, affecting creatures within a certain radius. Aura can also refer to the magical signature of an item.",
-                          "type": "trait"
-                        },
-                        {
-                          "alternate_link": {
-                            "alternate_type": "legacy",
-                            "aonid": 100,
-                            "game-obj": "Traits",
-                            "type": "alternate_link"
-                          },
-                          "edition": "remastered",
-                          "game-id": "dd40587ebc07c2b386aa95d93fdcc130",
-                          "game-obj": "Traits",
-                          "name": "Light",
-                          "sources": [
-                            {
-                              "errata": {
-                                "alt": "2.0",
-                                "aonid": 216,
-                                "game-obj": "Sources",
-                                "name": "2.0",
-                                "type": "link"
-                              },
-                              "link": {
-                                "alt": "Player Core pg. 458",
-                                "aonid": 216,
-                                "game-obj": "Sources",
-                                "name": "Player Core pg. 458",
-                                "type": "link"
-                              },
-                              "name": "Player Core",
-                              "page": 458,
-                              "type": "source"
-                            }
-                          ],
-                          "text": "Light effects overcome non-magical darkness in the area and can counteract magical darkness. You must usually target darkness magic with your light magic directly to counteract the darkness, but some light spells automatically attempt to counteract darkness.",
-                          "type": "trait"
-                        }
-                      ],
-                      "type": "stat_block_section"
-                    },
-                    {
-                      "ability_type": "ability",
-                      "links": [
-                        {
-                          "alt": "timber",
-                          "aonid": 1412,
-                          "game-obj": "Spells",
-                          "name": "timber",
-                          "type": "link"
-                        }
-                      ],
-                      "name": "Primal Innate Spells",
-                      "subtype": "ability",
-                      "text": "A woodblessed can cast *timber* as an innate primal cantrip.",
-                      "type": "stat_block_section"
-                    },
-                    {
-                      "ability_category": "reactive",
-                      "ability_type": "ability",
-                      "action_type": {
-                        "name": "Reaction",
-                        "subtype": "action_type",
-                        "type": "stat_block_section"
-                      },
-                      "damage": [
-                        {
-                          "damage_type": "piercing",
-                          "formula": "1d6",
-                          "subtype": "attack_damage",
-                          "type": "stat_block_section"
-                        }
-                      ],
-                      "effect": "Distracted by the pain, the woodblessed's concentration slips and splinters erupt from their body as they temporarily lose control of the planar energy within them. Both the triggering creature and the woodblessed take 1d6 piercing damage + 1d6 per 2 levels the woodblessed has, with a basic Reflex save against the woodblessed's spell DC.",
-                      "links": [
-                        {
-                          "alt": "basic",
-                          "aonid": 329,
-                          "game-obj": "Rules",
-                          "name": "basic",
-                          "type": "link"
-                        }
-                      ],
-                      "name": "Reactive Flare",
-                      "subtype": "ability",
-                      "trigger": "The woodblessed is damaged by a creature within their reach",
-                      "type": "stat_block_section"
-                    },
-                    {
-                      "ability_category": "offensive",
-                      "ability_type": "ability",
-                      "action_type": {
-                        "name": "One Action",
-                        "subtype": "action_type",
-                        "type": "stat_block_section"
-                      },
-                      "name": "Tap Planar Gate",
-                      "subtype": "ability",
-                      "text": "The woodblessed empowers themself or their next attack.",
-                      "traits": [
-                        {
-                          "alternate_link": {
-                            "alternate_type": "legacy",
-                            "aonid": 32,
-                            "game-obj": "Traits",
-                            "type": "alternate_link"
-                          },
-                          "edition": "remastered",
-                          "game-id": "e32d877417a40fe977d27634dc14f99f",
-                          "game-obj": "Traits",
-                          "name": "Concentrate",
-                          "sources": [
-                            {
-                              "errata": {
-                                "alt": "2.0",
-                                "aonid": 216,
-                                "game-obj": "Sources",
-                                "name": "2.0",
-                                "type": "link"
-                              },
-                              "link": {
-                                "alt": "Player Core pg. 454",
-                                "aonid": 216,
-                                "game-obj": "Sources",
-                                "name": "Player Core pg. 454",
-                                "type": "link"
-                              },
-                              "name": "Player Core",
-                              "page": 454,
-                              "type": "source"
-                            }
-                          ],
-                          "text": "An action with this trait requires a degree of mental concentration and discipline.",
-                          "type": "trait"
-                        },
-                        {
-                          "alternate_link": {
-                            "alternate_type": "legacy",
-                            "aonid": 134,
-                            "game-obj": "Traits",
-                            "type": "alternate_link"
-                          },
-                          "edition": "remastered",
-                          "game-id": "60a4f011afd1e0fac8211bd01108d104",
-                          "game-obj": "Traits",
-                          "name": "Primal",
-                          "sources": [
-                            {
-                              "errata": {
-                                "alt": "2.0",
-                                "aonid": 216,
-                                "game-obj": "Sources",
-                                "name": "2.0",
-                                "type": "link"
-                              },
-                              "link": {
-                                "alt": "Player Core pg. 460",
-                                "aonid": 216,
-                                "game-obj": "Sources",
-                                "name": "Player Core pg. 460",
-                                "type": "link"
-                              },
-                              "name": "Player Core",
-                              "page": 460,
-                              "type": "source"
-                            }
-                          ],
-                          "text": "This magic comes from the primal tradition, connecting to the natural world and instinct. Anything with this trait is magical.  \n  \nA creature with this trait is primarily constituted of or has a strong connection to primal magic.",
-                          "type": "trait"
-                        }
-                      ],
-                      "type": "stat_block_section"
-                    }
-                  ],
                   "change_category": "abilities",
                   "effects": [
                     {
                       "operation": "add_items",
-                      "source": "$.monster_family.subtypes[*].changes[*].abilities",
+                      "source": "$.sections[?(@.name=='Woodblessed Abilities')].abilities",
                       "target": "$.defense.automatic_abilities"
+                    }
+                  ],
+                  "links": [
+                    {
+                      "alt": "primal",
+                      "aonid": 676,
+                      "game-obj": "Traits",
+                      "name": "primal",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "wood",
+                      "aonid": 508,
+                      "game-obj": "Traits",
+                      "name": "wood",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "basic",
+                      "aonid": 329,
+                      "game-obj": "Rules",
+                      "name": "basic",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "aura",
+                      "aonid": 542,
+                      "game-obj": "Traits",
+                      "name": "aura",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "light",
+                      "aonid": 640,
+                      "game-obj": "Traits",
+                      "name": "light",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "timber",
+                      "aonid": 1412,
+                      "game-obj": "Spells",
+                      "name": "timber",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "basic",
+                      "aonid": 329,
+                      "game-obj": "Rules",
+                      "name": "basic",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "concentrate",
+                      "aonid": 561,
+                      "game-obj": "Traits",
+                      "name": "concentrate",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "primal",
+                      "aonid": 676,
+                      "game-obj": "Traits",
+                      "name": "primal",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "persistent bleed damage",
+                      "aonid": 29,
+                      "game-obj": "Conditions",
+                      "name": "persistent bleed damage",
+                      "type": "link"
                     }
                   ],
                   "subtype": "change",
@@ -588,13 +364,482 @@
               ],
               "name": "Woodblessed Abilities",
               "subtype": "monster_family",
-              "text": "All woodblessed gain the following abilities.",
               "type": "stat_block_section"
             }
           ],
           "type": "stat_block_section"
         },
         "name": "Woodblessed",
+        "sections": [
+          {
+            "abilities": [
+              {
+                "ability_category": "interaction",
+                "ability_type": "ability",
+                "area": [
+                  {
+                    "shape": "burst",
+                    "size": 20,
+                    "subtype": "area",
+                    "text": "20-foot burst",
+                    "type": "stat_block_section",
+                    "unit": "feet"
+                  }
+                ],
+                "damage": [
+                  {
+                    "damage_type": "bludgeoning",
+                    "formula": "1d6",
+                    "level_scaling": {
+                      "additive": false,
+                      "increment": "1d6",
+                      "per_levels": 1,
+                      "start_level": 1,
+                      "subtype": "level_scaling",
+                      "type": "stat_block_section"
+                    },
+                    "subtype": "attack_damage",
+                    "type": "stat_block_section"
+                  }
+                ],
+                "links": [
+                  {
+                    "alt": "basic",
+                    "aonid": 329,
+                    "game-obj": "Rules",
+                    "name": "basic",
+                    "type": "link"
+                  }
+                ],
+                "name": "Explosive End",
+                "subtype": "ability",
+                "text": "When the woodblessed dies, the planar portal inside of them collapses, causing them to explode in a 20-foot burst of vines that deal 1d6 bludgeoning damage per level to all creatures with a basic Reflex save against the woodblessed's spell DC. The woodblessed's body is completely consumed, though their root network and gear remain behind.",
+                "traits": [
+                  {
+                    "alternate_link": {
+                      "alternate_type": "legacy",
+                      "aonid": 134,
+                      "game-obj": "Traits",
+                      "type": "alternate_link"
+                    },
+                    "edition": "remastered",
+                    "game-id": "60a4f011afd1e0fac8211bd01108d104",
+                    "game-obj": "Traits",
+                    "name": "Primal",
+                    "sources": [
+                      {
+                        "errata": {
+                          "alt": "2.0",
+                          "aonid": 216,
+                          "game-obj": "Sources",
+                          "name": "2.0",
+                          "type": "link"
+                        },
+                        "link": {
+                          "alt": "Player Core pg. 460",
+                          "aonid": 216,
+                          "game-obj": "Sources",
+                          "name": "Player Core pg. 460",
+                          "type": "link"
+                        },
+                        "name": "Player Core",
+                        "page": 460,
+                        "type": "source"
+                      }
+                    ],
+                    "text": "This magic comes from the primal tradition, connecting to the natural world and instinct. Anything with this trait is magical.  \n  \nA creature with this trait is primarily constituted of or has a strong connection to primal magic.",
+                    "type": "trait"
+                  },
+                  {
+                    "edition": "remastered",
+                    "game-id": "7c548a9e0a2647c082989720b3de0a87",
+                    "game-obj": "Traits",
+                    "name": "Wood",
+                    "sources": [
+                      {
+                        "errata": {
+                          "alt": "2.0",
+                          "aonid": 216,
+                          "game-obj": "Sources",
+                          "name": "2.0",
+                          "type": "link"
+                        },
+                        "link": {
+                          "alt": "Player Core pg. 463",
+                          "aonid": 216,
+                          "game-obj": "Sources",
+                          "name": "Player Core pg. 463",
+                          "type": "link"
+                        },
+                        "name": "Player Core",
+                        "page": 463,
+                        "type": "source"
+                      }
+                    ],
+                    "text": "Effects with the wood trait conjure or manipulate wood. Those that manipulate wood have no effect in an area without wood. Creatures with this trait consist primarily of wood or have a connection to magical wood.  \n  \nThese planes consist of trees and other flora latticed in organic patterns. Wood planes are often perfectly constructed to match their desired purpose or environment but aren\u2019t usually outright hostile to visitors.",
+                    "type": "trait"
+                  }
+                ],
+                "type": "stat_block_section"
+              },
+              {
+                "ability_category": "interaction",
+                "ability_type": "ability",
+                "name": "Luminant Aura",
+                "range": {
+                  "range": 20,
+                  "subtype": "range",
+                  "text": "20 feet",
+                  "type": "stat_block_section",
+                  "unit": "feet"
+                },
+                "subtype": "ability",
+                "text": "The volatile planar energy coursing through a woodblessed's veins fills the area with dim light.",
+                "traits": [
+                  {
+                    "alternate_link": {
+                      "alternate_type": "legacy",
+                      "aonid": 206,
+                      "game-obj": "Traits",
+                      "type": "alternate_link"
+                    },
+                    "edition": "remastered",
+                    "game-id": "5315505cfd3f3ba2685e9747898193b2",
+                    "game-obj": "Traits",
+                    "name": "Aura",
+                    "sources": [
+                      {
+                        "errata": {
+                          "alt": "2.0",
+                          "aonid": 216,
+                          "game-obj": "Sources",
+                          "name": "2.0",
+                          "type": "link"
+                        },
+                        "link": {
+                          "alt": "Player Core pg. 453",
+                          "aonid": 216,
+                          "game-obj": "Sources",
+                          "name": "Player Core pg. 453",
+                          "type": "link"
+                        },
+                        "name": "Player Core",
+                        "page": 453,
+                        "type": "source"
+                      }
+                    ],
+                    "text": "An aura is an emanation that continually ebbs out from you, affecting creatures within a certain radius. Aura can also refer to the magical signature of an item.",
+                    "type": "trait"
+                  },
+                  {
+                    "alternate_link": {
+                      "alternate_type": "legacy",
+                      "aonid": 100,
+                      "game-obj": "Traits",
+                      "type": "alternate_link"
+                    },
+                    "edition": "remastered",
+                    "game-id": "dd40587ebc07c2b386aa95d93fdcc130",
+                    "game-obj": "Traits",
+                    "name": "Light",
+                    "sources": [
+                      {
+                        "errata": {
+                          "alt": "2.0",
+                          "aonid": 216,
+                          "game-obj": "Sources",
+                          "name": "2.0",
+                          "type": "link"
+                        },
+                        "link": {
+                          "alt": "Player Core pg. 458",
+                          "aonid": 216,
+                          "game-obj": "Sources",
+                          "name": "Player Core pg. 458",
+                          "type": "link"
+                        },
+                        "name": "Player Core",
+                        "page": 458,
+                        "type": "source"
+                      }
+                    ],
+                    "text": "Light effects overcome non-magical darkness in the area and can counteract magical darkness. You must usually target darkness magic with your light magic directly to counteract the darkness, but some light spells automatically attempt to counteract darkness.",
+                    "type": "trait"
+                  }
+                ],
+                "type": "stat_block_section"
+              },
+              {
+                "ability_type": "ability",
+                "links": [
+                  {
+                    "alt": "timber",
+                    "aonid": 1412,
+                    "game-obj": "Spells",
+                    "name": "timber",
+                    "type": "link"
+                  }
+                ],
+                "name": "Primal Innate Spells",
+                "subtype": "ability",
+                "text": "A woodblessed can cast *timber* as an innate primal cantrip.",
+                "type": "stat_block_section"
+              },
+              {
+                "ability_category": "reactive",
+                "ability_type": "ability",
+                "action_type": {
+                  "name": "Reaction",
+                  "subtype": "action_type",
+                  "type": "stat_block_section"
+                },
+                "damage": [
+                  {
+                    "damage_type": "piercing",
+                    "formula": "1d6",
+                    "level_scaling": {
+                      "additive": true,
+                      "increment": "1d6",
+                      "per_levels": 2,
+                      "start_level": 2,
+                      "subtype": "level_scaling",
+                      "type": "stat_block_section"
+                    },
+                    "subtype": "attack_damage",
+                    "type": "stat_block_section"
+                  }
+                ],
+                "effect": "Distracted by the pain, the woodblessed's concentration slips and splinters erupt from their body as they temporarily lose control of the planar energy within them. Both the triggering creature and the woodblessed take 1d6 piercing damage + 1d6 per 2 levels the woodblessed has, with a basic Reflex save against the woodblessed's spell DC.",
+                "links": [
+                  {
+                    "alt": "basic",
+                    "aonid": 329,
+                    "game-obj": "Rules",
+                    "name": "basic",
+                    "type": "link"
+                  }
+                ],
+                "name": "Reactive Flare",
+                "subtype": "ability",
+                "trigger": "The woodblessed is damaged by a creature within their reach",
+                "type": "stat_block_section"
+              },
+              {
+                "ability_category": "offensive",
+                "ability_type": "ability",
+                "action_type": {
+                  "name": "One Action",
+                  "subtype": "action_type",
+                  "type": "stat_block_section"
+                },
+                "damage": [
+                  {
+                    "damage_type": "bleed",
+                    "formula": "1d4",
+                    "persistent": true,
+                    "subtype": "attack_damage",
+                    "type": "stat_block_section"
+                  }
+                ],
+                "links": [
+                  {
+                    "alt": "persistent bleed damage",
+                    "aonid": 29,
+                    "game-obj": "Conditions",
+                    "name": "persistent bleed damage",
+                    "type": "link"
+                  }
+                ],
+                "name": "Tap Planar Gate",
+                "subtype": "ability",
+                "text": "The woodblessed empowers themself or their next attack. If the woodblessed's next action is to Stride, is launched off the ground by a suddenly sprouting tree and propelled forward. During this Stride, they have a fly Speed equal to their Speed. If they don't end their movement on a solid surface that can support their weight, they fall. If the woodblessed's next action is a Strike, the attack sprouts thorns that deal an additional 1d4 persistent bleed damage (1d6 for levels 6\u201312, 1d10 for levels 13+).",
+                "traits": [
+                  {
+                    "alternate_link": {
+                      "alternate_type": "legacy",
+                      "aonid": 32,
+                      "game-obj": "Traits",
+                      "type": "alternate_link"
+                    },
+                    "edition": "remastered",
+                    "game-id": "e32d877417a40fe977d27634dc14f99f",
+                    "game-obj": "Traits",
+                    "name": "Concentrate",
+                    "sources": [
+                      {
+                        "errata": {
+                          "alt": "2.0",
+                          "aonid": 216,
+                          "game-obj": "Sources",
+                          "name": "2.0",
+                          "type": "link"
+                        },
+                        "link": {
+                          "alt": "Player Core pg. 454",
+                          "aonid": 216,
+                          "game-obj": "Sources",
+                          "name": "Player Core pg. 454",
+                          "type": "link"
+                        },
+                        "name": "Player Core",
+                        "page": 454,
+                        "type": "source"
+                      }
+                    ],
+                    "text": "An action with this trait requires a degree of mental concentration and discipline.",
+                    "type": "trait"
+                  },
+                  {
+                    "alternate_link": {
+                      "alternate_type": "legacy",
+                      "aonid": 134,
+                      "game-obj": "Traits",
+                      "type": "alternate_link"
+                    },
+                    "edition": "remastered",
+                    "game-id": "60a4f011afd1e0fac8211bd01108d104",
+                    "game-obj": "Traits",
+                    "name": "Primal",
+                    "sources": [
+                      {
+                        "errata": {
+                          "alt": "2.0",
+                          "aonid": 216,
+                          "game-obj": "Sources",
+                          "name": "2.0",
+                          "type": "link"
+                        },
+                        "link": {
+                          "alt": "Player Core pg. 460",
+                          "aonid": 216,
+                          "game-obj": "Sources",
+                          "name": "Player Core pg. 460",
+                          "type": "link"
+                        },
+                        "name": "Player Core",
+                        "page": 460,
+                        "type": "source"
+                      }
+                    ],
+                    "text": "This magic comes from the primal tradition, connecting to the natural world and instinct. Anything with this trait is magical.  \n  \nA creature with this trait is primarily constituted of or has a strong connection to primal magic.",
+                    "type": "trait"
+                  }
+                ],
+                "type": "stat_block_section"
+              }
+            ],
+            "links": [
+              {
+                "alt": "primal",
+                "aonid": 676,
+                "game-obj": "Traits",
+                "name": "primal",
+                "type": "link"
+              },
+              {
+                "alt": "wood",
+                "aonid": 508,
+                "game-obj": "Traits",
+                "name": "wood",
+                "type": "link"
+              },
+              {
+                "alt": "basic",
+                "aonid": 329,
+                "game-obj": "Rules",
+                "name": "basic",
+                "type": "link"
+              },
+              {
+                "alt": "aura",
+                "aonid": 542,
+                "game-obj": "Traits",
+                "name": "aura",
+                "type": "link"
+              },
+              {
+                "alt": "light",
+                "aonid": 640,
+                "game-obj": "Traits",
+                "name": "light",
+                "type": "link"
+              },
+              {
+                "alt": "timber",
+                "aonid": 1412,
+                "game-obj": "Spells",
+                "name": "timber",
+                "type": "link"
+              },
+              {
+                "alt": "basic",
+                "aonid": 329,
+                "game-obj": "Rules",
+                "name": "basic",
+                "type": "link"
+              },
+              {
+                "alt": "concentrate",
+                "aonid": 561,
+                "game-obj": "Traits",
+                "name": "concentrate",
+                "type": "link"
+              },
+              {
+                "alt": "primal",
+                "aonid": 676,
+                "game-obj": "Traits",
+                "name": "primal",
+                "type": "link"
+              },
+              {
+                "alt": "persistent bleed damage",
+                "aonid": 29,
+                "game-obj": "Conditions",
+                "name": "persistent bleed damage",
+                "type": "link"
+              }
+            ],
+            "name": "Woodblessed Abilities",
+            "sections": [
+              {
+                "name": "Creating Woodblessed",
+                "sources": [
+                  {
+                    "link": {
+                      "alt": "Pathfinder #202: Severed at the Root pg. 85",
+                      "aonid": 242,
+                      "game-obj": "Sources",
+                      "name": "Pathfinder #202: Severed at the Root pg. 85",
+                      "type": "link"
+                    },
+                    "name": "Pathfinder #202: Severed at the Root",
+                    "page": 85,
+                    "type": "source"
+                  }
+                ],
+                "text": "Apply the following to turn a living creature into a woodblessed.",
+                "type": "section"
+              }
+            ],
+            "sources": [
+              {
+                "link": {
+                  "alt": "Pathfinder #202: Severed at the Root pg. 85",
+                  "aonid": 242,
+                  "game-obj": "Sources",
+                  "name": "Pathfinder #202: Severed at the Root pg. 85",
+                  "type": "link"
+                },
+                "name": "Pathfinder #202: Severed at the Root",
+                "page": 85,
+                "type": "source"
+              }
+            ],
+            "text": "All woodblessed gain the following abilities.  \n  \n**Explosive End** (primal, wood) When the woodblessed dies, the planar portal inside of them collapses, causing them to explode in a 20-foot burst of vines that deal 1d6 bludgeoning damage per level to all creatures with a basic Reflex save against the woodblessed's spell DC. The woodblessed's body is completely consumed, though their root network and gear remain behind.  \n  \n**Luminant Aura** (aura, light) 20 feet. The volatile planar energy coursing through a woodblessed's veins fills the area with dim light.  \n  \n**Primal Innate Spells** A woodblessed can cast *timber* as an innate primal cantrip.  \n  \n**Reactive Flare** [@] **Trigger** The woodblessed is damaged by a creature within their reach; **Effect** Distracted by the pain, the woodblessed's concentration slips and splinters erupt from their body as they temporarily lose control of the planar energy within them. Both the triggering creature and the woodblessed take 1d6 piercing damage + 1d6 per 2 levels the woodblessed has, with a basic Reflex save against the woodblessed's spell DC.  \n  \n**Tap Planar Gate** [#] (concentrate, primal) The woodblessed empowers themself or their next attack.  \n If the woodblessed's next action is to Stride, is launched off the ground by a suddenly sprouting tree and propelled forward. During this Stride, they have a fly Speed equal to their Speed. If they don't end their movement on a solid surface that can support their weight, they fall.  \n If the woodblessed's next action is a Strike, the attack sprouts thorns that deal an additional 1d4 persistent bleed damage (1d6 for levels 6\u201312, 1d10 for levels 13+).",
+            "type": "section"
+          }
+        ],
         "sources": [
           {
             "link": {

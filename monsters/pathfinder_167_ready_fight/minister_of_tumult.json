@@ -139,6 +139,36 @@
           }
         ],
         "monster_family": {
+          "adjustments": [
+            {
+              "fast_healing/resistance": "5",
+              "hp_decrease": "-20",
+              "starting_level": "3-4",
+              "subtype": "adjustment",
+              "type": "stat_block_section"
+            },
+            {
+              "fast_healing/resistance": "7",
+              "hp_decrease": "-30",
+              "starting_level": "5-7",
+              "subtype": "adjustment",
+              "type": "stat_block_section"
+            },
+            {
+              "fast_healing/resistance": "10",
+              "hp_decrease": "-40",
+              "starting_level": "8-14",
+              "subtype": "adjustment",
+              "type": "stat_block_section"
+            },
+            {
+              "fast_healing/resistance": "15",
+              "hp_decrease": "-60",
+              "starting_level": "15+",
+              "subtype": "adjustment",
+              "type": "stat_block_section"
+            }
+          ],
           "changes": [
             {
               "change_category": "traits",
@@ -149,9 +179,87 @@
                   "target": "$.creature_type.creature_types"
                 },
                 {
+                  "item": {
+                    "alternate_link": {
+                      "alternate_type": "legacy",
+                      "aonid": 160,
+                      "game-obj": "Traits",
+                      "type": "alternate_link"
+                    },
+                    "edition": "remastered",
+                    "game-id": "20f6f5f93a453f3006eb194c6d712042",
+                    "game-obj": "Traits",
+                    "name": "Undead",
+                    "sources": [
+                      {
+                        "errata": {
+                          "alt": "2.0",
+                          "aonid": 216,
+                          "game-obj": "Sources",
+                          "name": "2.0",
+                          "type": "link"
+                        },
+                        "link": {
+                          "alt": "Player Core pg. 462",
+                          "aonid": 216,
+                          "game-obj": "Sources",
+                          "name": "Player Core pg. 462",
+                          "type": "link"
+                        },
+                        "name": "Player Core",
+                        "page": 462,
+                        "type": "source"
+                      }
+                    ],
+                    "text": "Once living, these creatures were infused after death with void energy and soul-corrupting unholy magic. When reduced to 0 Hit Points, an undead creature is destroyed. Undead creatures are damaged by vitality energy and are healed by void energy, and don\u2019t benefit from healing vitality effects.",
+                    "type": "trait"
+                  },
+                  "operation": "add_item",
+                  "target": "$.creature_type.traits"
+                },
+                {
                   "name": "Vampire",
                   "operation": "add_item",
                   "target": "$.creature_type.creature_types"
+                },
+                {
+                  "item": {
+                    "alternate_link": {
+                      "alternate_type": "legacy",
+                      "aonid": 242,
+                      "game-obj": "Traits",
+                      "type": "alternate_link"
+                    },
+                    "edition": "remastered",
+                    "game-id": "cdfb1baebdeb6217f3dd1d68bb4ff7bc",
+                    "game-obj": "Traits",
+                    "name": "Vampire",
+                    "sources": [
+                      {
+                        "errata": {
+                          "alt": "1.1",
+                          "aonid": 221,
+                          "game-obj": "Sources",
+                          "name": "1.1",
+                          "type": "link"
+                        },
+                        "link": {
+                          "alt": "Monster Core pg. 364",
+                          "aonid": 221,
+                          "game-obj": "Sources",
+                          "name": "Monster Core pg. 364",
+                          "type": "link"
+                        },
+                        "name": "Monster Core",
+                        "page": 364,
+                        "type": "source"
+                      }
+                    ],
+                    "text": "Undead creatures who thirst for blood, vampires are notoriously versatile and hard to destroy.",
+                    "type": "trait"
+                  },
+                  "operation": "add_item",
+                  "target": "$.creature_type.traits"
                 }
               ],
               "links": [
@@ -185,6 +293,11 @@
                 {
                   "operation": "adjustment",
                   "target": "$.offense.offensive_actions[*].attack.bonus.bonuses",
+                  "value": 1
+                },
+                {
+                  "operation": "adjustment",
+                  "target": "$.offense.offensive_actions[*].spells.spell_attack",
                   "value": 1
                 },
                 {
@@ -281,6 +394,11 @@
                   },
                   "operation": "add_item",
                   "target": "$.offense.offensive_actions[*].ability.damage"
+                },
+                {
+                  "item": "+2 damage (Vampire, Jiang-Shi, limited use)",
+                  "operation": "add_item",
+                  "target": "$.offense.offensive_actions[*].spells.notes"
                 }
               ],
               "subtype": "change",
@@ -289,6 +407,32 @@
             },
             {
               "change_category": "hit_points",
+              "effects": [
+                {
+                  "conditional": "$.creature_type.level >= 3 && $.creature_type.level <= 4",
+                  "operation": "adjustment",
+                  "target": "$.defense.hitpoints[*].hp",
+                  "value": -20
+                },
+                {
+                  "conditional": "$.creature_type.level >= 5 && $.creature_type.level <= 7",
+                  "operation": "adjustment",
+                  "target": "$.defense.hitpoints[*].hp",
+                  "value": -30
+                },
+                {
+                  "conditional": "$.creature_type.level >= 8 && $.creature_type.level <= 14",
+                  "operation": "adjustment",
+                  "target": "$.defense.hitpoints[*].hp",
+                  "value": -40
+                },
+                {
+                  "conditional": "$.creature_type.level >= 15",
+                  "operation": "adjustment",
+                  "target": "$.defense.hitpoints[*].hp",
+                  "value": -60
+                }
+              ],
               "subtype": "change",
               "text": "- Reduce the creature's HP by the amount listed on the table.",
               "type": "stat_block_section"
@@ -297,6 +441,151 @@
               "change_category": "resistances",
               "effects": [
                 {
+                  "conditional": "$.creature_type.level >= 3 && $.creature_type.level <= 4",
+                  "item": {
+                    "ability_type": "automatic",
+                    "name": "Fast Healing",
+                    "subtype": "ability",
+                    "type": "stat_block_section",
+                    "universal_monster_ability": {
+                      "ability_type": "universal_monster_ability",
+                      "aonid": 15,
+                      "edition": "legacy",
+                      "game-id": "fe1c17e78f6d3164529bc07d7374d9c9",
+                      "game-obj": "MonsterAbilities",
+                      "name": "Fast Healing",
+                      "sources": [
+                        {
+                          "link": {
+                            "alt": "Bestiary pg. 343",
+                            "aonid": 2,
+                            "game-obj": "Sources",
+                            "name": "Bestiary pg. 343",
+                            "type": "link"
+                          },
+                          "name": "Bestiary",
+                          "page": 343,
+                          "type": "source"
+                        }
+                      ],
+                      "text": "A monster with this ability regains the given number of Hit Points each round at the beginning of its turn.",
+                      "type": "ability"
+                    },
+                    "value": 5
+                  },
+                  "operation": "add_item",
+                  "target": "$.defense.hitpoints[*].automatic_abilities"
+                },
+                {
+                  "conditional": "$.creature_type.level >= 5 && $.creature_type.level <= 7",
+                  "item": {
+                    "ability_type": "automatic",
+                    "name": "Fast Healing",
+                    "subtype": "ability",
+                    "type": "stat_block_section",
+                    "universal_monster_ability": {
+                      "ability_type": "universal_monster_ability",
+                      "aonid": 15,
+                      "edition": "legacy",
+                      "game-id": "fe1c17e78f6d3164529bc07d7374d9c9",
+                      "game-obj": "MonsterAbilities",
+                      "name": "Fast Healing",
+                      "sources": [
+                        {
+                          "link": {
+                            "alt": "Bestiary pg. 343",
+                            "aonid": 2,
+                            "game-obj": "Sources",
+                            "name": "Bestiary pg. 343",
+                            "type": "link"
+                          },
+                          "name": "Bestiary",
+                          "page": 343,
+                          "type": "source"
+                        }
+                      ],
+                      "text": "A monster with this ability regains the given number of Hit Points each round at the beginning of its turn.",
+                      "type": "ability"
+                    },
+                    "value": 7
+                  },
+                  "operation": "add_item",
+                  "target": "$.defense.hitpoints[*].automatic_abilities"
+                },
+                {
+                  "conditional": "$.creature_type.level >= 8 && $.creature_type.level <= 14",
+                  "item": {
+                    "ability_type": "automatic",
+                    "name": "Fast Healing",
+                    "subtype": "ability",
+                    "type": "stat_block_section",
+                    "universal_monster_ability": {
+                      "ability_type": "universal_monster_ability",
+                      "aonid": 15,
+                      "edition": "legacy",
+                      "game-id": "fe1c17e78f6d3164529bc07d7374d9c9",
+                      "game-obj": "MonsterAbilities",
+                      "name": "Fast Healing",
+                      "sources": [
+                        {
+                          "link": {
+                            "alt": "Bestiary pg. 343",
+                            "aonid": 2,
+                            "game-obj": "Sources",
+                            "name": "Bestiary pg. 343",
+                            "type": "link"
+                          },
+                          "name": "Bestiary",
+                          "page": 343,
+                          "type": "source"
+                        }
+                      ],
+                      "text": "A monster with this ability regains the given number of Hit Points each round at the beginning of its turn.",
+                      "type": "ability"
+                    },
+                    "value": 10
+                  },
+                  "operation": "add_item",
+                  "target": "$.defense.hitpoints[*].automatic_abilities"
+                },
+                {
+                  "conditional": "$.creature_type.level >= 15",
+                  "item": {
+                    "ability_type": "automatic",
+                    "name": "Fast Healing",
+                    "subtype": "ability",
+                    "type": "stat_block_section",
+                    "universal_monster_ability": {
+                      "ability_type": "universal_monster_ability",
+                      "aonid": 15,
+                      "edition": "legacy",
+                      "game-id": "fe1c17e78f6d3164529bc07d7374d9c9",
+                      "game-obj": "MonsterAbilities",
+                      "name": "Fast Healing",
+                      "sources": [
+                        {
+                          "link": {
+                            "alt": "Bestiary pg. 343",
+                            "aonid": 2,
+                            "game-obj": "Sources",
+                            "name": "Bestiary pg. 343",
+                            "type": "link"
+                          },
+                          "name": "Bestiary",
+                          "page": 343,
+                          "type": "source"
+                        }
+                      ],
+                      "text": "A monster with this ability regains the given number of Hit Points each round at the beginning of its turn.",
+                      "type": "ability"
+                    },
+                    "value": 15
+                  },
+                  "operation": "add_item",
+                  "target": "$.defense.hitpoints[*].automatic_abilities"
+                },
+                {
+                  "conditional": "$.creature_type.level >= 3 && $.creature_type.level <= 4",
                   "item": {
                     "modifiers": [
                       {
@@ -307,7 +596,62 @@
                     ],
                     "name": "physical",
                     "subtype": "resistance",
-                    "type": "stat_block_section"
+                    "type": "stat_block_section",
+                    "value": 5
+                  },
+                  "operation": "add_item",
+                  "target": "$.defense.hitpoints[*].resistances"
+                },
+                {
+                  "conditional": "$.creature_type.level >= 5 && $.creature_type.level <= 7",
+                  "item": {
+                    "modifiers": [
+                      {
+                        "name": "except darkwood",
+                        "subtype": "modifier",
+                        "type": "stat_block_section"
+                      }
+                    ],
+                    "name": "physical",
+                    "subtype": "resistance",
+                    "type": "stat_block_section",
+                    "value": 7
+                  },
+                  "operation": "add_item",
+                  "target": "$.defense.hitpoints[*].resistances"
+                },
+                {
+                  "conditional": "$.creature_type.level >= 8 && $.creature_type.level <= 14",
+                  "item": {
+                    "modifiers": [
+                      {
+                        "name": "except darkwood",
+                        "subtype": "modifier",
+                        "type": "stat_block_section"
+                      }
+                    ],
+                    "name": "physical",
+                    "subtype": "resistance",
+                    "type": "stat_block_section",
+                    "value": 10
+                  },
+                  "operation": "add_item",
+                  "target": "$.defense.hitpoints[*].resistances"
+                },
+                {
+                  "conditional": "$.creature_type.level >= 15",
+                  "item": {
+                    "modifiers": [
+                      {
+                        "name": "except darkwood",
+                        "subtype": "modifier",
+                        "type": "stat_block_section"
+                      }
+                    ],
+                    "name": "physical",
+                    "subtype": "resistance",
+                    "type": "stat_block_section",
+                    "value": 15
                   },
                   "operation": "add_item",
                   "target": "$.defense.hitpoints[*].resistances"
@@ -334,32 +678,51 @@
               "type": "stat_block_section"
             },
             {
+              "subtype": "change",
+              "text": "If the base creature becoming a jiang-shi has any abilities that specifically come from it being a living creature, it loses them.",
+              "type": "stat_block_section"
+            },
+            {
               "change_category": "traits",
               "effects": [
                 {
-                  "name": "Concentrate",
-                  "operation": "add_item",
+                  "name": "Human",
+                  "operation": "remove_item",
                   "target": "$.creature_type.creature_types"
                 },
                 {
-                  "name": "Condition",
-                  "operation": "add_item",
+                  "name": "Human",
+                  "operation": "remove_item",
+                  "target": "$.creature_type.traits"
+                },
+                {
+                  "name": "Humanoid",
+                  "operation": "remove_item",
                   "target": "$.creature_type.creature_types"
                 },
                 {
-                  "name": "Feet",
-                  "operation": "add_item",
-                  "target": "$.creature_type.creature_types"
-                },
+                  "name": "Humanoid",
+                  "operation": "remove_item",
+                  "target": "$.creature_type.traits"
+                }
+              ],
+              "subtype": "change",
+              "text": "It also loses any traits that represented its life as a living creature, such as human and humanoid.",
+              "type": "stat_block_section"
+            },
+            {
+              "change_category": "abilities",
+              "effects": [
                 {
-                  "name": "Revulsion",
+                  "item": {
+                    "ability_type": "automatic",
+                    "name": "Revulsion",
+                    "subtype": "ability",
+                    "text": "A jiang-shi can't voluntarily come within 10 feet of a brandished mirror or the sound of ringing handbells. A creature can Interact with a mirror or handbell to brandish or ring that item for 1 round (similar to Raising a Shield). If the jiang-shi involuntarily comes within 10 feet of an object of their revulsion, they gain the fleeing condition, running from the object of their revulsion until they are 10 feet or farther from the object. After 1 round of being exposed to the object of their revulsion, a jiang-shi can attempt a DC 25 Will save as a single action, which has the concentrate trait. On a success, they overcome their revulsions for 1d6 rounds (or 1 hour on a critical success).",
+                    "type": "stat_block_section"
+                  },
                   "operation": "add_item",
-                  "target": "$.creature_type.creature_types"
-                },
-                {
-                  "name": "Action",
-                  "operation": "add_item",
-                  "target": "$.creature_type.creature_types"
+                  "target": "$.defense.automatic_abilities"
                 }
               ],
               "links": [
@@ -390,6 +753,20 @@
               "type": "stat_block_section"
             },
             {
+              "change_category": "abilities",
+              "effects": [
+                {
+                  "item": {
+                    "ability_type": "automatic",
+                    "name": "Bitter Epiphany",
+                    "subtype": "ability",
+                    "text": "A jiang-shi is afflicted by severe melancholia when reminded of their debased nature and the truth of their existential disconnection from living beings. When a jiang-shi sees an altar with at least 1 Bulk of food offerings to ancestor spirits, they must attempt a DC 25 Will save. They are then temporarily immune to bitter epiphany for 1 minute.Critical Success The jiang-shi is unaffected.Success The jiang-shi is stupefied 1 for 1 round.Failure The jiang-shi is stupefied 2 for 1 minute.Critical Failure The jiang-shi is stupefied 2 and confused for 1 minute.",
+                    "type": "stat_block_section"
+                  },
+                  "operation": "add_item",
+                  "target": "$.defense.automatic_abilities"
+                }
+              ],
               "links": [
                 {
                   "alt": "stupefied 1",
@@ -409,6 +786,19 @@
               "subtype": "change",
               "text": "- **Bitter Epiphany** A jiang-shi is afflicted by severe melancholia when reminded of their debased nature and the truth of their existential disconnection from living beings. When a jiang-shi sees an altar with at least 1 Bulk of food offerings to ancestor spirits, they must attempt a DC 25 Will save. They are then temporarily immune to bitter epiphany for 1 minute.  **Critical Success** The jiang-shi is unaffected.  **Success** The jiang-shi is stupefied 1 for 1 round.  **Failure** The jiang-shi is stupefied 2 for 1 minute.  **Critical Failure** The jiang-shi is stupefied 2 and confused for 1 minute.",
               "type": "stat_block_section"
+            },
+            {
+              "change_category": "level",
+              "effects": [
+                {
+                  "operation": "adjustment",
+                  "target": "$.creature_type.level",
+                  "value": 1
+                }
+              ],
+              "subtype": "change",
+              "text": "Increase the creature's level by 1 and change its statistics as follows.",
+              "type": "stat_block_section"
             }
           ],
           "name": "Vampire, Jiang-Shi",
@@ -417,586 +807,11 @@
             {
               "changes": [
                 {
-                  "abilities": [
-                    {
-                      "ability_category": "special_sense",
-                      "ability_type": "ability",
-                      "link": {
-                        "alt": "Darkvision",
-                        "aonid": 12,
-                        "game-obj": "MonsterAbilities",
-                        "name": "Darkvision",
-                        "type": "link"
-                      },
-                      "name": "Darkvision",
-                      "subtype": "ability",
-                      "type": "stat_block_section",
-                      "universal_monster_ability": {
-                        "ability_type": "universal_monster_ability",
-                        "aonid": 12,
-                        "edition": "legacy",
-                        "game-id": "fbaadf5607a32287e723316e8772a2c6",
-                        "game-obj": "MonsterAbilities",
-                        "links": [
-                          {
-                            "alt": "darkvision",
-                            "aonid": 415,
-                            "game-obj": "Rules",
-                            "name": "darkvision",
-                            "type": "link"
-                          },
-                          {
-                            "alt": "darkness",
-                            "aonid": 409,
-                            "game-obj": "Rules",
-                            "name": "darkness",
-                            "type": "link"
-                          },
-                          {
-                            "alt": "dim light",
-                            "aonid": 408,
-                            "game-obj": "Rules",
-                            "name": "dim light",
-                            "type": "link"
-                          },
-                          {
-                            "alt": "darkness",
-                            "aonid": 59,
-                            "game-obj": "Spells",
-                            "name": "darkness",
-                            "type": "link"
-                          }
-                        ],
-                        "name": "Darkvision",
-                        "sources": [
-                          {
-                            "link": {
-                              "alt": "Bestiary pg. 343",
-                              "aonid": 2,
-                              "game-obj": "Sources",
-                              "name": "Bestiary pg. 343",
-                              "type": "link"
-                            },
-                            "name": "Bestiary",
-                            "page": 343,
-                            "type": "source"
-                          }
-                        ],
-                        "text": "A monster with darkvision can see perfectly well in areas of darkness and dim light, though such vision is in black and white only. Some forms of magical darkness, such as a 4th-level *darkness* spell, block normal darkvision. A monster with greater darkvision, however, can see through even these forms of magical darkness.",
-                        "type": "ability"
-                      }
-                    },
-                    {
-                      "ability_category": "interaction",
-                      "ability_type": "ability",
-                      "links": [
-                        {
-                          "alt": "precise",
-                          "aonid": 411,
-                          "game-obj": "Rules",
-                          "name": "precise",
-                          "type": "link"
-                        },
-                        {
-                          "alt": "Drowning and Suffocation",
-                          "aonid": 468,
-                          "game-obj": "Rules",
-                          "name": "Drowning and Suffocation",
-                          "type": "link"
-                        }
-                      ],
-                      "name": "Breathsense",
-                      "subtype": "ability",
-                      "text": "60 feet (precise). A jiang-shi can't perceive living creatures beyond 5 feet except with their breathsense. A living creature within the listed range who holds its breath is invisible to the jiang-shi for as long as it hold its breath. To hold its breath in this way, a creature must have one hand free to fully plug its nose or cover its mouth. (Refer to Drowning and Suffocation for the full rules on holding breath.)",
-                      "type": "stat_block_section"
-                    },
-                    {
-                      "ability_category": "hp_automatic",
-                      "ability_type": "ability",
-                      "link": {
-                        "alt": "Negative Healing",
-                        "aonid": 42,
-                        "game-obj": "MonsterAbilities",
-                        "name": "Negative Healing",
-                        "type": "link"
-                      },
-                      "name": "Negative Healing",
-                      "subtype": "ability",
-                      "type": "stat_block_section",
-                      "universal_monster_ability": {
-                        "ability_type": "universal_monster_ability",
-                        "aonid": 42,
-                        "edition": "legacy",
-                        "game-id": "26efbc8d7d89662ed2ef5191e0001427",
-                        "game-obj": "MonsterAbilities",
-                        "name": "Negative Healing",
-                        "sources": [
-                          {
-                            "link": {
-                              "alt": "Bestiary 2 pg. 305",
-                              "aonid": 32,
-                              "game-obj": "Sources",
-                              "name": "Bestiary 2 pg. 305",
-                              "type": "link"
-                            },
-                            "name": "Bestiary 2",
-                            "page": 305,
-                            "type": "source"
-                          }
-                        ],
-                        "text": "A creature with negative healing draws health from negative energy rather than positive energy. It is damaged by positive damage and is not healed by positive healing effects. It does not take negative damage, and it is healed by negative effects that heal undead.",
-                        "type": "ability"
-                      }
-                    },
-                    {
-                      "ability_category": "automatic",
-                      "ability_type": "ability",
-                      "links": [
-                        {
-                          "alt": "death",
-                          "aonid": 40,
-                          "game-obj": "Traits",
-                          "name": "death",
-                          "type": "link"
-                        },
-                        {
-                          "alt": "disease",
-                          "aonid": 46,
-                          "game-obj": "Traits",
-                          "name": "disease",
-                          "type": "link"
-                        },
-                        {
-                          "alt": "paralyzed",
-                          "aonid": 28,
-                          "game-obj": "Conditions",
-                          "name": "paralyzed",
-                          "type": "link"
-                        },
-                        {
-                          "alt": "poison",
-                          "aonid": 126,
-                          "game-obj": "Traits",
-                          "name": "poison",
-                          "type": "link"
-                        },
-                        {
-                          "alt": "sleep",
-                          "aonid": 145,
-                          "game-obj": "Traits",
-                          "name": "sleep",
-                          "type": "link"
-                        },
-                        {
-                          "alt": "prone",
-                          "aonid": 31,
-                          "game-obj": "Conditions",
-                          "name": "prone",
-                          "type": "link"
-                        }
-                      ],
-                      "name": "Immunities",
-                      "subtype": "ability",
-                      "text": "death effects, disease, paralyzed, poison, sleep, prone",
-                      "type": "stat_block_section"
-                    },
-                    {
-                      "ability_category": "hp_automatic",
-                      "ability_type": "ability",
-                      "links": [
-                        {
-                          "alt": "unconscious",
-                          "aonid": 38,
-                          "game-obj": "Conditions",
-                          "name": "unconscious",
-                          "type": "link"
-                        },
-                        {
-                          "alt": "darkwood",
-                          "aonid": 273,
-                          "game-obj": "Equipment",
-                          "name": "darkwood",
-                          "type": "link"
-                        }
-                      ],
-                      "name": "One More Breath",
-                      "subtype": "ability",
-                      "text": "Unlike other undead, a jiang-shi isn't destroyed at 0 HP. Instead, they fall unconscious and awaken in 1 minute with 1 Hit Point. Scattering at least 1 Bulk of glutinous rice or hen eggs on an unconscious jiang-shi destroys them permanently. If the jiang-shi was reduced to 0 HP by an attack from a weapon made of darkwood, they're destroyed immediately",
-                      "traits": [
-                        {
-                          "alternate_link": {
-                            "alternate_type": "remastered",
-                            "aonid": 579,
-                            "game-obj": "Traits",
-                            "type": "alternate_link"
-                          },
-                          "edition": "legacy",
-                          "game-id": "7b6036035f872e012dcd1cf4f5447bf0",
-                          "game-obj": "Traits",
-                          "links": [
-                            {
-                              "alt": "magical",
-                              "aonid": 103,
-                              "game-obj": "Traits",
-                              "name": "magical",
-                              "type": "link"
-                            }
-                          ],
-                          "name": "Divine",
-                          "sources": [
-                            {
-                              "errata": {
-                                "alt": "4.0",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "4.0",
-                                "type": "link"
-                              },
-                              "link": {
-                                "alt": "Core Rulebook pg. 631",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "Core Rulebook pg. 631",
-                                "type": "link"
-                              },
-                              "name": "Core Rulebook",
-                              "page": 631,
-                              "type": "source"
-                            }
-                          ],
-                          "text": "This magic comes from the divine tradition, drawing power from deities or similar sources. Anything with this trait is magical.",
-                          "type": "trait"
-                        },
-                        {
-                          "edition": "legacy",
-                          "game-id": "43f6a564e13fcacc75648269d2f58f98",
-                          "game-obj": "Traits",
-                          "name": "Necromancy",
-                          "sources": [
-                            {
-                              "errata": {
-                                "alt": "4.0",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "4.0",
-                                "type": "link"
-                              },
-                              "link": {
-                                "alt": "Core Rulebook pg. 634",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "Core Rulebook pg. 634",
-                                "type": "link"
-                              },
-                              "name": "Core Rulebook",
-                              "page": 634,
-                              "type": "source"
-                            }
-                          ],
-                          "text": "Effects and magic items with this trait are associated with the necromancy school of magic, typically involving forces of life and death.",
-                          "type": "trait"
-                        },
-                        {
-                          "alternate_link": {
-                            "alternate_type": "remastered",
-                            "aonid": 510,
-                            "game-obj": "Traits",
-                            "type": "alternate_link"
-                          },
-                          "edition": "legacy",
-                          "game-id": "af3fa75440073adbb3ba5a5ac6d36ac2",
-                          "game-obj": "Traits",
-                          "links": [
-                            {
-                              "alt": "undead",
-                              "aonid": 160,
-                              "game-obj": "Traits",
-                              "name": "undead",
-                              "type": "link"
-                            },
-                            {
-                              "alt": "Negative Energy Plane",
-                              "aonid": 2,
-                              "game-obj": "Planes",
-                              "name": "Negative Energy Plane",
-                              "type": "link"
-                            }
-                          ],
-                          "name": "Negative",
-                          "sources": [
-                            {
-                              "errata": {
-                                "alt": "4.0",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "4.0",
-                                "type": "link"
-                              },
-                              "link": {
-                                "alt": "Core Rulebook pg. 634",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "Core Rulebook pg. 634",
-                                "type": "link"
-                              },
-                              "name": "Core Rulebook",
-                              "page": 634,
-                              "type": "source"
-                            }
-                          ],
-                          "text": "Effects with this trait heal undead creatures with negative energy, deal negative damage to living creatures, or manipulate negative energy. Planes with this trait are vast, empty reaches that suck the life from the living. Creatures with this trait are natives of the Negative Energy Plane. They can survive the basic environmental effects of the Negative Energy Plane.",
-                          "type": "trait"
-                        }
-                      ],
-                      "type": "stat_block_section"
-                    },
-                    {
-                      "ability_category": "automatic",
-                      "ability_type": "ability",
-                      "name": "Jiang-shi Vulnerabilities",
-                      "subtype": "ability",
-                      "text": "All jiang-shi possess the following vulnerabilities.",
-                      "type": "stat_block_section"
-                    },
-                    {
-                      "ability_category": "automatic",
-                      "ability_type": "ability",
-                      "links": [
-                        {
-                          "alt": "Steal",
-                          "aonid": 68,
-                          "game-obj": "Actions",
-                          "name": "Steal",
-                          "type": "link"
-                        },
-                        {
-                          "alt": "fast healing",
-                          "aonid": 15,
-                          "game-obj": "MonsterAbilities",
-                          "name": "fast healing",
-                          "type": "link"
-                        }
-                      ],
-                      "name": "Warped Fulu",
-                      "subtype": "ability",
-                      "text": "The jiang-shi has corrupted the fulu attached to their brow. The jiang-shi is immune to spells cast from a magic item without expending a spell slot, such as from a scroll or wand. A creature can Steal a jiang-shi's fulu to remove it, rolling against the jiang-shi's Perception DC. This immediately ends the jiang-shi's immunity to these effects. If a creature then destroys a jiang-shi's removed fulu with an Interact action, the jiang-shi also loses their fast healing ability. A jiang-shi can create a replacement fulu by spending 1 uninterrupted hour inscribing a strip of paper (or similar) with a writing instrument.",
-                      "type": "stat_block_section"
-                    },
-                    {
-                      "ability_category": "offensive",
-                      "ability_type": "ability",
-                      "links": [
-                        {
-                          "alt": "prone",
-                          "aonid": 31,
-                          "game-obj": "Conditions",
-                          "name": "prone",
-                          "type": "link"
-                        },
-                        {
-                          "alt": "Drop Prone",
-                          "aonid": 78,
-                          "game-obj": "Actions",
-                          "name": "Drop Prone",
-                          "type": "link"
-                        },
-                        {
-                          "alt": "Leap",
-                          "aonid": 81,
-                          "game-obj": "Actions",
-                          "name": "Leap",
-                          "type": "link"
-                        },
-                        {
-                          "alt": "move",
-                          "aonid": 114,
-                          "game-obj": "Traits",
-                          "name": "move",
-                          "type": "link"
-                        },
-                        {
-                          "alt": "Attacks of Opportunity",
-                          "aonid": 8,
-                          "game-obj": "Actions",
-                          "name": "Attacks of Opportunity",
-                          "type": "link"
-                        }
-                      ],
-                      "name": "Rigor Mortis",
-                      "subtype": "ability",
-                      "text": "The jiang-shi ignores difficult terrain and effects that would render it prone. A jiang-shi can't take the Drop Prone action. When a jiang-shi Leap, it doesn't trigger reactions that are normally triggered by move actions, such as Attacks of Opportunity.",
-                      "type": "stat_block_section"
-                    },
-                    {
-                      "ability_category": "offensive",
-                      "ability_type": "ability",
-                      "links": [
-                        {
-                          "alt": "agile",
-                          "aonid": 170,
-                          "game-obj": "Traits",
-                          "name": "agile",
-                          "type": "link"
-                        },
-                        {
-                          "alt": "Grab",
-                          "aonid": 18,
-                          "game-obj": "MonsterAbilities",
-                          "name": "Grab",
-                          "type": "link"
-                        },
-                        {
-                          "alt": "Strike Damage",
-                          "aonid": 1018,
-                          "game-obj": "Rules",
-                          "name": "Strike Damage",
-                          "type": "link"
-                        }
-                      ],
-                      "name": "Claws",
-                      "subtype": "ability",
-                      "text": "If the base creature had hands, its fingernails thicken and grow to terrible proportions, granting it an unarmed claw Strike that deals slashing damage, has the agile trait, and can Grab. Use the moderate damage for the creature's level on the Strike Damage table.",
-                      "type": "stat_block_section"
-                    },
-                    {
-                      "ability_category": "offensive",
-                      "ability_type": "ability",
-                      "action_type": {
-                        "name": "One Action",
-                        "subtype": "action_type",
-                        "type": "stat_block_section"
-                      },
-                      "effect": "The jiang-shi drains the victim's life energy, or qi, through their breath. This requires an Athletics check against the  victim's Fortitude DC if the victim is grabbed and is automatic for any of the other conditions. The victim is drained 1 and the jiang-shi regains HP equal to 10% of its maximum HP, gaining any excess HP as temporary Hit Points. Draining qi from a creature that's already drained doesn't restore any HP to the jiang-shi but increases the victim's drained condition value by 1. If the victim has the ability to cast ki spells, it can spend 1 Focus Point to avoid becoming drained. This protects it only from the current attack, not from subsequent attempts to Drain Qi.",
-                      "links": [
-                        {
-                          "alt": "grabbed",
-                          "aonid": 20,
-                          "game-obj": "Conditions",
-                          "name": "grabbed",
-                          "type": "link"
-                        },
-                        {
-                          "alt": "paralyzed",
-                          "aonid": 28,
-                          "game-obj": "Conditions",
-                          "name": "paralyzed",
-                          "type": "link"
-                        },
-                        {
-                          "alt": "restrained",
-                          "aonid": 33,
-                          "game-obj": "Conditions",
-                          "name": "restrained",
-                          "type": "link"
-                        },
-                        {
-                          "alt": "unconscious",
-                          "aonid": 38,
-                          "game-obj": "Conditions",
-                          "name": "unconscious",
-                          "type": "link"
-                        },
-                        {
-                          "alt": "Athletics",
-                          "aonid": 3,
-                          "game-obj": "Skills",
-                          "name": "Athletics",
-                          "type": "link"
-                        },
-                        {
-                          "alt": "drained 1",
-                          "aonid": 10,
-                          "game-obj": "Conditions",
-                          "name": "drained 1",
-                          "type": "link"
-                        }
-                      ],
-                      "name": "Drain Qi",
-                      "requirement": "A grabbed, paralyzed, restrained, unconscious, or willing creature is within the jiang-shi's reach",
-                      "subtype": "ability",
-                      "traits": [
-                        {
-                          "alternate_link": {
-                            "alternate_type": "remastered",
-                            "aonid": 579,
-                            "game-obj": "Traits",
-                            "type": "alternate_link"
-                          },
-                          "edition": "legacy",
-                          "game-id": "7b6036035f872e012dcd1cf4f5447bf0",
-                          "game-obj": "Traits",
-                          "links": [
-                            {
-                              "alt": "magical",
-                              "aonid": 103,
-                              "game-obj": "Traits",
-                              "name": "magical",
-                              "type": "link"
-                            }
-                          ],
-                          "name": "Divine",
-                          "sources": [
-                            {
-                              "errata": {
-                                "alt": "4.0",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "4.0",
-                                "type": "link"
-                              },
-                              "link": {
-                                "alt": "Core Rulebook pg. 631",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "Core Rulebook pg. 631",
-                                "type": "link"
-                              },
-                              "name": "Core Rulebook",
-                              "page": 631,
-                              "type": "source"
-                            }
-                          ],
-                          "text": "This magic comes from the divine tradition, drawing power from deities or similar sources. Anything with this trait is magical.",
-                          "type": "trait"
-                        },
-                        {
-                          "edition": "legacy",
-                          "game-id": "43f6a564e13fcacc75648269d2f58f98",
-                          "game-obj": "Traits",
-                          "name": "Necromancy",
-                          "sources": [
-                            {
-                              "errata": {
-                                "alt": "4.0",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "4.0",
-                                "type": "link"
-                              },
-                              "link": {
-                                "alt": "Core Rulebook pg. 634",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "Core Rulebook pg. 634",
-                                "type": "link"
-                              },
-                              "name": "Core Rulebook",
-                              "page": 634,
-                              "type": "source"
-                            }
-                          ],
-                          "text": "Effects and magic items with this trait are associated with the necromancy school of magic, typically involving forces of life and death.",
-                          "type": "trait"
-                        }
-                      ],
-                      "type": "stat_block_section"
-                    }
-                  ],
                   "change_category": "abilities",
                   "effects": [
                     {
                       "operation": "add_items",
-                      "source": "$.monster_family.subtypes[*].changes[*].abilities",
+                      "source": "$.sections[?(@.name=='Creating a Jiang-Shi')].sections[?(@.name=='Basic Jiang-Shi Abilities')].abilities",
                       "target": "$.defense.automatic_abilities"
                     }
                   ],
@@ -1014,189 +829,438 @@
                       "game-obj": "Traits",
                       "name": "humanoid",
                       "type": "link"
+                    },
+                    {
+                      "alt": "Darkvision",
+                      "aonid": 12,
+                      "game-obj": "MonsterAbilities",
+                      "name": "Darkvision",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "precise",
+                      "aonid": 411,
+                      "game-obj": "Rules",
+                      "name": "precise",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "Drowning and Suffocation",
+                      "aonid": 468,
+                      "game-obj": "Rules",
+                      "name": "Drowning and Suffocation",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "Negative Healing",
+                      "aonid": 42,
+                      "game-obj": "MonsterAbilities",
+                      "name": "Negative Healing",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "death",
+                      "aonid": 40,
+                      "game-obj": "Traits",
+                      "name": "death",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "disease",
+                      "aonid": 46,
+                      "game-obj": "Traits",
+                      "name": "disease",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "paralyzed",
+                      "aonid": 28,
+                      "game-obj": "Conditions",
+                      "name": "paralyzed",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "poison",
+                      "aonid": 126,
+                      "game-obj": "Traits",
+                      "name": "poison",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "sleep",
+                      "aonid": 145,
+                      "game-obj": "Traits",
+                      "name": "sleep",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "prone",
+                      "aonid": 31,
+                      "game-obj": "Conditions",
+                      "name": "prone",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "divine",
+                      "aonid": 48,
+                      "game-obj": "Traits",
+                      "name": "divine",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "necromancy",
+                      "aonid": 117,
+                      "game-obj": "Traits",
+                      "name": "necromancy",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "negative",
+                      "aonid": 118,
+                      "game-obj": "Traits",
+                      "name": "negative",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "unconscious",
+                      "aonid": 38,
+                      "game-obj": "Conditions",
+                      "name": "unconscious",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "darkwood",
+                      "aonid": 273,
+                      "game-obj": "Equipment",
+                      "name": "darkwood",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "Steal",
+                      "aonid": 68,
+                      "game-obj": "Actions",
+                      "name": "Steal",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "fast healing",
+                      "aonid": 15,
+                      "game-obj": "MonsterAbilities",
+                      "name": "fast healing",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "prone",
+                      "aonid": 31,
+                      "game-obj": "Conditions",
+                      "name": "prone",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "Drop Prone",
+                      "aonid": 78,
+                      "game-obj": "Actions",
+                      "name": "Drop Prone",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "Leap",
+                      "aonid": 81,
+                      "game-obj": "Actions",
+                      "name": "Leap",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "move",
+                      "aonid": 114,
+                      "game-obj": "Traits",
+                      "name": "move",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "Attacks of Opportunity",
+                      "aonid": 8,
+                      "game-obj": "Actions",
+                      "name": "Attacks of Opportunity",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "agile",
+                      "aonid": 170,
+                      "game-obj": "Traits",
+                      "name": "agile",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "Grab",
+                      "aonid": 18,
+                      "game-obj": "MonsterAbilities",
+                      "name": "Grab",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "Strike Damage",
+                      "aonid": 1018,
+                      "game-obj": "Rules",
+                      "name": "Strike Damage",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "divine",
+                      "aonid": 48,
+                      "game-obj": "Traits",
+                      "name": "divine",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "necromancy",
+                      "aonid": 117,
+                      "game-obj": "Traits",
+                      "name": "necromancy",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "grabbed",
+                      "aonid": 20,
+                      "game-obj": "Conditions",
+                      "name": "grabbed",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "paralyzed",
+                      "aonid": 28,
+                      "game-obj": "Conditions",
+                      "name": "paralyzed",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "restrained",
+                      "aonid": 33,
+                      "game-obj": "Conditions",
+                      "name": "restrained",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "unconscious",
+                      "aonid": 38,
+                      "game-obj": "Conditions",
+                      "name": "unconscious",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "Athletics",
+                      "aonid": 3,
+                      "game-obj": "Skills",
+                      "name": "Athletics",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "drained 1",
+                      "aonid": 10,
+                      "game-obj": "Conditions",
+                      "name": "drained 1",
+                      "type": "link"
                     }
                   ],
                   "subtype": "change",
                   "text": "Basic Jiang-Shi Abilities",
                   "type": "stat_block_section"
+                },
+                {
+                  "change_category": "immunities",
+                  "effects": [
+                    {
+                      "item": {
+                        "name": "death effects",
+                        "subtype": "immunity",
+                        "type": "stat_block_section"
+                      },
+                      "operation": "add_item",
+                      "target": "$.defense.hitpoints[*].immunities"
+                    },
+                    {
+                      "item": {
+                        "name": "disease",
+                        "subtype": "immunity",
+                        "type": "stat_block_section"
+                      },
+                      "operation": "add_item",
+                      "target": "$.defense.hitpoints[*].immunities"
+                    },
+                    {
+                      "item": {
+                        "name": "paralyzed",
+                        "subtype": "immunity",
+                        "type": "stat_block_section"
+                      },
+                      "operation": "add_item",
+                      "target": "$.defense.hitpoints[*].immunities"
+                    },
+                    {
+                      "item": {
+                        "name": "poison",
+                        "subtype": "immunity",
+                        "type": "stat_block_section"
+                      },
+                      "operation": "add_item",
+                      "target": "$.defense.hitpoints[*].immunities"
+                    },
+                    {
+                      "item": {
+                        "name": "sleep",
+                        "subtype": "immunity",
+                        "type": "stat_block_section"
+                      },
+                      "operation": "add_item",
+                      "target": "$.defense.hitpoints[*].immunities"
+                    },
+                    {
+                      "item": {
+                        "name": "prone",
+                        "subtype": "immunity",
+                        "type": "stat_block_section"
+                      },
+                      "operation": "add_item",
+                      "target": "$.defense.hitpoints[*].immunities"
+                    }
+                  ],
+                  "links": [
+                    {
+                      "alt": "death",
+                      "aonid": 40,
+                      "game-obj": "Traits",
+                      "name": "death",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "disease",
+                      "aonid": 46,
+                      "game-obj": "Traits",
+                      "name": "disease",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "paralyzed",
+                      "aonid": 28,
+                      "game-obj": "Conditions",
+                      "name": "paralyzed",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "poison",
+                      "aonid": 126,
+                      "game-obj": "Traits",
+                      "name": "poison",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "sleep",
+                      "aonid": 145,
+                      "game-obj": "Traits",
+                      "name": "sleep",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "prone",
+                      "aonid": 31,
+                      "game-obj": "Conditions",
+                      "name": "prone",
+                      "type": "link"
+                    }
+                  ],
+                  "subtype": "change",
+                  "text": "**Immunities** death effects, disease, paralyzed, poison, sleep, prone",
+                  "type": "stat_block_section"
                 }
               ],
               "name": "Basic Jiang-Shi Abilities",
               "subtype": "monster_family",
-              "text": "If the base creature becoming a jiang-shi has any abilities that specifically come from it being a living creature, it loses them. It also loses any traits that represented its life as a living creature, such as human and humanoid. You might also need to adjust abilities that conflict with the jiang-shi's theme. All jiang-shi gain the following abilities.",
               "type": "stat_block_section"
             },
             {
               "changes": [
                 {
-                  "abilities": [
-                    {
-                      "ability_category": "hp_automatic",
-                      "ability_type": "ability",
-                      "links": [
-                        {
-                          "alt": "darkwood",
-                          "aonid": 273,
-                          "game-obj": "Equipment",
-                          "name": "darkwood",
-                          "type": "link"
-                        }
-                      ],
-                      "name": "Resistances",
-                      "subtype": "ability",
-                      "text": "The jiang-shi resists all physical damage (except magical darkwood).",
-                      "type": "stat_block_section"
-                    },
-                    {
-                      "ability_category": "special_sense",
-                      "ability_type": "ability",
-                      "links": [
-                        {
-                          "alt": "darkvision",
-                          "aonid": 12,
-                          "game-obj": "MonsterAbilities",
-                          "name": "darkvision",
-                          "type": "link"
-                        },
-                        {
-                          "alt": "Drop Prone",
-                          "aonid": 78,
-                          "game-obj": "Actions",
-                          "name": "Drop Prone",
-                          "type": "link"
-                        }
-                      ],
-                      "name": "Dark Enlightenment",
-                      "subtype": "ability",
-                      "text": "The jiang-shi is no longer limited to seeing living creatures with only their breathsense, and they no longer have the Revulsion vulnerability. They can perceive living creatures normally with either darkvision or breathsense, and they can take the Drop Prone action.",
-                      "type": "stat_block_section"
-                    },
-                    {
-                      "ability_category": "interaction",
-                      "ability_type": "ability",
-                      "links": [
-                        {
-                          "alt": "Leaps",
-                          "aonid": 81,
-                          "game-obj": "Actions",
-                          "name": "Leaps",
-                          "type": "link"
-                        }
-                      ],
-                      "name": "Distant Steps",
-                      "subtype": "ability",
-                      "text": "When the jiang-shi Leaps, they can add 10 feet to the horizontal and/or vertical distance they move without affecting the Leap DC. The jiang-shi can stand and walk on water and other solid or liquid surfaces that wouldn't normally support their weight.",
-                      "type": "stat_block_section"
-                    },
-                    {
-                      "ability_category": "offensive",
-                      "ability_type": "ability",
-                      "links": [
-                        {
-                          "alt": "quickened",
-                          "aonid": 32,
-                          "game-obj": "Conditions",
-                          "name": "quickened",
-                          "type": "link"
-                        }
-                      ],
-                      "name": "Tumult of the Blood",
-                      "subtype": "ability",
-                      "text": "The third time a jiang-shi successfully Drains Qi within a single minute, they become quickened for 1 minute. They can use their extra action only to Strike or Stride.",
-                      "traits": [
-                        {
-                          "alternate_link": {
-                            "alternate_type": "remastered",
-                            "aonid": 579,
-                            "game-obj": "Traits",
-                            "type": "alternate_link"
-                          },
-                          "edition": "legacy",
-                          "game-id": "7b6036035f872e012dcd1cf4f5447bf0",
-                          "game-obj": "Traits",
-                          "links": [
-                            {
-                              "alt": "magical",
-                              "aonid": 103,
-                              "game-obj": "Traits",
-                              "name": "magical",
-                              "type": "link"
-                            }
-                          ],
-                          "name": "Divine",
-                          "sources": [
-                            {
-                              "errata": {
-                                "alt": "4.0",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "4.0",
-                                "type": "link"
-                              },
-                              "link": {
-                                "alt": "Core Rulebook pg. 631",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "Core Rulebook pg. 631",
-                                "type": "link"
-                              },
-                              "name": "Core Rulebook",
-                              "page": 631,
-                              "type": "source"
-                            }
-                          ],
-                          "text": "This magic comes from the divine tradition, drawing power from deities or similar sources. Anything with this trait is magical.",
-                          "type": "trait"
-                        },
-                        {
-                          "edition": "legacy",
-                          "game-id": "43f6a564e13fcacc75648269d2f58f98",
-                          "game-obj": "Traits",
-                          "name": "Necromancy",
-                          "sources": [
-                            {
-                              "errata": {
-                                "alt": "4.0",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "4.0",
-                                "type": "link"
-                              },
-                              "link": {
-                                "alt": "Core Rulebook pg. 634",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "Core Rulebook pg. 634",
-                                "type": "link"
-                              },
-                              "name": "Core Rulebook",
-                              "page": 634,
-                              "type": "source"
-                            }
-                          ],
-                          "text": "Effects and magic items with this trait are associated with the necromancy school of magic, typically involving forces of life and death.",
-                          "type": "trait"
-                        }
-                      ],
-                      "type": "stat_block_section"
-                    }
-                  ],
                   "change_category": "abilities",
                   "effects": [
                     {
                       "operation": "add_items",
-                      "source": "$.monster_family.subtypes[*].changes[*].abilities",
+                      "source": "$.sections[?(@.name=='Creating a Jiang-Shi')].sections[?(@.name=='Jiang-Shi Minister Abilities')].abilities",
                       "target": "$.defense.automatic_abilities"
+                    }
+                  ],
+                  "links": [
+                    {
+                      "alt": "darkwood",
+                      "aonid": 273,
+                      "game-obj": "Equipment",
+                      "name": "darkwood",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "darkvision",
+                      "aonid": 12,
+                      "game-obj": "MonsterAbilities",
+                      "name": "darkvision",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "Drop Prone",
+                      "aonid": 78,
+                      "game-obj": "Actions",
+                      "name": "Drop Prone",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "Leaps",
+                      "aonid": 81,
+                      "game-obj": "Actions",
+                      "name": "Leaps",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "divine",
+                      "aonid": 48,
+                      "game-obj": "Traits",
+                      "name": "divine",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "necromancy",
+                      "aonid": 117,
+                      "game-obj": "Traits",
+                      "name": "necromancy",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "quickened",
+                      "aonid": 32,
+                      "game-obj": "Conditions",
+                      "name": "quickened",
+                      "type": "link"
                     }
                   ],
                   "subtype": "change",
                   "text": "Jiang-Shi Minister Abilities",
                   "type": "stat_block_section"
+                },
+                {
+                  "change_category": "resistances",
+                  "links": [
+                    {
+                      "alt": "darkwood",
+                      "aonid": 273,
+                      "game-obj": "Equipment",
+                      "name": "darkwood",
+                      "type": "link"
+                    }
+                  ],
+                  "subtype": "change",
+                  "text": "**Resistances** The jiang-shi resists all physical damage (except magical darkwood).",
+                  "type": "stat_block_section"
                 }
               ],
               "name": "Jiang-Shi Minister Abilities",
               "subtype": "monster_family",
-              "text": "Those rare jiang-shi who have devoured at least a thousand victims' qi have shed many of their frailties and become able to create jiang-shi from their slain victims. These imperious undead address themselves as \u201cministers\u201d or by other grandiose titles, and they mock lesser jiang-shi as mere \u201cprovincials.\u201d  \n  \n Ministers gain additional jiang-shi abilities, as detailed below. A creature below level 13 is not significant enough to become a minister\u2014you should instead simply make such a creature into a regular jiang-shi or rebuild the creature so that it's at least level 13 before becoming a minister.",
               "type": "stat_block_section"
             }
           ],
@@ -1207,6 +1271,1000 @@
           {
             "name": "Creating a Jiang-Shi",
             "sections": [
+              {
+                "abilities": [
+                  {
+                    "ability_category": "special_sense",
+                    "ability_type": "ability",
+                    "link": {
+                      "alt": "Darkvision",
+                      "aonid": 12,
+                      "game-obj": "MonsterAbilities",
+                      "name": "Darkvision",
+                      "type": "link"
+                    },
+                    "name": "Darkvision",
+                    "subtype": "ability",
+                    "type": "stat_block_section",
+                    "universal_monster_ability": {
+                      "ability_type": "universal_monster_ability",
+                      "aonid": 12,
+                      "edition": "legacy",
+                      "game-id": "fbaadf5607a32287e723316e8772a2c6",
+                      "game-obj": "MonsterAbilities",
+                      "links": [
+                        {
+                          "alt": "darkvision",
+                          "aonid": 415,
+                          "game-obj": "Rules",
+                          "name": "darkvision",
+                          "type": "link"
+                        },
+                        {
+                          "alt": "darkness",
+                          "aonid": 409,
+                          "game-obj": "Rules",
+                          "name": "darkness",
+                          "type": "link"
+                        },
+                        {
+                          "alt": "dim light",
+                          "aonid": 408,
+                          "game-obj": "Rules",
+                          "name": "dim light",
+                          "type": "link"
+                        },
+                        {
+                          "alt": "darkness",
+                          "aonid": 59,
+                          "game-obj": "Spells",
+                          "name": "darkness",
+                          "type": "link"
+                        }
+                      ],
+                      "name": "Darkvision",
+                      "sources": [
+                        {
+                          "link": {
+                            "alt": "Bestiary pg. 343",
+                            "aonid": 2,
+                            "game-obj": "Sources",
+                            "name": "Bestiary pg. 343",
+                            "type": "link"
+                          },
+                          "name": "Bestiary",
+                          "page": 343,
+                          "type": "source"
+                        }
+                      ],
+                      "text": "A monster with darkvision can see perfectly well in areas of darkness and dim light, though such vision is in black and white only. Some forms of magical darkness, such as a 4th-level *darkness* spell, block normal darkvision. A monster with greater darkvision, however, can see through even these forms of magical darkness.",
+                      "type": "ability"
+                    }
+                  },
+                  {
+                    "ability_category": "interaction",
+                    "ability_type": "ability",
+                    "links": [
+                      {
+                        "alt": "precise",
+                        "aonid": 411,
+                        "game-obj": "Rules",
+                        "name": "precise",
+                        "type": "link"
+                      },
+                      {
+                        "alt": "Drowning and Suffocation",
+                        "aonid": 468,
+                        "game-obj": "Rules",
+                        "name": "Drowning and Suffocation",
+                        "type": "link"
+                      }
+                    ],
+                    "name": "Breathsense",
+                    "subtype": "ability",
+                    "text": "60 feet (precise). A jiang-shi can't perceive living creatures beyond 5 feet except with their breathsense. A living creature within the listed range who holds its breath is invisible to the jiang-shi for as long as it hold its breath. To hold its breath in this way, a creature must have one hand free to fully plug its nose or cover its mouth. (Refer to Drowning and Suffocation for the full rules on holding breath.)",
+                    "type": "stat_block_section"
+                  },
+                  {
+                    "ability_category": "hp_automatic",
+                    "ability_type": "ability",
+                    "link": {
+                      "alt": "Negative Healing",
+                      "aonid": 42,
+                      "game-obj": "MonsterAbilities",
+                      "name": "Negative Healing",
+                      "type": "link"
+                    },
+                    "name": "Negative Healing",
+                    "subtype": "ability",
+                    "type": "stat_block_section",
+                    "universal_monster_ability": {
+                      "ability_type": "universal_monster_ability",
+                      "aonid": 42,
+                      "edition": "legacy",
+                      "game-id": "26efbc8d7d89662ed2ef5191e0001427",
+                      "game-obj": "MonsterAbilities",
+                      "name": "Negative Healing",
+                      "sources": [
+                        {
+                          "link": {
+                            "alt": "Bestiary 2 pg. 305",
+                            "aonid": 32,
+                            "game-obj": "Sources",
+                            "name": "Bestiary 2 pg. 305",
+                            "type": "link"
+                          },
+                          "name": "Bestiary 2",
+                          "page": 305,
+                          "type": "source"
+                        }
+                      ],
+                      "text": "A creature with negative healing draws health from negative energy rather than positive energy. It is damaged by positive damage and is not healed by positive healing effects. It does not take negative damage, and it is healed by negative effects that heal undead.",
+                      "type": "ability"
+                    }
+                  },
+                  {
+                    "ability_category": "hp_automatic",
+                    "ability_type": "ability",
+                    "links": [
+                      {
+                        "alt": "unconscious",
+                        "aonid": 38,
+                        "game-obj": "Conditions",
+                        "name": "unconscious",
+                        "type": "link"
+                      },
+                      {
+                        "alt": "darkwood",
+                        "aonid": 273,
+                        "game-obj": "Equipment",
+                        "name": "darkwood",
+                        "type": "link"
+                      }
+                    ],
+                    "name": "One More Breath",
+                    "subtype": "ability",
+                    "text": "Unlike other undead, a jiang-shi isn't destroyed at 0 HP. Instead, they fall unconscious and awaken in 1 minute with 1 Hit Point. Scattering at least 1 Bulk of glutinous rice or hen eggs on an unconscious jiang-shi destroys them permanently. If the jiang-shi was reduced to 0 HP by an attack from a weapon made of darkwood, they're destroyed immediately",
+                    "traits": [
+                      {
+                        "alternate_link": {
+                          "alternate_type": "remastered",
+                          "aonid": 579,
+                          "game-obj": "Traits",
+                          "type": "alternate_link"
+                        },
+                        "edition": "legacy",
+                        "game-id": "7b6036035f872e012dcd1cf4f5447bf0",
+                        "game-obj": "Traits",
+                        "links": [
+                          {
+                            "alt": "magical",
+                            "aonid": 103,
+                            "game-obj": "Traits",
+                            "name": "magical",
+                            "type": "link"
+                          }
+                        ],
+                        "name": "Divine",
+                        "sources": [
+                          {
+                            "errata": {
+                              "alt": "4.0",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "4.0",
+                              "type": "link"
+                            },
+                            "link": {
+                              "alt": "Core Rulebook pg. 631",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "Core Rulebook pg. 631",
+                              "type": "link"
+                            },
+                            "name": "Core Rulebook",
+                            "page": 631,
+                            "type": "source"
+                          }
+                        ],
+                        "text": "This magic comes from the divine tradition, drawing power from deities or similar sources. Anything with this trait is magical.",
+                        "type": "trait"
+                      },
+                      {
+                        "edition": "legacy",
+                        "game-id": "43f6a564e13fcacc75648269d2f58f98",
+                        "game-obj": "Traits",
+                        "name": "Necromancy",
+                        "sources": [
+                          {
+                            "errata": {
+                              "alt": "4.0",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "4.0",
+                              "type": "link"
+                            },
+                            "link": {
+                              "alt": "Core Rulebook pg. 634",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "Core Rulebook pg. 634",
+                              "type": "link"
+                            },
+                            "name": "Core Rulebook",
+                            "page": 634,
+                            "type": "source"
+                          }
+                        ],
+                        "text": "Effects and magic items with this trait are associated with the necromancy school of magic, typically involving forces of life and death.",
+                        "type": "trait"
+                      },
+                      {
+                        "alternate_link": {
+                          "alternate_type": "remastered",
+                          "aonid": 510,
+                          "game-obj": "Traits",
+                          "type": "alternate_link"
+                        },
+                        "edition": "legacy",
+                        "game-id": "af3fa75440073adbb3ba5a5ac6d36ac2",
+                        "game-obj": "Traits",
+                        "links": [
+                          {
+                            "alt": "undead",
+                            "aonid": 160,
+                            "game-obj": "Traits",
+                            "name": "undead",
+                            "type": "link"
+                          },
+                          {
+                            "alt": "Negative Energy Plane",
+                            "aonid": 2,
+                            "game-obj": "Planes",
+                            "name": "Negative Energy Plane",
+                            "type": "link"
+                          }
+                        ],
+                        "name": "Negative",
+                        "sources": [
+                          {
+                            "errata": {
+                              "alt": "4.0",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "4.0",
+                              "type": "link"
+                            },
+                            "link": {
+                              "alt": "Core Rulebook pg. 634",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "Core Rulebook pg. 634",
+                              "type": "link"
+                            },
+                            "name": "Core Rulebook",
+                            "page": 634,
+                            "type": "source"
+                          }
+                        ],
+                        "text": "Effects with this trait heal undead creatures with negative energy, deal negative damage to living creatures, or manipulate negative energy. Planes with this trait are vast, empty reaches that suck the life from the living. Creatures with this trait are natives of the Negative Energy Plane. They can survive the basic environmental effects of the Negative Energy Plane.",
+                        "type": "trait"
+                      }
+                    ],
+                    "type": "stat_block_section"
+                  },
+                  {
+                    "ability_category": "automatic",
+                    "ability_type": "ability",
+                    "name": "Jiang-shi Vulnerabilities",
+                    "subtype": "ability",
+                    "text": "All jiang-shi possess the following vulnerabilities.",
+                    "type": "stat_block_section"
+                  },
+                  {
+                    "ability_category": "automatic",
+                    "ability_type": "ability",
+                    "links": [
+                      {
+                        "alt": "Steal",
+                        "aonid": 68,
+                        "game-obj": "Actions",
+                        "name": "Steal",
+                        "type": "link"
+                      },
+                      {
+                        "alt": "fast healing",
+                        "aonid": 15,
+                        "game-obj": "MonsterAbilities",
+                        "name": "fast healing",
+                        "type": "link"
+                      }
+                    ],
+                    "name": "Warped Fulu",
+                    "subtype": "ability",
+                    "text": "The jiang-shi has corrupted the fulu attached to their brow. The jiang-shi is immune to spells cast from a magic item without expending a spell slot, such as from a scroll or wand. A creature can Steal a jiang-shi's fulu to remove it, rolling against the jiang-shi's Perception DC. This immediately ends the jiang-shi's immunity to these effects. If a creature then destroys a jiang-shi's removed fulu with an Interact action, the jiang-shi also loses their fast healing ability. A jiang-shi can create a replacement fulu by spending 1 uninterrupted hour inscribing a strip of paper (or similar) with a writing instrument.",
+                    "type": "stat_block_section"
+                  },
+                  {
+                    "ability_category": "offensive",
+                    "ability_type": "ability",
+                    "links": [
+                      {
+                        "alt": "prone",
+                        "aonid": 31,
+                        "game-obj": "Conditions",
+                        "name": "prone",
+                        "type": "link"
+                      },
+                      {
+                        "alt": "Drop Prone",
+                        "aonid": 78,
+                        "game-obj": "Actions",
+                        "name": "Drop Prone",
+                        "type": "link"
+                      },
+                      {
+                        "alt": "Leap",
+                        "aonid": 81,
+                        "game-obj": "Actions",
+                        "name": "Leap",
+                        "type": "link"
+                      },
+                      {
+                        "alt": "move",
+                        "aonid": 114,
+                        "game-obj": "Traits",
+                        "name": "move",
+                        "type": "link"
+                      },
+                      {
+                        "alt": "Attacks of Opportunity",
+                        "aonid": 8,
+                        "game-obj": "Actions",
+                        "name": "Attacks of Opportunity",
+                        "type": "link"
+                      }
+                    ],
+                    "name": "Rigor Mortis",
+                    "subtype": "ability",
+                    "text": "The jiang-shi ignores difficult terrain and effects that would render it prone. A jiang-shi can't take the Drop Prone action. When a jiang-shi Leap, it doesn't trigger reactions that are normally triggered by move actions, such as Attacks of Opportunity.",
+                    "type": "stat_block_section"
+                  },
+                  {
+                    "ability_category": "offensive",
+                    "ability_type": "ability",
+                    "links": [
+                      {
+                        "alt": "agile",
+                        "aonid": 170,
+                        "game-obj": "Traits",
+                        "name": "agile",
+                        "type": "link"
+                      },
+                      {
+                        "alt": "Grab",
+                        "aonid": 18,
+                        "game-obj": "MonsterAbilities",
+                        "name": "Grab",
+                        "type": "link"
+                      },
+                      {
+                        "alt": "Strike Damage",
+                        "aonid": 1018,
+                        "game-obj": "Rules",
+                        "name": "Strike Damage",
+                        "type": "link"
+                      }
+                    ],
+                    "name": "Claws",
+                    "subtype": "ability",
+                    "text": "If the base creature had hands, its fingernails thicken and grow to terrible proportions, granting it an unarmed claw Strike that deals slashing damage, has the agile trait, and can Grab. Use the moderate damage for the creature's level on the Strike Damage table.",
+                    "type": "stat_block_section"
+                  },
+                  {
+                    "ability_category": "offensive",
+                    "ability_type": "ability",
+                    "action_type": {
+                      "name": "One Action",
+                      "subtype": "action_type",
+                      "type": "stat_block_section"
+                    },
+                    "effect": "The jiang-shi drains the victim's life energy, or qi, through their breath. This requires an Athletics check against the  victim's Fortitude DC if the victim is grabbed and is automatic for any of the other conditions. The victim is drained 1 and the jiang-shi regains HP equal to 10% of its maximum HP, gaining any excess HP as temporary Hit Points. Draining qi from a creature that's already drained doesn't restore any HP to the jiang-shi but increases the victim's drained condition value by 1. If the victim has the ability to cast ki spells, it can spend 1 Focus Point to avoid becoming drained. This protects it only from the current attack, not from subsequent attempts to Drain Qi.",
+                    "links": [
+                      {
+                        "alt": "grabbed",
+                        "aonid": 20,
+                        "game-obj": "Conditions",
+                        "name": "grabbed",
+                        "type": "link"
+                      },
+                      {
+                        "alt": "paralyzed",
+                        "aonid": 28,
+                        "game-obj": "Conditions",
+                        "name": "paralyzed",
+                        "type": "link"
+                      },
+                      {
+                        "alt": "restrained",
+                        "aonid": 33,
+                        "game-obj": "Conditions",
+                        "name": "restrained",
+                        "type": "link"
+                      },
+                      {
+                        "alt": "unconscious",
+                        "aonid": 38,
+                        "game-obj": "Conditions",
+                        "name": "unconscious",
+                        "type": "link"
+                      },
+                      {
+                        "alt": "Athletics",
+                        "aonid": 3,
+                        "game-obj": "Skills",
+                        "name": "Athletics",
+                        "type": "link"
+                      },
+                      {
+                        "alt": "drained 1",
+                        "aonid": 10,
+                        "game-obj": "Conditions",
+                        "name": "drained 1",
+                        "type": "link"
+                      }
+                    ],
+                    "name": "Drain Qi",
+                    "requirement": "A grabbed, paralyzed, restrained, unconscious, or willing creature is within the jiang-shi's reach",
+                    "subtype": "ability",
+                    "traits": [
+                      {
+                        "alternate_link": {
+                          "alternate_type": "remastered",
+                          "aonid": 579,
+                          "game-obj": "Traits",
+                          "type": "alternate_link"
+                        },
+                        "edition": "legacy",
+                        "game-id": "7b6036035f872e012dcd1cf4f5447bf0",
+                        "game-obj": "Traits",
+                        "links": [
+                          {
+                            "alt": "magical",
+                            "aonid": 103,
+                            "game-obj": "Traits",
+                            "name": "magical",
+                            "type": "link"
+                          }
+                        ],
+                        "name": "Divine",
+                        "sources": [
+                          {
+                            "errata": {
+                              "alt": "4.0",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "4.0",
+                              "type": "link"
+                            },
+                            "link": {
+                              "alt": "Core Rulebook pg. 631",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "Core Rulebook pg. 631",
+                              "type": "link"
+                            },
+                            "name": "Core Rulebook",
+                            "page": 631,
+                            "type": "source"
+                          }
+                        ],
+                        "text": "This magic comes from the divine tradition, drawing power from deities or similar sources. Anything with this trait is magical.",
+                        "type": "trait"
+                      },
+                      {
+                        "edition": "legacy",
+                        "game-id": "43f6a564e13fcacc75648269d2f58f98",
+                        "game-obj": "Traits",
+                        "name": "Necromancy",
+                        "sources": [
+                          {
+                            "errata": {
+                              "alt": "4.0",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "4.0",
+                              "type": "link"
+                            },
+                            "link": {
+                              "alt": "Core Rulebook pg. 634",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "Core Rulebook pg. 634",
+                              "type": "link"
+                            },
+                            "name": "Core Rulebook",
+                            "page": 634,
+                            "type": "source"
+                          }
+                        ],
+                        "text": "Effects and magic items with this trait are associated with the necromancy school of magic, typically involving forces of life and death.",
+                        "type": "trait"
+                      }
+                    ],
+                    "type": "stat_block_section"
+                  }
+                ],
+                "links": [
+                  {
+                    "alt": "human",
+                    "aonid": 90,
+                    "game-obj": "Traits",
+                    "name": "human",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "humanoid",
+                    "aonid": 91,
+                    "game-obj": "Traits",
+                    "name": "humanoid",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "Darkvision",
+                    "aonid": 12,
+                    "game-obj": "MonsterAbilities",
+                    "name": "Darkvision",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "precise",
+                    "aonid": 411,
+                    "game-obj": "Rules",
+                    "name": "precise",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "Drowning and Suffocation",
+                    "aonid": 468,
+                    "game-obj": "Rules",
+                    "name": "Drowning and Suffocation",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "Negative Healing",
+                    "aonid": 42,
+                    "game-obj": "MonsterAbilities",
+                    "name": "Negative Healing",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "death",
+                    "aonid": 40,
+                    "game-obj": "Traits",
+                    "name": "death",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "disease",
+                    "aonid": 46,
+                    "game-obj": "Traits",
+                    "name": "disease",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "paralyzed",
+                    "aonid": 28,
+                    "game-obj": "Conditions",
+                    "name": "paralyzed",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "poison",
+                    "aonid": 126,
+                    "game-obj": "Traits",
+                    "name": "poison",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "sleep",
+                    "aonid": 145,
+                    "game-obj": "Traits",
+                    "name": "sleep",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "prone",
+                    "aonid": 31,
+                    "game-obj": "Conditions",
+                    "name": "prone",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "divine",
+                    "aonid": 48,
+                    "game-obj": "Traits",
+                    "name": "divine",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "necromancy",
+                    "aonid": 117,
+                    "game-obj": "Traits",
+                    "name": "necromancy",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "negative",
+                    "aonid": 118,
+                    "game-obj": "Traits",
+                    "name": "negative",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "unconscious",
+                    "aonid": 38,
+                    "game-obj": "Conditions",
+                    "name": "unconscious",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "darkwood",
+                    "aonid": 273,
+                    "game-obj": "Equipment",
+                    "name": "darkwood",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "Steal",
+                    "aonid": 68,
+                    "game-obj": "Actions",
+                    "name": "Steal",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "fast healing",
+                    "aonid": 15,
+                    "game-obj": "MonsterAbilities",
+                    "name": "fast healing",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "prone",
+                    "aonid": 31,
+                    "game-obj": "Conditions",
+                    "name": "prone",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "Drop Prone",
+                    "aonid": 78,
+                    "game-obj": "Actions",
+                    "name": "Drop Prone",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "Leap",
+                    "aonid": 81,
+                    "game-obj": "Actions",
+                    "name": "Leap",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "move",
+                    "aonid": 114,
+                    "game-obj": "Traits",
+                    "name": "move",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "Attacks of Opportunity",
+                    "aonid": 8,
+                    "game-obj": "Actions",
+                    "name": "Attacks of Opportunity",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "agile",
+                    "aonid": 170,
+                    "game-obj": "Traits",
+                    "name": "agile",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "Grab",
+                    "aonid": 18,
+                    "game-obj": "MonsterAbilities",
+                    "name": "Grab",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "Strike Damage",
+                    "aonid": 1018,
+                    "game-obj": "Rules",
+                    "name": "Strike Damage",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "divine",
+                    "aonid": 48,
+                    "game-obj": "Traits",
+                    "name": "divine",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "necromancy",
+                    "aonid": 117,
+                    "game-obj": "Traits",
+                    "name": "necromancy",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "grabbed",
+                    "aonid": 20,
+                    "game-obj": "Conditions",
+                    "name": "grabbed",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "paralyzed",
+                    "aonid": 28,
+                    "game-obj": "Conditions",
+                    "name": "paralyzed",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "restrained",
+                    "aonid": 33,
+                    "game-obj": "Conditions",
+                    "name": "restrained",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "unconscious",
+                    "aonid": 38,
+                    "game-obj": "Conditions",
+                    "name": "unconscious",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "Athletics",
+                    "aonid": 3,
+                    "game-obj": "Skills",
+                    "name": "Athletics",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "drained 1",
+                    "aonid": 10,
+                    "game-obj": "Conditions",
+                    "name": "drained 1",
+                    "type": "link"
+                  }
+                ],
+                "name": "Basic Jiang-Shi Abilities",
+                "sources": [
+                  {
+                    "link": {
+                      "alt": "Book of the Dead pg. 157",
+                      "aonid": 118,
+                      "game-obj": "Sources",
+                      "name": "Book of the Dead pg. 157",
+                      "type": "link"
+                    },
+                    "name": "Book of the Dead",
+                    "page": 157,
+                    "type": "source"
+                  }
+                ],
+                "text": "If the base creature becoming a jiang-shi has any abilities that specifically come from it being a living creature, it loses them. It also loses any traits that represented its life as a living creature, such as human and humanoid. You might also need to adjust abilities that conflict with the jiang-shi's theme. All jiang-shi gain the following abilities.   \n  \n**Darkvision**   \n  \n**Breathsense** 60 feet (precise). A jiang-shi can't perceive living creatures beyond 5 feet except with their breathsense. A living creature within the listed range who holds its breath is invisible to the jiang-shi for as long as it hold its breath. To hold its breath in this way, a creature must have one hand free to fully plug its nose or cover its mouth. (Refer to Drowning and Suffocation for the full rules on holding breath.)   \n  \n**Negative Healing**   \n  \n**Immunities** death effects, disease, paralyzed, poison, sleep, prone   \n  \n**One More Breath** (divine, necromancy, negative); Unlike other undead, a jiang-shi isn't destroyed at 0 HP. Instead, they fall unconscious and awaken in 1 minute with 1 Hit Point. Scattering at least 1 Bulk of glutinous rice or hen eggs on an unconscious jiang-shi destroys them permanently. If the jiang-shi was reduced to 0 HP by an attack from a weapon made of darkwood, they're destroyed immediately   \n  \n**Jiang-shi Vulnerabilities** All jiang-shi possess the following vulnerabilities.**Warped Fulu** The jiang-shi has corrupted the fulu attached to their brow. The jiang-shi is immune to spells cast from a magic item without expending a spell slot, such as from a scroll or wand. A creature can Steal a jiang-shi's fulu to remove it, rolling against the jiang-shi's Perception DC. This immediately ends the jiang-shi's immunity to these effects. If a creature then destroys a jiang-shi's removed fulu with an Interact action, the jiang-shi also loses their fast healing ability. A jiang-shi can create a replacement fulu by spending 1 uninterrupted hour inscribing a strip of paper (or similar) with a writing instrument.   \n  \n**Rigor Mortis** The jiang-shi ignores difficult terrain and effects that would render it prone. A jiang-shi can't take the Drop Prone action. When a jiang-shi Leap, it doesn't trigger reactions that are normally triggered by move actions, such as Attacks of Opportunity.   \n  \n**Claws** If the base creature had hands, its fingernails thicken and grow to terrible proportions, granting it an unarmed claw Strike that deals slashing damage, has the agile trait, and can Grab. Use the moderate damage for the creature's level on the Strike Damage table.   \n  \n**Drain Qi** [#] (divine, necromancy) **Requirement** A grabbed, paralyzed, restrained, unconscious, or willing creature is within the jiang-shi's reach; **Effect** The jiang-shi drains the victim's life energy, or qi, through their breath. This requires an Athletics check against the victim's Fortitude DC if the victim is grabbed and is automatic for any of the other conditions. The victim is drained 1 and the jiang-shi regains HP equal to 10% of its maximum HP, gaining any excess HP as temporary Hit Points. Draining qi from a creature that's already drained doesn't restore any HP to the jiang-shi but increases the victim's drained condition value by 1. If the victim has the ability to cast ki spells, it can spend 1 Focus Point to avoid becoming drained. This protects it only from the current attack, not from subsequent attempts to Drain Qi.  \n A victim's drained condition value decreases by 1 every week. If the creature restricts their diet to glutinous rice for at least 1 day and spends 10 minutes dancing, jogging, or otherwise engaging in vigorous physical activity by succeeding at a DC 25 Athletics check, it reduces its drained condition by 1.",
+                "type": "section"
+              },
+              {
+                "abilities": [
+                  {
+                    "ability_category": "special_sense",
+                    "ability_type": "ability",
+                    "links": [
+                      {
+                        "alt": "darkvision",
+                        "aonid": 12,
+                        "game-obj": "MonsterAbilities",
+                        "name": "darkvision",
+                        "type": "link"
+                      },
+                      {
+                        "alt": "Drop Prone",
+                        "aonid": 78,
+                        "game-obj": "Actions",
+                        "name": "Drop Prone",
+                        "type": "link"
+                      }
+                    ],
+                    "name": "Dark Enlightenment",
+                    "subtype": "ability",
+                    "text": "The jiang-shi is no longer limited to seeing living creatures with only their breathsense, and they no longer have the Revulsion vulnerability. They can perceive living creatures normally with either darkvision or breathsense, and they can take the Drop Prone action.",
+                    "type": "stat_block_section"
+                  },
+                  {
+                    "ability_category": "offensive",
+                    "ability_type": "ability",
+                    "links": [
+                      {
+                        "alt": "Leaps",
+                        "aonid": 81,
+                        "game-obj": "Actions",
+                        "name": "Leaps",
+                        "type": "link"
+                      }
+                    ],
+                    "name": "Distant Steps",
+                    "subtype": "ability",
+                    "text": "When the jiang-shi Leaps, they can add 10 feet to the horizontal and/or vertical distance they move without affecting the Leap DC. The jiang-shi can stand and walk on water and other solid or liquid surfaces that wouldn't normally support their weight.",
+                    "type": "stat_block_section"
+                  },
+                  {
+                    "ability_category": "offensive",
+                    "ability_type": "ability",
+                    "links": [
+                      {
+                        "alt": "quickened",
+                        "aonid": 32,
+                        "game-obj": "Conditions",
+                        "name": "quickened",
+                        "type": "link"
+                      }
+                    ],
+                    "name": "Tumult of the Blood",
+                    "subtype": "ability",
+                    "text": "The third time a jiang-shi successfully Drains Qi within a single minute, they become quickened for 1 minute. They can use their extra action only to Strike or Stride.",
+                    "traits": [
+                      {
+                        "alternate_link": {
+                          "alternate_type": "remastered",
+                          "aonid": 579,
+                          "game-obj": "Traits",
+                          "type": "alternate_link"
+                        },
+                        "edition": "legacy",
+                        "game-id": "7b6036035f872e012dcd1cf4f5447bf0",
+                        "game-obj": "Traits",
+                        "links": [
+                          {
+                            "alt": "magical",
+                            "aonid": 103,
+                            "game-obj": "Traits",
+                            "name": "magical",
+                            "type": "link"
+                          }
+                        ],
+                        "name": "Divine",
+                        "sources": [
+                          {
+                            "errata": {
+                              "alt": "4.0",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "4.0",
+                              "type": "link"
+                            },
+                            "link": {
+                              "alt": "Core Rulebook pg. 631",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "Core Rulebook pg. 631",
+                              "type": "link"
+                            },
+                            "name": "Core Rulebook",
+                            "page": 631,
+                            "type": "source"
+                          }
+                        ],
+                        "text": "This magic comes from the divine tradition, drawing power from deities or similar sources. Anything with this trait is magical.",
+                        "type": "trait"
+                      },
+                      {
+                        "edition": "legacy",
+                        "game-id": "43f6a564e13fcacc75648269d2f58f98",
+                        "game-obj": "Traits",
+                        "name": "Necromancy",
+                        "sources": [
+                          {
+                            "errata": {
+                              "alt": "4.0",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "4.0",
+                              "type": "link"
+                            },
+                            "link": {
+                              "alt": "Core Rulebook pg. 634",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "Core Rulebook pg. 634",
+                              "type": "link"
+                            },
+                            "name": "Core Rulebook",
+                            "page": 634,
+                            "type": "source"
+                          }
+                        ],
+                        "text": "Effects and magic items with this trait are associated with the necromancy school of magic, typically involving forces of life and death.",
+                        "type": "trait"
+                      }
+                    ],
+                    "type": "stat_block_section"
+                  }
+                ],
+                "links": [
+                  {
+                    "alt": "darkwood",
+                    "aonid": 273,
+                    "game-obj": "Equipment",
+                    "name": "darkwood",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "darkvision",
+                    "aonid": 12,
+                    "game-obj": "MonsterAbilities",
+                    "name": "darkvision",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "Drop Prone",
+                    "aonid": 78,
+                    "game-obj": "Actions",
+                    "name": "Drop Prone",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "Leaps",
+                    "aonid": 81,
+                    "game-obj": "Actions",
+                    "name": "Leaps",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "divine",
+                    "aonid": 48,
+                    "game-obj": "Traits",
+                    "name": "divine",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "necromancy",
+                    "aonid": 117,
+                    "game-obj": "Traits",
+                    "name": "necromancy",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "quickened",
+                    "aonid": 32,
+                    "game-obj": "Conditions",
+                    "name": "quickened",
+                    "type": "link"
+                  }
+                ],
+                "name": "Jiang-Shi Minister Abilities",
+                "sources": [
+                  {
+                    "link": {
+                      "alt": "Book of the Dead pg. 157",
+                      "aonid": 118,
+                      "game-obj": "Sources",
+                      "name": "Book of the Dead pg. 157",
+                      "type": "link"
+                    },
+                    "name": "Book of the Dead",
+                    "page": 157,
+                    "type": "source"
+                  }
+                ],
+                "text": "Those rare jiang-shi who have devoured at least a thousand victims' qi have shed many of their frailties and become able to create jiang-shi from their slain victims. These imperious undead address themselves as \u201cministers\u201d or by other grandiose titles, and they mock lesser jiang-shi as mere \u201cprovincials.\u201d  \n  \n Ministers gain additional jiang-shi abilities, as detailed below. A creature below level 13 is not significant enough to become a minister\u2014you should instead simply make such a creature into a regular jiang-shi or rebuild the creature so that it's at least level 13 before becoming a minister.   \n  \n**Resistances** The jiang-shi resists all physical damage (except magical darkwood).   \n  \n**Dark Enlightenment** The jiang-shi is no longer limited to seeing living creatures with only their breathsense, and they no longer have the Revulsion vulnerability. They can perceive living creatures normally with either darkvision or breathsense, and they can take the Drop Prone action.   \n  \n**Distant Steps** When the jiang-shi Leaps, they can add 10 feet to the horizontal and/or vertical distance they move without affecting the Leap DC. The jiang-shi can stand and walk on water and other solid or liquid surfaces that wouldn't normally support their weight.   \n  \n**Tumult of the Blood** (divine, necromancy); The third time a jiang-shi successfully Drains Qi within a single minute, they become quickened for 1 minute. They can use their extra action only to Strike or Stride.",
+                "type": "section"
+              },
               {
                 "name": "Dreamers of the Dark",
                 "sources": [
