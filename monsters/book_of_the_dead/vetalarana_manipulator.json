@@ -110,6 +110,36 @@
           }
         ],
         "monster_family": {
+          "adjustments": [
+            {
+              "fast_healing/resistance": "5",
+              "hp_decrease": "-20",
+              "starting_level": "3-4",
+              "subtype": "adjustment",
+              "type": "stat_block_section"
+            },
+            {
+              "fast_healing/resistance": "7",
+              "hp_decrease": "-30",
+              "starting_level": "5-7",
+              "subtype": "adjustment",
+              "type": "stat_block_section"
+            },
+            {
+              "fast_healing/resistance": "10",
+              "hp_decrease": "-40",
+              "starting_level": "8-14",
+              "subtype": "adjustment",
+              "type": "stat_block_section"
+            },
+            {
+              "fast_healing/resistance": "15",
+              "hp_decrease": "-60",
+              "starting_level": "15+",
+              "subtype": "adjustment",
+              "type": "stat_block_section"
+            }
+          ],
           "changes": [
             {
               "change_category": "traits",
@@ -120,9 +150,87 @@
                   "target": "$.creature_type.creature_types"
                 },
                 {
+                  "item": {
+                    "alternate_link": {
+                      "alternate_type": "legacy",
+                      "aonid": 160,
+                      "game-obj": "Traits",
+                      "type": "alternate_link"
+                    },
+                    "edition": "remastered",
+                    "game-id": "20f6f5f93a453f3006eb194c6d712042",
+                    "game-obj": "Traits",
+                    "name": "Undead",
+                    "sources": [
+                      {
+                        "errata": {
+                          "alt": "2.0",
+                          "aonid": 216,
+                          "game-obj": "Sources",
+                          "name": "2.0",
+                          "type": "link"
+                        },
+                        "link": {
+                          "alt": "Player Core pg. 462",
+                          "aonid": 216,
+                          "game-obj": "Sources",
+                          "name": "Player Core pg. 462",
+                          "type": "link"
+                        },
+                        "name": "Player Core",
+                        "page": 462,
+                        "type": "source"
+                      }
+                    ],
+                    "text": "Once living, these creatures were infused after death with void energy and soul-corrupting unholy magic. When reduced to 0 Hit Points, an undead creature is destroyed. Undead creatures are damaged by vitality energy and are healed by void energy, and don\u2019t benefit from healing vitality effects.",
+                    "type": "trait"
+                  },
+                  "operation": "add_item",
+                  "target": "$.creature_type.traits"
+                },
+                {
                   "name": "Vampire",
                   "operation": "add_item",
                   "target": "$.creature_type.creature_types"
+                },
+                {
+                  "item": {
+                    "alternate_link": {
+                      "alternate_type": "legacy",
+                      "aonid": 242,
+                      "game-obj": "Traits",
+                      "type": "alternate_link"
+                    },
+                    "edition": "remastered",
+                    "game-id": "cdfb1baebdeb6217f3dd1d68bb4ff7bc",
+                    "game-obj": "Traits",
+                    "name": "Vampire",
+                    "sources": [
+                      {
+                        "errata": {
+                          "alt": "1.1",
+                          "aonid": 221,
+                          "game-obj": "Sources",
+                          "name": "1.1",
+                          "type": "link"
+                        },
+                        "link": {
+                          "alt": "Monster Core pg. 364",
+                          "aonid": 221,
+                          "game-obj": "Sources",
+                          "name": "Monster Core pg. 364",
+                          "type": "link"
+                        },
+                        "name": "Monster Core",
+                        "page": 364,
+                        "type": "source"
+                      }
+                    ],
+                    "text": "Undead creatures who thirst for blood, vampires are notoriously versatile and hard to destroy.",
+                    "type": "trait"
+                  },
+                  "operation": "add_item",
+                  "target": "$.creature_type.traits"
                 }
               ],
               "links": [
@@ -156,6 +264,11 @@
                 {
                   "operation": "adjustment",
                   "target": "$.offense.offensive_actions[*].attack.bonus.bonuses",
+                  "value": 1
+                },
+                {
+                  "operation": "adjustment",
+                  "target": "$.offense.offensive_actions[*].spells.spell_attack",
                   "value": 1
                 },
                 {
@@ -238,6 +351,11 @@
                   },
                   "operation": "add_item",
                   "target": "$.offense.offensive_actions[*].ability.damage"
+                },
+                {
+                  "item": "+2 damage (Vampire, Vetalarana, limited use)",
+                  "operation": "add_item",
+                  "target": "$.offense.offensive_actions[*].spells.notes"
                 }
               ],
               "subtype": "change",
@@ -246,6 +364,32 @@
             },
             {
               "change_category": "hit_points",
+              "effects": [
+                {
+                  "conditional": "$.creature_type.level >= 3 && $.creature_type.level <= 4",
+                  "operation": "adjustment",
+                  "target": "$.defense.hitpoints[*].hp",
+                  "value": -20
+                },
+                {
+                  "conditional": "$.creature_type.level >= 5 && $.creature_type.level <= 7",
+                  "operation": "adjustment",
+                  "target": "$.defense.hitpoints[*].hp",
+                  "value": -30
+                },
+                {
+                  "conditional": "$.creature_type.level >= 8 && $.creature_type.level <= 14",
+                  "operation": "adjustment",
+                  "target": "$.defense.hitpoints[*].hp",
+                  "value": -40
+                },
+                {
+                  "conditional": "$.creature_type.level >= 15",
+                  "operation": "adjustment",
+                  "target": "$.defense.hitpoints[*].hp",
+                  "value": -60
+                }
+              ],
               "subtype": "change",
               "text": "- Reduce its HP by the amount listed on the table.",
               "type": "stat_block_section"
@@ -254,10 +398,261 @@
               "change_category": "resistances",
               "effects": [
                 {
+                  "conditional": "$.creature_type.level >= 3 && $.creature_type.level <= 4",
+                  "item": {
+                    "ability_type": "automatic",
+                    "name": "Fast Healing",
+                    "subtype": "ability",
+                    "type": "stat_block_section",
+                    "universal_monster_ability": {
+                      "ability_type": "universal_monster_ability",
+                      "aonid": 15,
+                      "edition": "legacy",
+                      "game-id": "fe1c17e78f6d3164529bc07d7374d9c9",
+                      "game-obj": "MonsterAbilities",
+                      "name": "Fast Healing",
+                      "sources": [
+                        {
+                          "link": {
+                            "alt": "Bestiary pg. 343",
+                            "aonid": 2,
+                            "game-obj": "Sources",
+                            "name": "Bestiary pg. 343",
+                            "type": "link"
+                          },
+                          "name": "Bestiary",
+                          "page": 343,
+                          "type": "source"
+                        }
+                      ],
+                      "text": "A monster with this ability regains the given number of Hit Points each round at the beginning of its turn.",
+                      "type": "ability"
+                    },
+                    "value": 5
+                  },
+                  "operation": "add_item",
+                  "target": "$.defense.hitpoints[*].automatic_abilities"
+                },
+                {
+                  "conditional": "$.creature_type.level >= 5 && $.creature_type.level <= 7",
+                  "item": {
+                    "ability_type": "automatic",
+                    "name": "Fast Healing",
+                    "subtype": "ability",
+                    "type": "stat_block_section",
+                    "universal_monster_ability": {
+                      "ability_type": "universal_monster_ability",
+                      "aonid": 15,
+                      "edition": "legacy",
+                      "game-id": "fe1c17e78f6d3164529bc07d7374d9c9",
+                      "game-obj": "MonsterAbilities",
+                      "name": "Fast Healing",
+                      "sources": [
+                        {
+                          "link": {
+                            "alt": "Bestiary pg. 343",
+                            "aonid": 2,
+                            "game-obj": "Sources",
+                            "name": "Bestiary pg. 343",
+                            "type": "link"
+                          },
+                          "name": "Bestiary",
+                          "page": 343,
+                          "type": "source"
+                        }
+                      ],
+                      "text": "A monster with this ability regains the given number of Hit Points each round at the beginning of its turn.",
+                      "type": "ability"
+                    },
+                    "value": 7
+                  },
+                  "operation": "add_item",
+                  "target": "$.defense.hitpoints[*].automatic_abilities"
+                },
+                {
+                  "conditional": "$.creature_type.level >= 8 && $.creature_type.level <= 14",
+                  "item": {
+                    "ability_type": "automatic",
+                    "name": "Fast Healing",
+                    "subtype": "ability",
+                    "type": "stat_block_section",
+                    "universal_monster_ability": {
+                      "ability_type": "universal_monster_ability",
+                      "aonid": 15,
+                      "edition": "legacy",
+                      "game-id": "fe1c17e78f6d3164529bc07d7374d9c9",
+                      "game-obj": "MonsterAbilities",
+                      "name": "Fast Healing",
+                      "sources": [
+                        {
+                          "link": {
+                            "alt": "Bestiary pg. 343",
+                            "aonid": 2,
+                            "game-obj": "Sources",
+                            "name": "Bestiary pg. 343",
+                            "type": "link"
+                          },
+                          "name": "Bestiary",
+                          "page": 343,
+                          "type": "source"
+                        }
+                      ],
+                      "text": "A monster with this ability regains the given number of Hit Points each round at the beginning of its turn.",
+                      "type": "ability"
+                    },
+                    "value": 10
+                  },
+                  "operation": "add_item",
+                  "target": "$.defense.hitpoints[*].automatic_abilities"
+                },
+                {
+                  "conditional": "$.creature_type.level >= 15",
+                  "item": {
+                    "ability_type": "automatic",
+                    "name": "Fast Healing",
+                    "subtype": "ability",
+                    "type": "stat_block_section",
+                    "universal_monster_ability": {
+                      "ability_type": "universal_monster_ability",
+                      "aonid": 15,
+                      "edition": "legacy",
+                      "game-id": "fe1c17e78f6d3164529bc07d7374d9c9",
+                      "game-obj": "MonsterAbilities",
+                      "name": "Fast Healing",
+                      "sources": [
+                        {
+                          "link": {
+                            "alt": "Bestiary pg. 343",
+                            "aonid": 2,
+                            "game-obj": "Sources",
+                            "name": "Bestiary pg. 343",
+                            "type": "link"
+                          },
+                          "name": "Bestiary",
+                          "page": 343,
+                          "type": "source"
+                        }
+                      ],
+                      "text": "A monster with this ability regains the given number of Hit Points each round at the beginning of its turn.",
+                      "type": "ability"
+                    },
+                    "value": 15
+                  },
+                  "operation": "add_item",
+                  "target": "$.defense.hitpoints[*].automatic_abilities"
+                },
+                {
+                  "conditional": "$.creature_type.level >= 3 && $.creature_type.level <= 4",
                   "item": {
                     "name": "mental",
                     "subtype": "resistance",
-                    "type": "stat_block_section"
+                    "type": "stat_block_section",
+                    "value": 5
+                  },
+                  "operation": "add_item",
+                  "target": "$.defense.hitpoints[*].resistances"
+                },
+                {
+                  "conditional": "$.creature_type.level >= 5 && $.creature_type.level <= 7",
+                  "item": {
+                    "name": "mental",
+                    "subtype": "resistance",
+                    "type": "stat_block_section",
+                    "value": 7
+                  },
+                  "operation": "add_item",
+                  "target": "$.defense.hitpoints[*].resistances"
+                },
+                {
+                  "conditional": "$.creature_type.level >= 8 && $.creature_type.level <= 14",
+                  "item": {
+                    "name": "mental",
+                    "subtype": "resistance",
+                    "type": "stat_block_section",
+                    "value": 10
+                  },
+                  "operation": "add_item",
+                  "target": "$.defense.hitpoints[*].resistances"
+                },
+                {
+                  "conditional": "$.creature_type.level >= 15",
+                  "item": {
+                    "name": "mental",
+                    "subtype": "resistance",
+                    "type": "stat_block_section",
+                    "value": 15
+                  },
+                  "operation": "add_item",
+                  "target": "$.defense.hitpoints[*].resistances"
+                },
+                {
+                  "conditional": "$.creature_type.level >= 3 && $.creature_type.level <= 4",
+                  "item": {
+                    "modifiers": [
+                      {
+                        "name": "except cold iron",
+                        "subtype": "modifier",
+                        "type": "stat_block_section"
+                      }
+                    ],
+                    "name": "physical",
+                    "subtype": "resistance",
+                    "type": "stat_block_section",
+                    "value": 5
+                  },
+                  "operation": "add_item",
+                  "target": "$.defense.hitpoints[*].resistances"
+                },
+                {
+                  "conditional": "$.creature_type.level >= 5 && $.creature_type.level <= 7",
+                  "item": {
+                    "modifiers": [
+                      {
+                        "name": "except cold iron",
+                        "subtype": "modifier",
+                        "type": "stat_block_section"
+                      }
+                    ],
+                    "name": "physical",
+                    "subtype": "resistance",
+                    "type": "stat_block_section",
+                    "value": 7
+                  },
+                  "operation": "add_item",
+                  "target": "$.defense.hitpoints[*].resistances"
+                },
+                {
+                  "conditional": "$.creature_type.level >= 8 && $.creature_type.level <= 14",
+                  "item": {
+                    "modifiers": [
+                      {
+                        "name": "except cold iron",
+                        "subtype": "modifier",
+                        "type": "stat_block_section"
+                      }
+                    ],
+                    "name": "physical",
+                    "subtype": "resistance",
+                    "type": "stat_block_section",
+                    "value": 10
+                  },
+                  "operation": "add_item",
+                  "target": "$.defense.hitpoints[*].resistances"
+                },
+                {
+                  "conditional": "$.creature_type.level >= 15",
+                  "item": {
+                    "modifiers": [
+                      {
+                        "name": "except cold iron",
+                        "subtype": "modifier",
+                        "type": "stat_block_section"
+                      }
+                    ],
+                    "name": "physical",
+                    "subtype": "resistance",
+                    "type": "stat_block_section",
+                    "value": 15
                   },
                   "operation": "add_item",
                   "target": "$.defense.hitpoints[*].resistances"
@@ -277,6 +672,53 @@
               "type": "stat_block_section"
             },
             {
+              "subtype": "change",
+              "text": "If the base creature has any abilities that specifically come from being a living creature, it loses them.",
+              "type": "stat_block_section"
+            },
+            {
+              "change_category": "traits",
+              "effects": [
+                {
+                  "name": "Human",
+                  "operation": "remove_item",
+                  "target": "$.creature_type.creature_types"
+                },
+                {
+                  "name": "Human",
+                  "operation": "remove_item",
+                  "target": "$.creature_type.traits"
+                },
+                {
+                  "name": "Humanoid",
+                  "operation": "remove_item",
+                  "target": "$.creature_type.creature_types"
+                },
+                {
+                  "name": "Humanoid",
+                  "operation": "remove_item",
+                  "target": "$.creature_type.traits"
+                }
+              ],
+              "subtype": "change",
+              "text": "It also loses any traits that represented its life as a living creature, such as human and humanoid.",
+              "type": "stat_block_section"
+            },
+            {
+              "change_category": "abilities",
+              "effects": [
+                {
+                  "item": {
+                    "ability_type": "automatic",
+                    "name": "Barred Senses",
+                    "subtype": "ability",
+                    "text": "A vetalarana can't see or sense through force effects or cold iron, and their mind can't penetrate force effects or cold iron. Such barriers can prevent the transference of a vetalarana's mind through Mental Rebirth.",
+                    "type": "stat_block_section"
+                  },
+                  "operation": "add_item",
+                  "target": "$.defense.automatic_abilities"
+                }
+              ],
               "links": [
                 {
                   "alt": "force",
@@ -298,37 +740,18 @@
               "type": "stat_block_section"
             },
             {
-              "change_category": "traits",
+              "change_category": "abilities",
               "effects": [
                 {
-                  "name": "Auditory",
+                  "item": {
+                    "ability_type": "automatic",
+                    "name": "Revulsion",
+                    "subtype": "ability",
+                    "text": "A vetalarana delights in consuming memories and secrets, and is disgusted by those who share such sensitive tidbits openly. A vetalarana can't voluntarily come within 10 feet of a creature loudly voicing their intimate personal secrets or most cherished memories aloud. Speaking such information aloud with conviction is a single action that has the auditory, concentrate, and linguistic traits, and protects the creature until the start of its next turn. A vetalarana that involuntarily comes within 10 feet of a creature sharing such information gains the fleeing condition until they're 10 feet or farther from the creature. After 1 round of being exposed to the secrets of a creature, a vetalarana can attempt a DC 25 Will save as a single action, which has the concentrate trait. On a success, they overcome their revulsions for 1d6 rounds (or 1 hour on a critical success).",
+                    "type": "stat_block_section"
+                  },
                   "operation": "add_item",
-                  "target": "$.creature_type.creature_types"
-                },
-                {
-                  "name": "Concentrate",
-                  "operation": "add_item",
-                  "target": "$.creature_type.creature_types"
-                },
-                {
-                  "name": "Linguistic",
-                  "operation": "add_item",
-                  "target": "$.creature_type.creature_types"
-                },
-                {
-                  "name": "Feet",
-                  "operation": "add_item",
-                  "target": "$.creature_type.creature_types"
-                },
-                {
-                  "name": "Creature",
-                  "operation": "add_item",
-                  "target": "$.creature_type.creature_types"
-                },
-                {
-                  "name": "Action",
-                  "operation": "add_item",
-                  "target": "$.creature_type.creature_types"
+                  "target": "$.defense.automatic_abilities"
                 }
               ],
               "links": [
@@ -372,6 +795,19 @@
               "subtype": "change",
               "text": "- **Vulnerable to Brain Destruction** A vetalarana whose brain has been destroyed, or is reduced to 0 HP while unable to take mental actions, can't use Mental Rebirth.",
               "type": "stat_block_section"
+            },
+            {
+              "change_category": "level",
+              "effects": [
+                {
+                  "operation": "adjustment",
+                  "target": "$.creature_type.level",
+                  "value": 1
+                }
+              ],
+              "subtype": "change",
+              "text": "Increase the creature's level by 1 and change its statistics as follows.",
+              "type": "stat_block_section"
             }
           ],
           "name": "Vampire, Vetalarana",
@@ -380,678 +816,11 @@
             {
               "changes": [
                 {
-                  "abilities": [
-                    {
-                      "ability_category": "special_sense",
-                      "ability_type": "ability",
-                      "links": [
-                        {
-                          "alt": "mindless",
-                          "aonid": 108,
-                          "game-obj": "Traits",
-                          "name": "mindless",
-                          "type": "link"
-                        }
-                      ],
-                      "name": "Thoughtsense",
-                      "range": {
-                        "range": 100,
-                        "subtype": "range",
-                        "text": "within 100 feet",
-                        "type": "stat_block_section",
-                        "unit": "feet"
-                      },
-                      "subtype": "ability",
-                      "text": "The vetalarana senses all non-mindless creatures within 100 feet as a precise sense.",
-                      "traits": [
-                        {
-                          "edition": "legacy",
-                          "game-id": "dc277f983a39bb74b92ffada679a9c8a",
-                          "game-obj": "Traits",
-                          "name": "Divination",
-                          "sources": [
-                            {
-                              "errata": {
-                                "alt": "4.0",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "4.0",
-                                "type": "link"
-                              },
-                              "link": {
-                                "alt": "Core Rulebook pg. 631",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "Core Rulebook pg. 631",
-                                "type": "link"
-                              },
-                              "name": "Core Rulebook",
-                              "page": 631,
-                              "type": "source"
-                            }
-                          ],
-                          "text": "The divination school of magic typically involves obtaining or transferring information, or predicting events.",
-                          "type": "trait"
-                        },
-                        {
-                          "alternate_link": {
-                            "alternate_type": "remastered",
-                            "aonid": 647,
-                            "game-obj": "Traits",
-                            "type": "alternate_link"
-                          },
-                          "edition": "legacy",
-                          "game-id": "977ad82e0847887b24c5f31a1f8e0c1d",
-                          "game-obj": "Traits",
-                          "links": [
-                            {
-                              "alt": "mindless",
-                              "aonid": 108,
-                              "game-obj": "Traits",
-                              "name": "mindless",
-                              "type": "link"
-                            }
-                          ],
-                          "name": "Mental",
-                          "sources": [
-                            {
-                              "errata": {
-                                "alt": "4.0",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "4.0",
-                                "type": "link"
-                              },
-                              "link": {
-                                "alt": "Core Rulebook pg. 634",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "Core Rulebook pg. 634",
-                                "type": "link"
-                              },
-                              "name": "Core Rulebook",
-                              "page": 634,
-                              "type": "source"
-                            }
-                          ],
-                          "text": "A mental effect can alter the target's mind. It has no effect on an object or a mindless creature.",
-                          "type": "trait"
-                        },
-                        {
-                          "alternate_link": {
-                            "alternate_type": "remastered",
-                            "aonid": 662,
-                            "game-obj": "Traits",
-                            "type": "alternate_link"
-                          },
-                          "edition": "legacy",
-                          "game-id": "0d7ce784f802442aeb7924ae7137e68a",
-                          "game-obj": "Traits",
-                          "links": [
-                            {
-                              "alt": "magical",
-                              "aonid": 103,
-                              "game-obj": "Traits",
-                              "name": "magical",
-                              "type": "link"
-                            }
-                          ],
-                          "name": "Occult",
-                          "sources": [
-                            {
-                              "errata": {
-                                "alt": "4.0",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "4.0",
-                                "type": "link"
-                              },
-                              "link": {
-                                "alt": "Core Rulebook pg. 634",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "Core Rulebook pg. 634",
-                                "type": "link"
-                              },
-                              "name": "Core Rulebook",
-                              "page": 634,
-                              "type": "source"
-                            }
-                          ],
-                          "text": "This magic comes from the occult tradition, calling upon bizarre and ephemeral mysteries. Anything with this trait is magical.",
-                          "type": "trait"
-                        }
-                      ],
-                      "type": "stat_block_section"
-                    },
-                    {
-                      "ability_category": "hp_automatic",
-                      "ability_type": "ability",
-                      "name": "Negative Healing",
-                      "subtype": "ability",
-                      "type": "stat_block_section",
-                      "universal_monster_ability": {
-                        "ability_type": "universal_monster_ability",
-                        "aonid": 42,
-                        "edition": "legacy",
-                        "game-id": "26efbc8d7d89662ed2ef5191e0001427",
-                        "game-obj": "MonsterAbilities",
-                        "name": "Negative Healing",
-                        "sources": [
-                          {
-                            "link": {
-                              "alt": "Bestiary 2 pg. 305",
-                              "aonid": 32,
-                              "game-obj": "Sources",
-                              "name": "Bestiary 2 pg. 305",
-                              "type": "link"
-                            },
-                            "name": "Bestiary 2",
-                            "page": 305,
-                            "type": "source"
-                          }
-                        ],
-                        "text": "A creature with negative healing draws health from negative energy rather than positive energy. It is damaged by positive damage and is not healed by positive healing effects. It does not take negative damage, and it is healed by negative effects that heal undead.",
-                        "type": "ability"
-                      }
-                    },
-                    {
-                      "ability_category": "automatic",
-                      "ability_type": "ability",
-                      "links": [
-                        {
-                          "alt": "death",
-                          "aonid": 40,
-                          "game-obj": "Traits",
-                          "name": "death",
-                          "type": "link"
-                        },
-                        {
-                          "alt": "disease",
-                          "aonid": 46,
-                          "game-obj": "Traits",
-                          "name": "disease",
-                          "type": "link"
-                        },
-                        {
-                          "alt": "poison",
-                          "aonid": 126,
-                          "game-obj": "Traits",
-                          "name": "poison",
-                          "type": "link"
-                        },
-                        {
-                          "alt": "sleep",
-                          "aonid": 145,
-                          "game-obj": "Traits",
-                          "name": "sleep",
-                          "type": "link"
-                        }
-                      ],
-                      "name": "Immunities",
-                      "subtype": "ability",
-                      "text": "death effects, disease, paralyzed, poison, sleep",
-                      "type": "stat_block_section"
-                    },
-                    {
-                      "ability_category": "automatic",
-                      "ability_type": "ability",
-                      "name": "Vetalarana Vulnerabilities",
-                      "subtype": "ability",
-                      "text": "All vetalaranas possess the following weaknesses.",
-                      "type": "stat_block_section"
-                    },
-                    {
-                      "ability_category": "hp_automatic",
-                      "ability_type": "ability",
-                      "links": [
-                        {
-                          "alt": "controlled",
-                          "aonid": 6,
-                          "game-obj": "Conditions",
-                          "name": "controlled",
-                          "type": "link"
-                        },
-                        {
-                          "alt": "stupefied",
-                          "aonid": 37,
-                          "game-obj": "Conditions",
-                          "name": "stupefied",
-                          "type": "link"
-                        },
-                        {
-                          "alt": "unconscious",
-                          "aonid": 38,
-                          "game-obj": "Conditions",
-                          "name": "unconscious",
-                          "type": "link"
-                        }
-                      ],
-                      "name": "Mental Rebirth",
-                      "range": {
-                        "range": 1,
-                        "subtype": "range",
-                        "text": "within 1 mile",
-                        "type": "stat_block_section",
-                        "unit": "miles"
-                      },
-                      "subtype": "ability",
-                      "text": "Unlike most other undead, a vetalarana isn't destroyed when they reach 0 HP. Instead, their body is destroyed, crumbling to ash, and their mind is immediately transferred into a creature they rendered comatose through Drain Thoughts. This creature must be within 1 mile; if no such creature is in range, the vetalarana is destroyed. The creature becomes controlled by the vetalarana and loses the stupefied and unconscious conditions. If the creature controlled by a vetalarana in this way is killed, the vetalarana's mind transfers to another creature within 1 mile who they rendered comatose through Drain Thoughts.",
-                      "traits": [
-                        {
-                          "alternate_link": {
-                            "alternate_type": "remastered",
-                            "aonid": 566,
-                            "game-obj": "Traits",
-                            "type": "alternate_link"
-                          },
-                          "edition": "legacy",
-                          "game-id": "5c4ada7e08838a63cdcd0d80ecc9c0e7",
-                          "game-obj": "Traits",
-                          "links": [
-                            {
-                              "alt": "magical",
-                              "aonid": 103,
-                              "game-obj": "Traits",
-                              "name": "magical",
-                              "type": "link"
-                            }
-                          ],
-                          "name": "Curse",
-                          "sources": [
-                            {
-                              "errata": {
-                                "alt": "4.0",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "4.0",
-                                "type": "link"
-                              },
-                              "link": {
-                                "alt": "Core Rulebook pg. 630",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "Core Rulebook pg. 630",
-                                "type": "link"
-                              },
-                              "name": "Core Rulebook",
-                              "page": 630,
-                              "type": "source"
-                            }
-                          ],
-                          "text": "A curse is an effect that places some long-term affliction on a creature. Curses are always magical and are typically the result of a spell or trap. Effects with this trait can be removed only by effects that specifically target curses.   \n  \nAfflictions with this trait are manifestations of potent ill will. A curse either lasts a specified amount of time or can be removed only by certain actions a character must perform or conditions they must meet. A curse with stages follows the rules for afflictions. (_Gamemastery Guide_ pg. 251)",
-                          "type": "trait"
-                        },
-                        {
-                          "alternate_link": {
-                            "alternate_type": "remastered",
-                            "aonid": 631,
-                            "game-obj": "Traits",
-                            "type": "alternate_link"
-                          },
-                          "edition": "legacy",
-                          "game-id": "0117a107e4e57339a57d0dabe2194466",
-                          "game-obj": "Traits",
-                          "name": "Incapacitation",
-                          "sources": [
-                            {
-                              "errata": {
-                                "alt": "4.0",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "4.0",
-                                "type": "link"
-                              },
-                              "link": {
-                                "alt": "Core Rulebook pg. 633",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "Core Rulebook pg. 633",
-                                "type": "link"
-                              },
-                              "name": "Core Rulebook",
-                              "page": 633,
-                              "type": "source"
-                            }
-                          ],
-                          "text": "An ability with this trait can take a character completely out of the fight or even kill them, and it\u2019s harder to use on a more powerful character. If a spell has the incapacitation trait, any creature of more than twice the spell\u2019s level treats the result of their check to prevent being incapacitated by the spell as one degree of success better, or the result of any check the spellcaster made to incapacitate them as one degree of success worse. If any other effect has the incapacitation trait, a creature of higher level than the item, creature, or hazard generating the effect gains the same benefits.",
-                          "type": "trait"
-                        },
-                        {
-                          "alternate_link": {
-                            "alternate_type": "remastered",
-                            "aonid": 647,
-                            "game-obj": "Traits",
-                            "type": "alternate_link"
-                          },
-                          "edition": "legacy",
-                          "game-id": "977ad82e0847887b24c5f31a1f8e0c1d",
-                          "game-obj": "Traits",
-                          "links": [
-                            {
-                              "alt": "mindless",
-                              "aonid": 108,
-                              "game-obj": "Traits",
-                              "name": "mindless",
-                              "type": "link"
-                            }
-                          ],
-                          "name": "Mental",
-                          "sources": [
-                            {
-                              "errata": {
-                                "alt": "4.0",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "4.0",
-                                "type": "link"
-                              },
-                              "link": {
-                                "alt": "Core Rulebook pg. 634",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "Core Rulebook pg. 634",
-                                "type": "link"
-                              },
-                              "name": "Core Rulebook",
-                              "page": 634,
-                              "type": "source"
-                            }
-                          ],
-                          "text": "A mental effect can alter the target's mind. It has no effect on an object or a mindless creature.",
-                          "type": "trait"
-                        },
-                        {
-                          "edition": "legacy",
-                          "game-id": "43f6a564e13fcacc75648269d2f58f98",
-                          "game-obj": "Traits",
-                          "name": "Necromancy",
-                          "sources": [
-                            {
-                              "errata": {
-                                "alt": "4.0",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "4.0",
-                                "type": "link"
-                              },
-                              "link": {
-                                "alt": "Core Rulebook pg. 634",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "Core Rulebook pg. 634",
-                                "type": "link"
-                              },
-                              "name": "Core Rulebook",
-                              "page": 634,
-                              "type": "source"
-                            }
-                          ],
-                          "text": "Effects and magic items with this trait are associated with the necromancy school of magic, typically involving forces of life and death.",
-                          "type": "trait"
-                        },
-                        {
-                          "alternate_link": {
-                            "alternate_type": "remastered",
-                            "aonid": 662,
-                            "game-obj": "Traits",
-                            "type": "alternate_link"
-                          },
-                          "edition": "legacy",
-                          "game-id": "0d7ce784f802442aeb7924ae7137e68a",
-                          "game-obj": "Traits",
-                          "links": [
-                            {
-                              "alt": "magical",
-                              "aonid": 103,
-                              "game-obj": "Traits",
-                              "name": "magical",
-                              "type": "link"
-                            }
-                          ],
-                          "name": "Occult",
-                          "sources": [
-                            {
-                              "errata": {
-                                "alt": "4.0",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "4.0",
-                                "type": "link"
-                              },
-                              "link": {
-                                "alt": "Core Rulebook pg. 634",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "Core Rulebook pg. 634",
-                                "type": "link"
-                              },
-                              "name": "Core Rulebook",
-                              "page": 634,
-                              "type": "source"
-                            }
-                          ],
-                          "text": "This magic comes from the occult tradition, calling upon bizarre and ephemeral mysteries. Anything with this trait is magical.",
-                          "type": "trait"
-                        }
-                      ],
-                      "type": "stat_block_section"
-                    },
-                    {
-                      "ability_category": "interaction",
-                      "ability_type": "ability",
-                      "name": "Climb Speed",
-                      "subtype": "ability",
-                      "text": "A vetalarana gains a climb Speed equal to their land Speed.",
-                      "type": "stat_block_section"
-                    },
-                    {
-                      "ability_category": "offensive",
-                      "ability_type": "ability",
-                      "links": [
-                        {
-                          "alt": "agile",
-                          "aonid": 170,
-                          "game-obj": "Traits",
-                          "name": "agile",
-                          "type": "link"
-                        },
-                        {
-                          "alt": "Grab",
-                          "aonid": 18,
-                          "game-obj": "MonsterAbilities",
-                          "name": "Grab",
-                          "type": "link"
-                        },
-                        {
-                          "alt": "Strike Damage",
-                          "aonid": 1018,
-                          "game-obj": "Rules",
-                          "name": "Strike Damage",
-                          "type": "link"
-                        }
-                      ],
-                      "name": "Claws",
-                      "subtype": "ability",
-                      "text": "If the base creature had hands, its fingernails thicken and grow to terrible proportions, granting it an unarmed claw Strike that deals slashing damage, has the agile trait, and can Grab. Use the moderate damage for the creature's level on the Strike Damage table.",
-                      "type": "stat_block_section"
-                    },
-                    {
-                      "ability_category": "offensive",
-                      "ability_type": "ability",
-                      "action_type": {
-                        "name": "One Action",
-                        "subtype": "action_type",
-                        "type": "stat_block_section"
-                      },
-                      "effect": "The vetalarana seizes a creature and consumes its memories. This requires an Athletics check against the victim's Fortitude DC if the victim is grabbed and is automatic for any of the other conditions. The victim is stupefied 1, and the vetalarana regains HP equal to 10% of the vetalarana's maximum HP, gaining any excess as temporary Hit Points. Draining Thoughts from a creature that is already stupefied doesn't restore any HP to the vetalarana but increases the victim's stupefied value by 1. Additionally, the vetalarana views one of the victim's memories.",
-                      "links": [
-                        {
-                          "alt": "grabbed",
-                          "aonid": 20,
-                          "game-obj": "Conditions",
-                          "name": "grabbed",
-                          "type": "link"
-                        },
-                        {
-                          "alt": "paralyzed",
-                          "aonid": 28,
-                          "game-obj": "Conditions",
-                          "name": "paralyzed",
-                          "type": "link"
-                        },
-                        {
-                          "alt": "restrained",
-                          "aonid": 33,
-                          "game-obj": "Conditions",
-                          "name": "restrained",
-                          "type": "link"
-                        },
-                        {
-                          "alt": "unconscious",
-                          "aonid": 38,
-                          "game-obj": "Conditions",
-                          "name": "unconscious",
-                          "type": "link"
-                        },
-                        {
-                          "alt": "Athletics",
-                          "aonid": 3,
-                          "game-obj": "Skills",
-                          "name": "Athletics",
-                          "type": "link"
-                        }
-                      ],
-                      "name": "Drain Thoughts",
-                      "requirement": "A grabbed, paralyzed, restrained, unconscious, or willing creature is within the vetalarana's reach",
-                      "subtype": "ability",
-                      "traits": [
-                        {
-                          "edition": "legacy",
-                          "game-id": "dc277f983a39bb74b92ffada679a9c8a",
-                          "game-obj": "Traits",
-                          "name": "Divination",
-                          "sources": [
-                            {
-                              "errata": {
-                                "alt": "4.0",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "4.0",
-                                "type": "link"
-                              },
-                              "link": {
-                                "alt": "Core Rulebook pg. 631",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "Core Rulebook pg. 631",
-                                "type": "link"
-                              },
-                              "name": "Core Rulebook",
-                              "page": 631,
-                              "type": "source"
-                            }
-                          ],
-                          "text": "The divination school of magic typically involves obtaining or transferring information, or predicting events.",
-                          "type": "trait"
-                        },
-                        {
-                          "alternate_link": {
-                            "alternate_type": "remastered",
-                            "aonid": 647,
-                            "game-obj": "Traits",
-                            "type": "alternate_link"
-                          },
-                          "edition": "legacy",
-                          "game-id": "977ad82e0847887b24c5f31a1f8e0c1d",
-                          "game-obj": "Traits",
-                          "links": [
-                            {
-                              "alt": "mindless",
-                              "aonid": 108,
-                              "game-obj": "Traits",
-                              "name": "mindless",
-                              "type": "link"
-                            }
-                          ],
-                          "name": "Mental",
-                          "sources": [
-                            {
-                              "errata": {
-                                "alt": "4.0",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "4.0",
-                                "type": "link"
-                              },
-                              "link": {
-                                "alt": "Core Rulebook pg. 634",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "Core Rulebook pg. 634",
-                                "type": "link"
-                              },
-                              "name": "Core Rulebook",
-                              "page": 634,
-                              "type": "source"
-                            }
-                          ],
-                          "text": "A mental effect can alter the target's mind. It has no effect on an object or a mindless creature.",
-                          "type": "trait"
-                        },
-                        {
-                          "alternate_link": {
-                            "alternate_type": "remastered",
-                            "aonid": 662,
-                            "game-obj": "Traits",
-                            "type": "alternate_link"
-                          },
-                          "edition": "legacy",
-                          "game-id": "0d7ce784f802442aeb7924ae7137e68a",
-                          "game-obj": "Traits",
-                          "links": [
-                            {
-                              "alt": "magical",
-                              "aonid": 103,
-                              "game-obj": "Traits",
-                              "name": "magical",
-                              "type": "link"
-                            }
-                          ],
-                          "name": "Occult",
-                          "sources": [
-                            {
-                              "errata": {
-                                "alt": "4.0",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "4.0",
-                                "type": "link"
-                              },
-                              "link": {
-                                "alt": "Core Rulebook pg. 634",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "Core Rulebook pg. 634",
-                                "type": "link"
-                              },
-                              "name": "Core Rulebook",
-                              "page": 634,
-                              "type": "source"
-                            }
-                          ],
-                          "text": "This magic comes from the occult tradition, calling upon bizarre and ephemeral mysteries. Anything with this trait is magical.",
-                          "type": "trait"
-                        }
-                      ],
-                      "type": "stat_block_section"
-                    }
-                  ],
                   "change_category": "abilities",
                   "effects": [
                     {
                       "operation": "add_items",
-                      "source": "$.monster_family.subtypes[*].changes[*].abilities",
+                      "source": "$.sections[?(@.name=='Creating a Vetalarana')].sections[?(@.name=='Basic Vetalarana Abilities')].abilities",
                       "target": "$.defense.automatic_abilities"
                     }
                   ],
@@ -1069,633 +838,478 @@
                       "game-obj": "Traits",
                       "name": "humanoid",
                       "type": "link"
+                    },
+                    {
+                      "alt": "divination",
+                      "aonid": 47,
+                      "game-obj": "Traits",
+                      "name": "divination",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "mental",
+                      "aonid": 106,
+                      "game-obj": "Traits",
+                      "name": "mental",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "occult",
+                      "aonid": 120,
+                      "game-obj": "Traits",
+                      "name": "occult",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "mindless",
+                      "aonid": 108,
+                      "game-obj": "Traits",
+                      "name": "mindless",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "death",
+                      "aonid": 40,
+                      "game-obj": "Traits",
+                      "name": "death",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "disease",
+                      "aonid": 46,
+                      "game-obj": "Traits",
+                      "name": "disease",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "poison",
+                      "aonid": 126,
+                      "game-obj": "Traits",
+                      "name": "poison",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "sleep",
+                      "aonid": 145,
+                      "game-obj": "Traits",
+                      "name": "sleep",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "curse",
+                      "aonid": 38,
+                      "game-obj": "Traits",
+                      "name": "curse",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "incapacitation",
+                      "aonid": 93,
+                      "game-obj": "Traits",
+                      "name": "incapacitation",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "mental",
+                      "aonid": 106,
+                      "game-obj": "Traits",
+                      "name": "mental",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "necromancy",
+                      "aonid": 117,
+                      "game-obj": "Traits",
+                      "name": "necromancy",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "occult",
+                      "aonid": 120,
+                      "game-obj": "Traits",
+                      "name": "occult",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "controlled",
+                      "aonid": 6,
+                      "game-obj": "Conditions",
+                      "name": "controlled",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "stupefied",
+                      "aonid": 37,
+                      "game-obj": "Conditions",
+                      "name": "stupefied",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "unconscious",
+                      "aonid": 38,
+                      "game-obj": "Conditions",
+                      "name": "unconscious",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "agile",
+                      "aonid": 170,
+                      "game-obj": "Traits",
+                      "name": "agile",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "Grab",
+                      "aonid": 18,
+                      "game-obj": "MonsterAbilities",
+                      "name": "Grab",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "Strike Damage",
+                      "aonid": 1018,
+                      "game-obj": "Rules",
+                      "name": "Strike Damage",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "divination",
+                      "aonid": 47,
+                      "game-obj": "Traits",
+                      "name": "divination",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "mental",
+                      "aonid": 106,
+                      "game-obj": "Traits",
+                      "name": "mental",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "occult",
+                      "aonid": 120,
+                      "game-obj": "Traits",
+                      "name": "occult",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "grabbed",
+                      "aonid": 20,
+                      "game-obj": "Conditions",
+                      "name": "grabbed",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "paralyzed",
+                      "aonid": 28,
+                      "game-obj": "Conditions",
+                      "name": "paralyzed",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "restrained",
+                      "aonid": 33,
+                      "game-obj": "Conditions",
+                      "name": "restrained",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "unconscious",
+                      "aonid": 38,
+                      "game-obj": "Conditions",
+                      "name": "unconscious",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "Athletics",
+                      "aonid": 3,
+                      "game-obj": "Skills",
+                      "name": "Athletics",
+                      "type": "link"
                     }
                   ],
                   "subtype": "change",
                   "text": "Basic Vetalarana Abilities",
                   "type": "stat_block_section"
+                },
+                {
+                  "change_category": "immunities",
+                  "effects": [
+                    {
+                      "item": {
+                        "name": "death effects",
+                        "subtype": "immunity",
+                        "type": "stat_block_section"
+                      },
+                      "operation": "add_item",
+                      "target": "$.defense.hitpoints[*].immunities"
+                    },
+                    {
+                      "item": {
+                        "name": "disease",
+                        "subtype": "immunity",
+                        "type": "stat_block_section"
+                      },
+                      "operation": "add_item",
+                      "target": "$.defense.hitpoints[*].immunities"
+                    },
+                    {
+                      "item": {
+                        "name": "paralyzed",
+                        "subtype": "immunity",
+                        "type": "stat_block_section"
+                      },
+                      "operation": "add_item",
+                      "target": "$.defense.hitpoints[*].immunities"
+                    },
+                    {
+                      "item": {
+                        "name": "poison",
+                        "subtype": "immunity",
+                        "type": "stat_block_section"
+                      },
+                      "operation": "add_item",
+                      "target": "$.defense.hitpoints[*].immunities"
+                    },
+                    {
+                      "item": {
+                        "name": "sleep",
+                        "subtype": "immunity",
+                        "type": "stat_block_section"
+                      },
+                      "operation": "add_item",
+                      "target": "$.defense.hitpoints[*].immunities"
+                    }
+                  ],
+                  "links": [
+                    {
+                      "alt": "death",
+                      "aonid": 40,
+                      "game-obj": "Traits",
+                      "name": "death",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "disease",
+                      "aonid": 46,
+                      "game-obj": "Traits",
+                      "name": "disease",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "poison",
+                      "aonid": 126,
+                      "game-obj": "Traits",
+                      "name": "poison",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "sleep",
+                      "aonid": 145,
+                      "game-obj": "Traits",
+                      "name": "sleep",
+                      "type": "link"
+                    }
+                  ],
+                  "subtype": "change",
+                  "text": "**Immunities** death effects, disease, paralyzed, poison, sleep",
+                  "type": "stat_block_section"
                 }
               ],
               "name": "Basic Vetalarana Abilities",
               "subtype": "monster_family",
-              "text": "All vetalaranas gain the following abilities. If the base creature has any abilities that specifically come from being a living creature, it loses them. It also loses any traits that represented its life as a living creature, such as human and humanoid. You might also need to adjust abilities that conflict with the vetalarana's theme.",
               "type": "stat_block_section"
             },
             {
               "changes": [
                 {
-                  "abilities": [
-                    {
-                      "ability_category": "hp_automatic",
-                      "ability_type": "ability",
-                      "links": [
-                        {
-                          "alt": "mental",
-                          "aonid": 106,
-                          "game-obj": "Traits",
-                          "name": "mental",
-                          "type": "link"
-                        },
-                        {
-                          "alt": "magical",
-                          "aonid": 103,
-                          "game-obj": "Traits",
-                          "name": "magical",
-                          "type": "link"
-                        },
-                        {
-                          "alt": "cold iron",
-                          "aonid": 375,
-                          "game-obj": "Equipment",
-                          "name": "cold iron",
-                          "type": "link"
-                        }
-                      ],
-                      "name": "Resistances",
-                      "subtype": "ability",
-                      "text": "The vetalarana manipulator resists mental damage and all physical damage (except magical cold iron).",
-                      "type": "stat_block_section"
-                    },
-                    {
-                      "ability_category": "offensive",
-                      "ability_type": "ability",
-                      "effect": "The vetalarana manipulator spends 10 minutes to take psychic control of the creatures they've rendered comatose with Drain Thoughts. This has the effects of the *possession* spell, but lasts for up to 6 hours, has a range of 1 mile, and the vetalarana can control a number of comatose victims at a time equal to half the vetalarana's level. A comatose victim can't resist this possession and automatically gets a critical failure on its saving throw against Control Comatose.",
-                      "frequency": "once per day",
-                      "links": [
-                        {
-                          "alt": "possession",
-                          "aonid": 225,
-                          "game-obj": "Spells",
-                          "name": "possession",
-                          "type": "link"
-                        }
-                      ],
-                      "name": "Control Comatose",
-                      "range": {
-                        "range": 1,
-                        "subtype": "range",
-                        "text": "range of 1 mile",
-                        "type": "stat_block_section",
-                        "unit": "miles"
-                      },
-                      "subtype": "ability",
-                      "traits": [
-                        {
-                          "alternate_link": {
-                            "alternate_type": "remastered",
-                            "aonid": 595,
-                            "game-obj": "Traits",
-                            "type": "alternate_link"
-                          },
-                          "edition": "legacy",
-                          "game-id": "a8991a7a8b2382fa5b4778f985c74991",
-                          "game-obj": "Traits",
-                          "name": "Exploration",
-                          "sources": [
-                            {
-                              "errata": {
-                                "alt": "4.0",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "4.0",
-                                "type": "link"
-                              },
-                              "link": {
-                                "alt": "Core Rulebook pg. 631",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "Core Rulebook pg. 631",
-                                "type": "link"
-                              },
-                              "name": "Core Rulebook",
-                              "page": 631,
-                              "type": "source"
-                            }
-                          ],
-                          "text": "An activity with this trait takes more than a turn to use, and can usually be used only during exploration mode.",
-                          "type": "trait"
-                        },
-                        {
-                          "alternate_link": {
-                            "alternate_type": "remastered",
-                            "aonid": 631,
-                            "game-obj": "Traits",
-                            "type": "alternate_link"
-                          },
-                          "edition": "legacy",
-                          "game-id": "0117a107e4e57339a57d0dabe2194466",
-                          "game-obj": "Traits",
-                          "name": "Incapacitation",
-                          "sources": [
-                            {
-                              "errata": {
-                                "alt": "4.0",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "4.0",
-                                "type": "link"
-                              },
-                              "link": {
-                                "alt": "Core Rulebook pg. 633",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "Core Rulebook pg. 633",
-                                "type": "link"
-                              },
-                              "name": "Core Rulebook",
-                              "page": 633,
-                              "type": "source"
-                            }
-                          ],
-                          "text": "An ability with this trait can take a character completely out of the fight or even kill them, and it\u2019s harder to use on a more powerful character. If a spell has the incapacitation trait, any creature of more than twice the spell\u2019s level treats the result of their check to prevent being incapacitated by the spell as one degree of success better, or the result of any check the spellcaster made to incapacitate them as one degree of success worse. If any other effect has the incapacitation trait, a creature of higher level than the item, creature, or hazard generating the effect gains the same benefits.",
-                          "type": "trait"
-                        },
-                        {
-                          "alternate_link": {
-                            "alternate_type": "remastered",
-                            "aonid": 647,
-                            "game-obj": "Traits",
-                            "type": "alternate_link"
-                          },
-                          "edition": "legacy",
-                          "game-id": "977ad82e0847887b24c5f31a1f8e0c1d",
-                          "game-obj": "Traits",
-                          "links": [
-                            {
-                              "alt": "mindless",
-                              "aonid": 108,
-                              "game-obj": "Traits",
-                              "name": "mindless",
-                              "type": "link"
-                            }
-                          ],
-                          "name": "Mental",
-                          "sources": [
-                            {
-                              "errata": {
-                                "alt": "4.0",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "4.0",
-                                "type": "link"
-                              },
-                              "link": {
-                                "alt": "Core Rulebook pg. 634",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "Core Rulebook pg. 634",
-                                "type": "link"
-                              },
-                              "name": "Core Rulebook",
-                              "page": 634,
-                              "type": "source"
-                            }
-                          ],
-                          "text": "A mental effect can alter the target's mind. It has no effect on an object or a mindless creature.",
-                          "type": "trait"
-                        },
-                        {
-                          "edition": "legacy",
-                          "game-id": "43f6a564e13fcacc75648269d2f58f98",
-                          "game-obj": "Traits",
-                          "name": "Necromancy",
-                          "sources": [
-                            {
-                              "errata": {
-                                "alt": "4.0",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "4.0",
-                                "type": "link"
-                              },
-                              "link": {
-                                "alt": "Core Rulebook pg. 634",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "Core Rulebook pg. 634",
-                                "type": "link"
-                              },
-                              "name": "Core Rulebook",
-                              "page": 634,
-                              "type": "source"
-                            }
-                          ],
-                          "text": "Effects and magic items with this trait are associated with the necromancy school of magic, typically involving forces of life and death.",
-                          "type": "trait"
-                        },
-                        {
-                          "alternate_link": {
-                            "alternate_type": "remastered",
-                            "aonid": 662,
-                            "game-obj": "Traits",
-                            "type": "alternate_link"
-                          },
-                          "edition": "legacy",
-                          "game-id": "0d7ce784f802442aeb7924ae7137e68a",
-                          "game-obj": "Traits",
-                          "links": [
-                            {
-                              "alt": "magical",
-                              "aonid": 103,
-                              "game-obj": "Traits",
-                              "name": "magical",
-                              "type": "link"
-                            }
-                          ],
-                          "name": "Occult",
-                          "sources": [
-                            {
-                              "errata": {
-                                "alt": "4.0",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "4.0",
-                                "type": "link"
-                              },
-                              "link": {
-                                "alt": "Core Rulebook pg. 634",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "Core Rulebook pg. 634",
-                                "type": "link"
-                              },
-                              "name": "Core Rulebook",
-                              "page": 634,
-                              "type": "source"
-                            }
-                          ],
-                          "text": "This magic comes from the occult tradition, calling upon bizarre and ephemeral mysteries. Anything with this trait is magical.",
-                          "type": "trait"
-                        },
-                        {
-                          "alternate_link": {
-                            "alternate_type": "remastered",
-                            "aonid": 671,
-                            "game-obj": "Traits",
-                            "type": "alternate_link"
-                          },
-                          "edition": "legacy",
-                          "game-id": "51ae74c3d3a3b3357411554d2f25ba16",
-                          "game-obj": "Traits",
-                          "links": [
-                            {
-                              "alt": "mental",
-                              "aonid": 106,
-                              "game-obj": "Traits",
-                              "name": "mental",
-                              "type": "link"
-                            },
-                            {
-                              "alt": "unconscious",
-                              "aonid": 38,
-                              "game-obj": "Conditions",
-                              "name": "unconscious",
-                              "type": "link"
-                            },
-                            {
-                              "alt": "invested",
-                              "aonid": 98,
-                              "game-obj": "Traits",
-                              "name": "invested",
-                              "type": "link"
-                            }
-                          ],
-                          "name": "Possession",
-                          "sources": [
-                            {
-                              "errata": {
-                                "alt": "4.0",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "4.0",
-                                "type": "link"
-                              },
-                              "link": {
-                                "alt": "Core Rulebook pg. 635",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "Core Rulebook pg. 635",
-                                "type": "link"
-                              },
-                              "name": "Core Rulebook",
-                              "page": 635,
-                              "type": "source"
-                            }
-                          ],
-                          "text": "Effects with this trait allow a creature to project its mind and spirit into a target. A creature immune to mental effects can't use a possession effect. While possessing a target, a possessor's true body is unconscious (and can't wake up normally), unless the possession effect allows the creature to physically enter the target. Whenever the target takes damage, the possessor takes half that amount of damage as mental damage.  \n  \n A possessor loses the benefits of any of its active spells or abilities that affect its physical body, though it gains the benefits of the target's active spells and abilities that affect their body. A possessor can use any of the target's abilities that are purely physical, and it can't use any of its own abilities except spells and purely mental abilities. The GM decides whether an ability is purely physical or purely mental. A possessor uses the target's attack modifier, AC, Fortitude save, Reflex save, Perception, and physical skills, and its own Will save, mental skills, spell attack roll, and spell DC; benefits of invested items apply where relevant (the possessor's invested items apply when using its own values, and the target's invested items apply when using the target's values). A possessor gains no benefit from casting spells that normally affect only the caster, since it isn't in its own body.  \n  \n The possessor must use its own actions to make the possessed creature act.  \n  \n If a possessor reaches 0 Hit Points through any combination of damage to its true body and mental damage from the possession, it is knocked out as normal and the possession immediately ends. If the target reaches 0 Hit Points first, the possessor can either fall unconscious with the body and continue the possession or end the effect as a free action and return to its body. If the target dies, the possession ends immediately and the possessor is stunned for 1 minute.",
-                          "type": "trait"
-                        }
-                      ],
-                      "type": "stat_block_section"
-                    },
-                    {
-                      "ability_category": "offensive",
-                      "ability_type": "ability",
-                      "action_type": {
-                        "name": "One Action",
-                        "subtype": "action_type",
-                        "type": "stat_block_section"
-                      },
-                      "links": [
-                        {
-                          "alt": "modify memory",
-                          "aonid": 200,
-                          "game-obj": "Spells",
-                          "name": "modify memory",
-                          "type": "link"
-                        }
-                      ],
-                      "name": "Drain Thoughts",
-                      "subtype": "ability",
-                      "text": "As a basic vetalarana, but the vetalarana manipulator can choose to alter, enhance, or erase the memory they view as a 4th-level *modify memory* spell. If the vetalarana gets a critical success on their Athletics check to Drain Thoughts, the target is stupefied 2 instead of stupefied 1.",
-                      "traits": [
-                        {
-                          "edition": "legacy",
-                          "game-id": "dc277f983a39bb74b92ffada679a9c8a",
-                          "game-obj": "Traits",
-                          "name": "Divination",
-                          "sources": [
-                            {
-                              "errata": {
-                                "alt": "4.0",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "4.0",
-                                "type": "link"
-                              },
-                              "link": {
-                                "alt": "Core Rulebook pg. 631",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "Core Rulebook pg. 631",
-                                "type": "link"
-                              },
-                              "name": "Core Rulebook",
-                              "page": 631,
-                              "type": "source"
-                            }
-                          ],
-                          "text": "The divination school of magic typically involves obtaining or transferring information, or predicting events.",
-                          "type": "trait"
-                        },
-                        {
-                          "alternate_link": {
-                            "alternate_type": "remastered",
-                            "aonid": 647,
-                            "game-obj": "Traits",
-                            "type": "alternate_link"
-                          },
-                          "edition": "legacy",
-                          "game-id": "977ad82e0847887b24c5f31a1f8e0c1d",
-                          "game-obj": "Traits",
-                          "links": [
-                            {
-                              "alt": "mindless",
-                              "aonid": 108,
-                              "game-obj": "Traits",
-                              "name": "mindless",
-                              "type": "link"
-                            }
-                          ],
-                          "name": "Mental",
-                          "sources": [
-                            {
-                              "errata": {
-                                "alt": "4.0",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "4.0",
-                                "type": "link"
-                              },
-                              "link": {
-                                "alt": "Core Rulebook pg. 634",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "Core Rulebook pg. 634",
-                                "type": "link"
-                              },
-                              "name": "Core Rulebook",
-                              "page": 634,
-                              "type": "source"
-                            }
-                          ],
-                          "text": "A mental effect can alter the target's mind. It has no effect on an object or a mindless creature.",
-                          "type": "trait"
-                        },
-                        {
-                          "alternate_link": {
-                            "alternate_type": "remastered",
-                            "aonid": 662,
-                            "game-obj": "Traits",
-                            "type": "alternate_link"
-                          },
-                          "edition": "legacy",
-                          "game-id": "0d7ce784f802442aeb7924ae7137e68a",
-                          "game-obj": "Traits",
-                          "links": [
-                            {
-                              "alt": "magical",
-                              "aonid": 103,
-                              "game-obj": "Traits",
-                              "name": "magical",
-                              "type": "link"
-                            }
-                          ],
-                          "name": "Occult",
-                          "sources": [
-                            {
-                              "errata": {
-                                "alt": "4.0",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "4.0",
-                                "type": "link"
-                              },
-                              "link": {
-                                "alt": "Core Rulebook pg. 634",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "Core Rulebook pg. 634",
-                                "type": "link"
-                              },
-                              "name": "Core Rulebook",
-                              "page": 634,
-                              "type": "source"
-                            }
-                          ],
-                          "text": "This magic comes from the occult tradition, calling upon bizarre and ephemeral mysteries. Anything with this trait is magical.",
-                          "type": "trait"
-                        }
-                      ],
-                      "type": "stat_block_section"
-                    },
-                    {
-                      "ability_type": "ability",
-                      "links": [
-                        {
-                          "alt": "tongues",
-                          "aonid": 340,
-                          "game-obj": "Spells",
-                          "name": "tongues",
-                          "type": "link"
-                        }
-                      ],
-                      "name": "Occult Innate Spells",
-                      "subtype": "ability",
-                      "text": "A vetalarana manipulator has *tongues* as a constant occult innate spell.",
-                      "type": "stat_block_section"
-                    },
-                    {
-                      "ability_category": "offensive",
-                      "ability_type": "ability",
-                      "links": [
-                        {
-                          "alt": "paralyzed",
-                          "aonid": 28,
-                          "game-obj": "Conditions",
-                          "name": "paralyzed",
-                          "type": "link"
-                        },
-                        {
-                          "alt": "Spell DC and Spell Attack Bonus",
-                          "aonid": 1020,
-                          "game-obj": "Rules",
-                          "name": "Spell DC and Spell Attack Bonus",
-                          "type": "link"
-                        }
-                      ],
-                      "name": "Paralyzing Claws",
-                      "subtype": "ability",
-                      "text": "Any living creature hit by a vetalarana manipulator's claw Strike must succeed at a Fortitude save or become paralyzed. The target can attempt a new save at the end of each of its turns to end the effect, and the DC cumulatively decreases by 1 on each such save. Use the moderate DC for the creature's level on the Spell DC and Spell Attack Bonus table.",
-                      "traits": [
-                        {
-                          "alternate_link": {
-                            "alternate_type": "remastered",
-                            "aonid": 631,
-                            "game-obj": "Traits",
-                            "type": "alternate_link"
-                          },
-                          "edition": "legacy",
-                          "game-id": "0117a107e4e57339a57d0dabe2194466",
-                          "game-obj": "Traits",
-                          "name": "Incapacitation",
-                          "sources": [
-                            {
-                              "errata": {
-                                "alt": "4.0",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "4.0",
-                                "type": "link"
-                              },
-                              "link": {
-                                "alt": "Core Rulebook pg. 633",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "Core Rulebook pg. 633",
-                                "type": "link"
-                              },
-                              "name": "Core Rulebook",
-                              "page": 633,
-                              "type": "source"
-                            }
-                          ],
-                          "text": "An ability with this trait can take a character completely out of the fight or even kill them, and it\u2019s harder to use on a more powerful character. If a spell has the incapacitation trait, any creature of more than twice the spell\u2019s level treats the result of their check to prevent being incapacitated by the spell as one degree of success better, or the result of any check the spellcaster made to incapacitate them as one degree of success worse. If any other effect has the incapacitation trait, a creature of higher level than the item, creature, or hazard generating the effect gains the same benefits.",
-                          "type": "trait"
-                        },
-                        {
-                          "alternate_link": {
-                            "alternate_type": "remastered",
-                            "aonid": 662,
-                            "game-obj": "Traits",
-                            "type": "alternate_link"
-                          },
-                          "edition": "legacy",
-                          "game-id": "0d7ce784f802442aeb7924ae7137e68a",
-                          "game-obj": "Traits",
-                          "links": [
-                            {
-                              "alt": "magical",
-                              "aonid": 103,
-                              "game-obj": "Traits",
-                              "name": "magical",
-                              "type": "link"
-                            }
-                          ],
-                          "name": "Occult",
-                          "sources": [
-                            {
-                              "errata": {
-                                "alt": "4.0",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "4.0",
-                                "type": "link"
-                              },
-                              "link": {
-                                "alt": "Core Rulebook pg. 634",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "Core Rulebook pg. 634",
-                                "type": "link"
-                              },
-                              "name": "Core Rulebook",
-                              "page": 634,
-                              "type": "source"
-                            }
-                          ],
-                          "text": "This magic comes from the occult tradition, calling upon bizarre and ephemeral mysteries. Anything with this trait is magical.",
-                          "type": "trait"
-                        },
-                        {
-                          "edition": "legacy",
-                          "game-id": "43f6a564e13fcacc75648269d2f58f98",
-                          "game-obj": "Traits",
-                          "name": "Necromancy",
-                          "sources": [
-                            {
-                              "errata": {
-                                "alt": "4.0",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "4.0",
-                                "type": "link"
-                              },
-                              "link": {
-                                "alt": "Core Rulebook pg. 634",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "Core Rulebook pg. 634",
-                                "type": "link"
-                              },
-                              "name": "Core Rulebook",
-                              "page": 634,
-                              "type": "source"
-                            }
-                          ],
-                          "text": "Effects and magic items with this trait are associated with the necromancy school of magic, typically involving forces of life and death.",
-                          "type": "trait"
-                        }
-                      ],
-                      "type": "stat_block_section"
-                    }
-                  ],
                   "change_category": "abilities",
                   "effects": [
                     {
                       "operation": "add_items",
-                      "source": "$.monster_family.subtypes[*].changes[*].abilities",
+                      "source": "$.sections[?(@.name=='Creating a Vetalarana')].sections[?(@.name=='Vetalarana Manipulator Abilities')].abilities",
                       "target": "$.defense.automatic_abilities"
+                    }
+                  ],
+                  "links": [
+                    {
+                      "alt": "mental",
+                      "aonid": 106,
+                      "game-obj": "Traits",
+                      "name": "mental",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "magical",
+                      "aonid": 103,
+                      "game-obj": "Traits",
+                      "name": "magical",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "cold iron",
+                      "aonid": 375,
+                      "game-obj": "Equipment",
+                      "name": "cold iron",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "exploration",
+                      "aonid": 66,
+                      "game-obj": "Traits",
+                      "name": "exploration",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "incapacitation",
+                      "aonid": 93,
+                      "game-obj": "Traits",
+                      "name": "incapacitation",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "mental",
+                      "aonid": 106,
+                      "game-obj": "Traits",
+                      "name": "mental",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "necromancy",
+                      "aonid": 117,
+                      "game-obj": "Traits",
+                      "name": "necromancy",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "occult",
+                      "aonid": 120,
+                      "game-obj": "Traits",
+                      "name": "occult",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "possession",
+                      "aonid": 129,
+                      "game-obj": "Traits",
+                      "name": "possession",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "possession",
+                      "aonid": 225,
+                      "game-obj": "Spells",
+                      "name": "possession",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "divination",
+                      "aonid": 47,
+                      "game-obj": "Traits",
+                      "name": "divination",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "mental",
+                      "aonid": 106,
+                      "game-obj": "Traits",
+                      "name": "mental",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "occult",
+                      "aonid": 120,
+                      "game-obj": "Traits",
+                      "name": "occult",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "modify memory",
+                      "aonid": 200,
+                      "game-obj": "Spells",
+                      "name": "modify memory",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "tongues",
+                      "aonid": 340,
+                      "game-obj": "Spells",
+                      "name": "tongues",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "incapacitation",
+                      "aonid": 93,
+                      "game-obj": "Traits",
+                      "name": "incapacitation",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "occult",
+                      "aonid": 120,
+                      "game-obj": "Traits",
+                      "name": "occult",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "necromancy",
+                      "aonid": 117,
+                      "game-obj": "Traits",
+                      "name": "necromancy",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "paralyzed",
+                      "aonid": 28,
+                      "game-obj": "Conditions",
+                      "name": "paralyzed",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "Spell DC and Spell Attack Bonus",
+                      "aonid": 1020,
+                      "game-obj": "Rules",
+                      "name": "Spell DC and Spell Attack Bonus",
+                      "type": "link"
                     }
                   ],
                   "subtype": "change",
                   "text": "Vetalarana Manipulator Abilities",
                   "type": "stat_block_section"
+                },
+                {
+                  "change_category": "resistances",
+                  "links": [
+                    {
+                      "alt": "mental",
+                      "aonid": 106,
+                      "game-obj": "Traits",
+                      "name": "mental",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "magical",
+                      "aonid": 103,
+                      "game-obj": "Traits",
+                      "name": "magical",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "cold iron",
+                      "aonid": 375,
+                      "game-obj": "Equipment",
+                      "name": "cold iron",
+                      "type": "link"
+                    }
+                  ],
+                  "subtype": "change",
+                  "text": "**Resistances** The vetalarana manipulator resists mental damage and all physical damage (except magical cold iron).",
+                  "type": "stat_block_section"
                 }
               ],
               "name": "Vetalarana Manipulator Abilities",
               "subtype": "monster_family",
-              "text": "Extremely powerful vetalaranas who've tasted the thoughts of hundreds of people or more become empowered by the memories and experiences they've consumed, overcoming their revulsions. They gain greater control over their comatose victims, can manipulate memories, and even paralyze with a touch. These vetalaranas are known as \u201cmanipulators,\u201d although those with psychic powers of their own often prefer the terms \u201cdoyen\u201d or \u201cthoughtseer.\u201d   \n  \nVetalarana manipulators gain additional abilities, as detailed below. A creature below 10th level isn't powerful enough to become a vetalarana manipulator; instead, make such a creature into a regular vetalarana or rebuild the creature so that it's at least 10th level before making it a vetalarana manipulator.",
               "type": "stat_block_section"
             }
           ],
@@ -1706,6 +1320,1585 @@
           {
             "name": "Creating a Vetalarana",
             "sections": [
+              {
+                "abilities": [
+                  {
+                    "ability_category": "special_sense",
+                    "ability_type": "ability",
+                    "links": [
+                      {
+                        "alt": "mindless",
+                        "aonid": 108,
+                        "game-obj": "Traits",
+                        "name": "mindless",
+                        "type": "link"
+                      }
+                    ],
+                    "name": "Thoughtsense",
+                    "range": {
+                      "range": 100,
+                      "subtype": "range",
+                      "text": "within 100 feet",
+                      "type": "stat_block_section",
+                      "unit": "feet"
+                    },
+                    "subtype": "ability",
+                    "text": "The vetalarana senses all non-mindless creatures within 100 feet as a precise sense.",
+                    "traits": [
+                      {
+                        "edition": "legacy",
+                        "game-id": "dc277f983a39bb74b92ffada679a9c8a",
+                        "game-obj": "Traits",
+                        "name": "Divination",
+                        "sources": [
+                          {
+                            "errata": {
+                              "alt": "4.0",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "4.0",
+                              "type": "link"
+                            },
+                            "link": {
+                              "alt": "Core Rulebook pg. 631",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "Core Rulebook pg. 631",
+                              "type": "link"
+                            },
+                            "name": "Core Rulebook",
+                            "page": 631,
+                            "type": "source"
+                          }
+                        ],
+                        "text": "The divination school of magic typically involves obtaining or transferring information, or predicting events.",
+                        "type": "trait"
+                      },
+                      {
+                        "alternate_link": {
+                          "alternate_type": "remastered",
+                          "aonid": 647,
+                          "game-obj": "Traits",
+                          "type": "alternate_link"
+                        },
+                        "edition": "legacy",
+                        "game-id": "977ad82e0847887b24c5f31a1f8e0c1d",
+                        "game-obj": "Traits",
+                        "links": [
+                          {
+                            "alt": "mindless",
+                            "aonid": 108,
+                            "game-obj": "Traits",
+                            "name": "mindless",
+                            "type": "link"
+                          }
+                        ],
+                        "name": "Mental",
+                        "sources": [
+                          {
+                            "errata": {
+                              "alt": "4.0",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "4.0",
+                              "type": "link"
+                            },
+                            "link": {
+                              "alt": "Core Rulebook pg. 634",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "Core Rulebook pg. 634",
+                              "type": "link"
+                            },
+                            "name": "Core Rulebook",
+                            "page": 634,
+                            "type": "source"
+                          }
+                        ],
+                        "text": "A mental effect can alter the target's mind. It has no effect on an object or a mindless creature.",
+                        "type": "trait"
+                      },
+                      {
+                        "alternate_link": {
+                          "alternate_type": "remastered",
+                          "aonid": 662,
+                          "game-obj": "Traits",
+                          "type": "alternate_link"
+                        },
+                        "edition": "legacy",
+                        "game-id": "0d7ce784f802442aeb7924ae7137e68a",
+                        "game-obj": "Traits",
+                        "links": [
+                          {
+                            "alt": "magical",
+                            "aonid": 103,
+                            "game-obj": "Traits",
+                            "name": "magical",
+                            "type": "link"
+                          }
+                        ],
+                        "name": "Occult",
+                        "sources": [
+                          {
+                            "errata": {
+                              "alt": "4.0",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "4.0",
+                              "type": "link"
+                            },
+                            "link": {
+                              "alt": "Core Rulebook pg. 634",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "Core Rulebook pg. 634",
+                              "type": "link"
+                            },
+                            "name": "Core Rulebook",
+                            "page": 634,
+                            "type": "source"
+                          }
+                        ],
+                        "text": "This magic comes from the occult tradition, calling upon bizarre and ephemeral mysteries. Anything with this trait is magical.",
+                        "type": "trait"
+                      }
+                    ],
+                    "type": "stat_block_section"
+                  },
+                  {
+                    "ability_category": "hp_automatic",
+                    "ability_type": "ability",
+                    "name": "Negative Healing",
+                    "subtype": "ability",
+                    "type": "stat_block_section",
+                    "universal_monster_ability": {
+                      "ability_type": "universal_monster_ability",
+                      "aonid": 42,
+                      "edition": "legacy",
+                      "game-id": "26efbc8d7d89662ed2ef5191e0001427",
+                      "game-obj": "MonsterAbilities",
+                      "name": "Negative Healing",
+                      "sources": [
+                        {
+                          "link": {
+                            "alt": "Bestiary 2 pg. 305",
+                            "aonid": 32,
+                            "game-obj": "Sources",
+                            "name": "Bestiary 2 pg. 305",
+                            "type": "link"
+                          },
+                          "name": "Bestiary 2",
+                          "page": 305,
+                          "type": "source"
+                        }
+                      ],
+                      "text": "A creature with negative healing draws health from negative energy rather than positive energy. It is damaged by positive damage and is not healed by positive healing effects. It does not take negative damage, and it is healed by negative effects that heal undead.",
+                      "type": "ability"
+                    }
+                  },
+                  {
+                    "ability_category": "automatic",
+                    "ability_type": "ability",
+                    "name": "Vetalarana Vulnerabilities",
+                    "subtype": "ability",
+                    "text": "All vetalaranas possess the following weaknesses.",
+                    "type": "stat_block_section"
+                  },
+                  {
+                    "ability_category": "hp_automatic",
+                    "ability_type": "ability",
+                    "links": [
+                      {
+                        "alt": "controlled",
+                        "aonid": 6,
+                        "game-obj": "Conditions",
+                        "name": "controlled",
+                        "type": "link"
+                      },
+                      {
+                        "alt": "stupefied",
+                        "aonid": 37,
+                        "game-obj": "Conditions",
+                        "name": "stupefied",
+                        "type": "link"
+                      },
+                      {
+                        "alt": "unconscious",
+                        "aonid": 38,
+                        "game-obj": "Conditions",
+                        "name": "unconscious",
+                        "type": "link"
+                      }
+                    ],
+                    "name": "Mental Rebirth",
+                    "range": {
+                      "range": 1,
+                      "subtype": "range",
+                      "text": "within 1 mile",
+                      "type": "stat_block_section",
+                      "unit": "miles"
+                    },
+                    "subtype": "ability",
+                    "text": "Unlike most other undead, a vetalarana isn't destroyed when they reach 0 HP. Instead, their body is destroyed, crumbling to ash, and their mind is immediately transferred into a creature they rendered comatose through Drain Thoughts. This creature must be within 1 mile; if no such creature is in range, the vetalarana is destroyed. The creature becomes controlled by the vetalarana and loses the stupefied and unconscious conditions. If the creature controlled by a vetalarana in this way is killed, the vetalarana's mind transfers to another creature within 1 mile who they rendered comatose through Drain Thoughts. After 1d6 days of being controlled, the controlled creature dies, and its body transforms into that of the vetalarana who rendered it comatose.",
+                    "traits": [
+                      {
+                        "alternate_link": {
+                          "alternate_type": "remastered",
+                          "aonid": 566,
+                          "game-obj": "Traits",
+                          "type": "alternate_link"
+                        },
+                        "edition": "legacy",
+                        "game-id": "5c4ada7e08838a63cdcd0d80ecc9c0e7",
+                        "game-obj": "Traits",
+                        "links": [
+                          {
+                            "alt": "magical",
+                            "aonid": 103,
+                            "game-obj": "Traits",
+                            "name": "magical",
+                            "type": "link"
+                          }
+                        ],
+                        "name": "Curse",
+                        "sources": [
+                          {
+                            "errata": {
+                              "alt": "4.0",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "4.0",
+                              "type": "link"
+                            },
+                            "link": {
+                              "alt": "Core Rulebook pg. 630",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "Core Rulebook pg. 630",
+                              "type": "link"
+                            },
+                            "name": "Core Rulebook",
+                            "page": 630,
+                            "type": "source"
+                          }
+                        ],
+                        "text": "A curse is an effect that places some long-term affliction on a creature. Curses are always magical and are typically the result of a spell or trap. Effects with this trait can be removed only by effects that specifically target curses.   \n  \nAfflictions with this trait are manifestations of potent ill will. A curse either lasts a specified amount of time or can be removed only by certain actions a character must perform or conditions they must meet. A curse with stages follows the rules for afflictions. (_Gamemastery Guide_ pg. 251)",
+                        "type": "trait"
+                      },
+                      {
+                        "alternate_link": {
+                          "alternate_type": "remastered",
+                          "aonid": 631,
+                          "game-obj": "Traits",
+                          "type": "alternate_link"
+                        },
+                        "edition": "legacy",
+                        "game-id": "0117a107e4e57339a57d0dabe2194466",
+                        "game-obj": "Traits",
+                        "name": "Incapacitation",
+                        "sources": [
+                          {
+                            "errata": {
+                              "alt": "4.0",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "4.0",
+                              "type": "link"
+                            },
+                            "link": {
+                              "alt": "Core Rulebook pg. 633",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "Core Rulebook pg. 633",
+                              "type": "link"
+                            },
+                            "name": "Core Rulebook",
+                            "page": 633,
+                            "type": "source"
+                          }
+                        ],
+                        "text": "An ability with this trait can take a character completely out of the fight or even kill them, and it\u2019s harder to use on a more powerful character. If a spell has the incapacitation trait, any creature of more than twice the spell\u2019s level treats the result of their check to prevent being incapacitated by the spell as one degree of success better, or the result of any check the spellcaster made to incapacitate them as one degree of success worse. If any other effect has the incapacitation trait, a creature of higher level than the item, creature, or hazard generating the effect gains the same benefits.",
+                        "type": "trait"
+                      },
+                      {
+                        "alternate_link": {
+                          "alternate_type": "remastered",
+                          "aonid": 647,
+                          "game-obj": "Traits",
+                          "type": "alternate_link"
+                        },
+                        "edition": "legacy",
+                        "game-id": "977ad82e0847887b24c5f31a1f8e0c1d",
+                        "game-obj": "Traits",
+                        "links": [
+                          {
+                            "alt": "mindless",
+                            "aonid": 108,
+                            "game-obj": "Traits",
+                            "name": "mindless",
+                            "type": "link"
+                          }
+                        ],
+                        "name": "Mental",
+                        "sources": [
+                          {
+                            "errata": {
+                              "alt": "4.0",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "4.0",
+                              "type": "link"
+                            },
+                            "link": {
+                              "alt": "Core Rulebook pg. 634",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "Core Rulebook pg. 634",
+                              "type": "link"
+                            },
+                            "name": "Core Rulebook",
+                            "page": 634,
+                            "type": "source"
+                          }
+                        ],
+                        "text": "A mental effect can alter the target's mind. It has no effect on an object or a mindless creature.",
+                        "type": "trait"
+                      },
+                      {
+                        "edition": "legacy",
+                        "game-id": "43f6a564e13fcacc75648269d2f58f98",
+                        "game-obj": "Traits",
+                        "name": "Necromancy",
+                        "sources": [
+                          {
+                            "errata": {
+                              "alt": "4.0",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "4.0",
+                              "type": "link"
+                            },
+                            "link": {
+                              "alt": "Core Rulebook pg. 634",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "Core Rulebook pg. 634",
+                              "type": "link"
+                            },
+                            "name": "Core Rulebook",
+                            "page": 634,
+                            "type": "source"
+                          }
+                        ],
+                        "text": "Effects and magic items with this trait are associated with the necromancy school of magic, typically involving forces of life and death.",
+                        "type": "trait"
+                      },
+                      {
+                        "alternate_link": {
+                          "alternate_type": "remastered",
+                          "aonid": 662,
+                          "game-obj": "Traits",
+                          "type": "alternate_link"
+                        },
+                        "edition": "legacy",
+                        "game-id": "0d7ce784f802442aeb7924ae7137e68a",
+                        "game-obj": "Traits",
+                        "links": [
+                          {
+                            "alt": "magical",
+                            "aonid": 103,
+                            "game-obj": "Traits",
+                            "name": "magical",
+                            "type": "link"
+                          }
+                        ],
+                        "name": "Occult",
+                        "sources": [
+                          {
+                            "errata": {
+                              "alt": "4.0",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "4.0",
+                              "type": "link"
+                            },
+                            "link": {
+                              "alt": "Core Rulebook pg. 634",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "Core Rulebook pg. 634",
+                              "type": "link"
+                            },
+                            "name": "Core Rulebook",
+                            "page": 634,
+                            "type": "source"
+                          }
+                        ],
+                        "text": "This magic comes from the occult tradition, calling upon bizarre and ephemeral mysteries. Anything with this trait is magical.",
+                        "type": "trait"
+                      }
+                    ],
+                    "type": "stat_block_section"
+                  },
+                  {
+                    "ability_category": "offensive",
+                    "ability_type": "ability",
+                    "name": "Climb Speed",
+                    "subtype": "ability",
+                    "text": "A vetalarana gains a climb Speed equal to their land Speed.",
+                    "type": "stat_block_section"
+                  },
+                  {
+                    "ability_category": "offensive",
+                    "ability_type": "ability",
+                    "links": [
+                      {
+                        "alt": "agile",
+                        "aonid": 170,
+                        "game-obj": "Traits",
+                        "name": "agile",
+                        "type": "link"
+                      },
+                      {
+                        "alt": "Grab",
+                        "aonid": 18,
+                        "game-obj": "MonsterAbilities",
+                        "name": "Grab",
+                        "type": "link"
+                      },
+                      {
+                        "alt": "Strike Damage",
+                        "aonid": 1018,
+                        "game-obj": "Rules",
+                        "name": "Strike Damage",
+                        "type": "link"
+                      }
+                    ],
+                    "name": "Claws",
+                    "subtype": "ability",
+                    "text": "If the base creature had hands, its fingernails thicken and grow to terrible proportions, granting it an unarmed claw Strike that deals slashing damage, has the agile trait, and can Grab. Use the moderate damage for the creature's level on the Strike Damage table.",
+                    "type": "stat_block_section"
+                  },
+                  {
+                    "ability_category": "offensive",
+                    "ability_type": "ability",
+                    "action_type": {
+                      "name": "One Action",
+                      "subtype": "action_type",
+                      "type": "stat_block_section"
+                    },
+                    "effect": "The vetalarana seizes a creature and consumes its memories. This requires an Athletics check against the victim's Fortitude DC if the victim is grabbed and is automatic for any of the other conditions. The victim is stupefied 1, and the vetalarana regains HP equal to 10% of the vetalarana's maximum HP, gaining any excess as temporary Hit Points. Draining Thoughts from a creature that is already stupefied doesn't restore any HP to the vetalarana but increases the victim's stupefied value by 1. Additionally, the vetalarana views one of the victim's memories.",
+                    "links": [
+                      {
+                        "alt": "grabbed",
+                        "aonid": 20,
+                        "game-obj": "Conditions",
+                        "name": "grabbed",
+                        "type": "link"
+                      },
+                      {
+                        "alt": "paralyzed",
+                        "aonid": 28,
+                        "game-obj": "Conditions",
+                        "name": "paralyzed",
+                        "type": "link"
+                      },
+                      {
+                        "alt": "restrained",
+                        "aonid": 33,
+                        "game-obj": "Conditions",
+                        "name": "restrained",
+                        "type": "link"
+                      },
+                      {
+                        "alt": "unconscious",
+                        "aonid": 38,
+                        "game-obj": "Conditions",
+                        "name": "unconscious",
+                        "type": "link"
+                      },
+                      {
+                        "alt": "Athletics",
+                        "aonid": 3,
+                        "game-obj": "Skills",
+                        "name": "Athletics",
+                        "type": "link"
+                      }
+                    ],
+                    "name": "Drain Thoughts",
+                    "requirement": "A grabbed, paralyzed, restrained, unconscious, or willing creature is within the vetalarana's reach",
+                    "subtype": "ability",
+                    "traits": [
+                      {
+                        "edition": "legacy",
+                        "game-id": "dc277f983a39bb74b92ffada679a9c8a",
+                        "game-obj": "Traits",
+                        "name": "Divination",
+                        "sources": [
+                          {
+                            "errata": {
+                              "alt": "4.0",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "4.0",
+                              "type": "link"
+                            },
+                            "link": {
+                              "alt": "Core Rulebook pg. 631",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "Core Rulebook pg. 631",
+                              "type": "link"
+                            },
+                            "name": "Core Rulebook",
+                            "page": 631,
+                            "type": "source"
+                          }
+                        ],
+                        "text": "The divination school of magic typically involves obtaining or transferring information, or predicting events.",
+                        "type": "trait"
+                      },
+                      {
+                        "alternate_link": {
+                          "alternate_type": "remastered",
+                          "aonid": 647,
+                          "game-obj": "Traits",
+                          "type": "alternate_link"
+                        },
+                        "edition": "legacy",
+                        "game-id": "977ad82e0847887b24c5f31a1f8e0c1d",
+                        "game-obj": "Traits",
+                        "links": [
+                          {
+                            "alt": "mindless",
+                            "aonid": 108,
+                            "game-obj": "Traits",
+                            "name": "mindless",
+                            "type": "link"
+                          }
+                        ],
+                        "name": "Mental",
+                        "sources": [
+                          {
+                            "errata": {
+                              "alt": "4.0",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "4.0",
+                              "type": "link"
+                            },
+                            "link": {
+                              "alt": "Core Rulebook pg. 634",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "Core Rulebook pg. 634",
+                              "type": "link"
+                            },
+                            "name": "Core Rulebook",
+                            "page": 634,
+                            "type": "source"
+                          }
+                        ],
+                        "text": "A mental effect can alter the target's mind. It has no effect on an object or a mindless creature.",
+                        "type": "trait"
+                      },
+                      {
+                        "alternate_link": {
+                          "alternate_type": "remastered",
+                          "aonid": 662,
+                          "game-obj": "Traits",
+                          "type": "alternate_link"
+                        },
+                        "edition": "legacy",
+                        "game-id": "0d7ce784f802442aeb7924ae7137e68a",
+                        "game-obj": "Traits",
+                        "links": [
+                          {
+                            "alt": "magical",
+                            "aonid": 103,
+                            "game-obj": "Traits",
+                            "name": "magical",
+                            "type": "link"
+                          }
+                        ],
+                        "name": "Occult",
+                        "sources": [
+                          {
+                            "errata": {
+                              "alt": "4.0",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "4.0",
+                              "type": "link"
+                            },
+                            "link": {
+                              "alt": "Core Rulebook pg. 634",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "Core Rulebook pg. 634",
+                              "type": "link"
+                            },
+                            "name": "Core Rulebook",
+                            "page": 634,
+                            "type": "source"
+                          }
+                        ],
+                        "text": "This magic comes from the occult tradition, calling upon bizarre and ephemeral mysteries. Anything with this trait is magical.",
+                        "type": "trait"
+                      }
+                    ],
+                    "type": "stat_block_section"
+                  }
+                ],
+                "links": [
+                  {
+                    "alt": "human",
+                    "aonid": 90,
+                    "game-obj": "Traits",
+                    "name": "human",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "humanoid",
+                    "aonid": 91,
+                    "game-obj": "Traits",
+                    "name": "humanoid",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "divination",
+                    "aonid": 47,
+                    "game-obj": "Traits",
+                    "name": "divination",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "mental",
+                    "aonid": 106,
+                    "game-obj": "Traits",
+                    "name": "mental",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "occult",
+                    "aonid": 120,
+                    "game-obj": "Traits",
+                    "name": "occult",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "mindless",
+                    "aonid": 108,
+                    "game-obj": "Traits",
+                    "name": "mindless",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "death",
+                    "aonid": 40,
+                    "game-obj": "Traits",
+                    "name": "death",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "disease",
+                    "aonid": 46,
+                    "game-obj": "Traits",
+                    "name": "disease",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "poison",
+                    "aonid": 126,
+                    "game-obj": "Traits",
+                    "name": "poison",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "sleep",
+                    "aonid": 145,
+                    "game-obj": "Traits",
+                    "name": "sleep",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "curse",
+                    "aonid": 38,
+                    "game-obj": "Traits",
+                    "name": "curse",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "incapacitation",
+                    "aonid": 93,
+                    "game-obj": "Traits",
+                    "name": "incapacitation",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "mental",
+                    "aonid": 106,
+                    "game-obj": "Traits",
+                    "name": "mental",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "necromancy",
+                    "aonid": 117,
+                    "game-obj": "Traits",
+                    "name": "necromancy",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "occult",
+                    "aonid": 120,
+                    "game-obj": "Traits",
+                    "name": "occult",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "controlled",
+                    "aonid": 6,
+                    "game-obj": "Conditions",
+                    "name": "controlled",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "stupefied",
+                    "aonid": 37,
+                    "game-obj": "Conditions",
+                    "name": "stupefied",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "unconscious",
+                    "aonid": 38,
+                    "game-obj": "Conditions",
+                    "name": "unconscious",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "agile",
+                    "aonid": 170,
+                    "game-obj": "Traits",
+                    "name": "agile",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "Grab",
+                    "aonid": 18,
+                    "game-obj": "MonsterAbilities",
+                    "name": "Grab",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "Strike Damage",
+                    "aonid": 1018,
+                    "game-obj": "Rules",
+                    "name": "Strike Damage",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "divination",
+                    "aonid": 47,
+                    "game-obj": "Traits",
+                    "name": "divination",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "mental",
+                    "aonid": 106,
+                    "game-obj": "Traits",
+                    "name": "mental",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "occult",
+                    "aonid": 120,
+                    "game-obj": "Traits",
+                    "name": "occult",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "grabbed",
+                    "aonid": 20,
+                    "game-obj": "Conditions",
+                    "name": "grabbed",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "paralyzed",
+                    "aonid": 28,
+                    "game-obj": "Conditions",
+                    "name": "paralyzed",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "restrained",
+                    "aonid": 33,
+                    "game-obj": "Conditions",
+                    "name": "restrained",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "unconscious",
+                    "aonid": 38,
+                    "game-obj": "Conditions",
+                    "name": "unconscious",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "Athletics",
+                    "aonid": 3,
+                    "game-obj": "Skills",
+                    "name": "Athletics",
+                    "type": "link"
+                  }
+                ],
+                "name": "Basic Vetalarana Abilities",
+                "sources": [
+                  {
+                    "link": {
+                      "alt": "Book of the Dead pg. 160",
+                      "aonid": 118,
+                      "game-obj": "Sources",
+                      "name": "Book of the Dead pg. 160",
+                      "type": "link"
+                    },
+                    "name": "Book of the Dead",
+                    "page": 160,
+                    "type": "source"
+                  }
+                ],
+                "text": "All vetalaranas gain the following abilities. If the base creature has any abilities that specifically come from being a living creature, it loses them. It also loses any traits that represented its life as a living creature, such as human and humanoid. You might also need to adjust abilities that conflict with the vetalarana's theme.   \n  \n**Thoughtsense** (divination, mental, occult) The vetalarana senses all non-mindless creatures within 100 feet as a precise sense.  \n  \n**Negative Healing**  \n  \n**Immunities** death effects, disease, paralyzed, poison, sleep  \n  \n**Vetalarana Vulnerabilities** All vetalaranas possess the following weaknesses. **Mental Rebirth** (curse, incapacitation, mental, necromancy, occult) Unlike most other undead, a vetalarana isn't destroyed when they reach 0 HP. Instead, their body is destroyed, crumbling to ash, and their mind is immediately transferred into a creature they rendered comatose through Drain Thoughts. This creature must be within 1 mile; if no such creature is in range, the vetalarana is destroyed. The creature becomes controlled by the vetalarana and loses the stupefied and unconscious conditions. If the creature controlled by a vetalarana in this way is killed, the vetalarana's mind transfers to another creature within 1 mile who they rendered comatose through Drain Thoughts.  \n After 1d6 days of being controlled, the controlled creature dies, and its body transforms into that of the vetalarana who rendered it comatose.  \n  \n**Climb Speed** A vetalarana gains a climb Speed equal to their land Speed.  \n  \n**Claws** If the base creature had hands, its fingernails thicken and grow to terrible proportions, granting it an unarmed claw Strike that deals slashing damage, has the agile trait, and can Grab. Use the moderate damage for the creature's level on the Strike Damage table.  \n  \n**Drain Thoughts** [#] (divination, mental, occult) **Requirements** A grabbed, paralyzed, restrained, unconscious, or willing creature is within the vetalarana's reach; **Effect** The vetalarana seizes a creature and consumes its memories. This requires an Athletics check against the victim's Fortitude DC if the victim is grabbed and is automatic for any of the other conditions. The victim is stupefied 1, and the vetalarana regains HP equal to 10% of the vetalarana's maximum HP, gaining any excess as temporary Hit Points. Draining Thoughts from a creature that is already stupefied doesn't restore any HP to the vetalarana but increases the victim's stupefied value by 1. Additionally, the vetalarana views one of the victim's memories.  \n A victim's stupefied condition value decreases by 1 every week.  \n A victim that becomes stupefied 5 in this way is rendered comatose, becoming permanently unconscious. As long as the vetalarana lives, a comatose victim can't regain consciousness, and its stupefied condition doesn't decrease.",
+                "type": "section"
+              },
+              {
+                "abilities": [
+                  {
+                    "ability_category": "offensive",
+                    "ability_type": "ability",
+                    "effect": "The vetalarana manipulator spends 10 minutes to take psychic control of the creatures they've rendered comatose with Drain Thoughts. This has the effects of the *possession* spell, but lasts for up to 6 hours, has a range of 1 mile, and the vetalarana can control a number of comatose victims at a time equal to half the vetalarana's level. A comatose victim can't resist this possession and automatically gets a critical failure on its saving throw against Control Comatose.",
+                    "frequency": "once per day",
+                    "links": [
+                      {
+                        "alt": "possession",
+                        "aonid": 225,
+                        "game-obj": "Spells",
+                        "name": "possession",
+                        "type": "link"
+                      }
+                    ],
+                    "name": "Control Comatose",
+                    "range": {
+                      "range": 1,
+                      "subtype": "range",
+                      "text": "range of 1 mile",
+                      "type": "stat_block_section",
+                      "unit": "miles"
+                    },
+                    "subtype": "ability",
+                    "traits": [
+                      {
+                        "alternate_link": {
+                          "alternate_type": "remastered",
+                          "aonid": 595,
+                          "game-obj": "Traits",
+                          "type": "alternate_link"
+                        },
+                        "edition": "legacy",
+                        "game-id": "a8991a7a8b2382fa5b4778f985c74991",
+                        "game-obj": "Traits",
+                        "name": "Exploration",
+                        "sources": [
+                          {
+                            "errata": {
+                              "alt": "4.0",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "4.0",
+                              "type": "link"
+                            },
+                            "link": {
+                              "alt": "Core Rulebook pg. 631",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "Core Rulebook pg. 631",
+                              "type": "link"
+                            },
+                            "name": "Core Rulebook",
+                            "page": 631,
+                            "type": "source"
+                          }
+                        ],
+                        "text": "An activity with this trait takes more than a turn to use, and can usually be used only during exploration mode.",
+                        "type": "trait"
+                      },
+                      {
+                        "alternate_link": {
+                          "alternate_type": "remastered",
+                          "aonid": 631,
+                          "game-obj": "Traits",
+                          "type": "alternate_link"
+                        },
+                        "edition": "legacy",
+                        "game-id": "0117a107e4e57339a57d0dabe2194466",
+                        "game-obj": "Traits",
+                        "name": "Incapacitation",
+                        "sources": [
+                          {
+                            "errata": {
+                              "alt": "4.0",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "4.0",
+                              "type": "link"
+                            },
+                            "link": {
+                              "alt": "Core Rulebook pg. 633",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "Core Rulebook pg. 633",
+                              "type": "link"
+                            },
+                            "name": "Core Rulebook",
+                            "page": 633,
+                            "type": "source"
+                          }
+                        ],
+                        "text": "An ability with this trait can take a character completely out of the fight or even kill them, and it\u2019s harder to use on a more powerful character. If a spell has the incapacitation trait, any creature of more than twice the spell\u2019s level treats the result of their check to prevent being incapacitated by the spell as one degree of success better, or the result of any check the spellcaster made to incapacitate them as one degree of success worse. If any other effect has the incapacitation trait, a creature of higher level than the item, creature, or hazard generating the effect gains the same benefits.",
+                        "type": "trait"
+                      },
+                      {
+                        "alternate_link": {
+                          "alternate_type": "remastered",
+                          "aonid": 647,
+                          "game-obj": "Traits",
+                          "type": "alternate_link"
+                        },
+                        "edition": "legacy",
+                        "game-id": "977ad82e0847887b24c5f31a1f8e0c1d",
+                        "game-obj": "Traits",
+                        "links": [
+                          {
+                            "alt": "mindless",
+                            "aonid": 108,
+                            "game-obj": "Traits",
+                            "name": "mindless",
+                            "type": "link"
+                          }
+                        ],
+                        "name": "Mental",
+                        "sources": [
+                          {
+                            "errata": {
+                              "alt": "4.0",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "4.0",
+                              "type": "link"
+                            },
+                            "link": {
+                              "alt": "Core Rulebook pg. 634",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "Core Rulebook pg. 634",
+                              "type": "link"
+                            },
+                            "name": "Core Rulebook",
+                            "page": 634,
+                            "type": "source"
+                          }
+                        ],
+                        "text": "A mental effect can alter the target's mind. It has no effect on an object or a mindless creature.",
+                        "type": "trait"
+                      },
+                      {
+                        "edition": "legacy",
+                        "game-id": "43f6a564e13fcacc75648269d2f58f98",
+                        "game-obj": "Traits",
+                        "name": "Necromancy",
+                        "sources": [
+                          {
+                            "errata": {
+                              "alt": "4.0",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "4.0",
+                              "type": "link"
+                            },
+                            "link": {
+                              "alt": "Core Rulebook pg. 634",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "Core Rulebook pg. 634",
+                              "type": "link"
+                            },
+                            "name": "Core Rulebook",
+                            "page": 634,
+                            "type": "source"
+                          }
+                        ],
+                        "text": "Effects and magic items with this trait are associated with the necromancy school of magic, typically involving forces of life and death.",
+                        "type": "trait"
+                      },
+                      {
+                        "alternate_link": {
+                          "alternate_type": "remastered",
+                          "aonid": 662,
+                          "game-obj": "Traits",
+                          "type": "alternate_link"
+                        },
+                        "edition": "legacy",
+                        "game-id": "0d7ce784f802442aeb7924ae7137e68a",
+                        "game-obj": "Traits",
+                        "links": [
+                          {
+                            "alt": "magical",
+                            "aonid": 103,
+                            "game-obj": "Traits",
+                            "name": "magical",
+                            "type": "link"
+                          }
+                        ],
+                        "name": "Occult",
+                        "sources": [
+                          {
+                            "errata": {
+                              "alt": "4.0",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "4.0",
+                              "type": "link"
+                            },
+                            "link": {
+                              "alt": "Core Rulebook pg. 634",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "Core Rulebook pg. 634",
+                              "type": "link"
+                            },
+                            "name": "Core Rulebook",
+                            "page": 634,
+                            "type": "source"
+                          }
+                        ],
+                        "text": "This magic comes from the occult tradition, calling upon bizarre and ephemeral mysteries. Anything with this trait is magical.",
+                        "type": "trait"
+                      },
+                      {
+                        "alternate_link": {
+                          "alternate_type": "remastered",
+                          "aonid": 671,
+                          "game-obj": "Traits",
+                          "type": "alternate_link"
+                        },
+                        "edition": "legacy",
+                        "game-id": "51ae74c3d3a3b3357411554d2f25ba16",
+                        "game-obj": "Traits",
+                        "links": [
+                          {
+                            "alt": "mental",
+                            "aonid": 106,
+                            "game-obj": "Traits",
+                            "name": "mental",
+                            "type": "link"
+                          },
+                          {
+                            "alt": "unconscious",
+                            "aonid": 38,
+                            "game-obj": "Conditions",
+                            "name": "unconscious",
+                            "type": "link"
+                          },
+                          {
+                            "alt": "invested",
+                            "aonid": 98,
+                            "game-obj": "Traits",
+                            "name": "invested",
+                            "type": "link"
+                          }
+                        ],
+                        "name": "Possession",
+                        "sources": [
+                          {
+                            "errata": {
+                              "alt": "4.0",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "4.0",
+                              "type": "link"
+                            },
+                            "link": {
+                              "alt": "Core Rulebook pg. 635",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "Core Rulebook pg. 635",
+                              "type": "link"
+                            },
+                            "name": "Core Rulebook",
+                            "page": 635,
+                            "type": "source"
+                          }
+                        ],
+                        "text": "Effects with this trait allow a creature to project its mind and spirit into a target. A creature immune to mental effects can't use a possession effect. While possessing a target, a possessor's true body is unconscious (and can't wake up normally), unless the possession effect allows the creature to physically enter the target. Whenever the target takes damage, the possessor takes half that amount of damage as mental damage.  \n  \n A possessor loses the benefits of any of its active spells or abilities that affect its physical body, though it gains the benefits of the target's active spells and abilities that affect their body. A possessor can use any of the target's abilities that are purely physical, and it can't use any of its own abilities except spells and purely mental abilities. The GM decides whether an ability is purely physical or purely mental. A possessor uses the target's attack modifier, AC, Fortitude save, Reflex save, Perception, and physical skills, and its own Will save, mental skills, spell attack roll, and spell DC; benefits of invested items apply where relevant (the possessor's invested items apply when using its own values, and the target's invested items apply when using the target's values). A possessor gains no benefit from casting spells that normally affect only the caster, since it isn't in its own body.  \n  \n The possessor must use its own actions to make the possessed creature act.  \n  \n If a possessor reaches 0 Hit Points through any combination of damage to its true body and mental damage from the possession, it is knocked out as normal and the possession immediately ends. If the target reaches 0 Hit Points first, the possessor can either fall unconscious with the body and continue the possession or end the effect as a free action and return to its body. If the target dies, the possession ends immediately and the possessor is stunned for 1 minute.",
+                        "type": "trait"
+                      }
+                    ],
+                    "type": "stat_block_section"
+                  },
+                  {
+                    "ability_category": "offensive",
+                    "ability_type": "ability",
+                    "action_type": {
+                      "name": "One Action",
+                      "subtype": "action_type",
+                      "type": "stat_block_section"
+                    },
+                    "links": [
+                      {
+                        "alt": "modify memory",
+                        "aonid": 200,
+                        "game-obj": "Spells",
+                        "name": "modify memory",
+                        "type": "link"
+                      }
+                    ],
+                    "name": "Drain Thoughts",
+                    "subtype": "ability",
+                    "text": "As a basic vetalarana, but the vetalarana manipulator can choose to alter, enhance, or erase the memory they view as a 4th-level *modify memory* spell. If the vetalarana gets a critical success on their Athletics check to Drain Thoughts, the target is stupefied 2 instead of stupefied 1.",
+                    "traits": [
+                      {
+                        "edition": "legacy",
+                        "game-id": "dc277f983a39bb74b92ffada679a9c8a",
+                        "game-obj": "Traits",
+                        "name": "Divination",
+                        "sources": [
+                          {
+                            "errata": {
+                              "alt": "4.0",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "4.0",
+                              "type": "link"
+                            },
+                            "link": {
+                              "alt": "Core Rulebook pg. 631",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "Core Rulebook pg. 631",
+                              "type": "link"
+                            },
+                            "name": "Core Rulebook",
+                            "page": 631,
+                            "type": "source"
+                          }
+                        ],
+                        "text": "The divination school of magic typically involves obtaining or transferring information, or predicting events.",
+                        "type": "trait"
+                      },
+                      {
+                        "alternate_link": {
+                          "alternate_type": "remastered",
+                          "aonid": 647,
+                          "game-obj": "Traits",
+                          "type": "alternate_link"
+                        },
+                        "edition": "legacy",
+                        "game-id": "977ad82e0847887b24c5f31a1f8e0c1d",
+                        "game-obj": "Traits",
+                        "links": [
+                          {
+                            "alt": "mindless",
+                            "aonid": 108,
+                            "game-obj": "Traits",
+                            "name": "mindless",
+                            "type": "link"
+                          }
+                        ],
+                        "name": "Mental",
+                        "sources": [
+                          {
+                            "errata": {
+                              "alt": "4.0",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "4.0",
+                              "type": "link"
+                            },
+                            "link": {
+                              "alt": "Core Rulebook pg. 634",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "Core Rulebook pg. 634",
+                              "type": "link"
+                            },
+                            "name": "Core Rulebook",
+                            "page": 634,
+                            "type": "source"
+                          }
+                        ],
+                        "text": "A mental effect can alter the target's mind. It has no effect on an object or a mindless creature.",
+                        "type": "trait"
+                      },
+                      {
+                        "alternate_link": {
+                          "alternate_type": "remastered",
+                          "aonid": 662,
+                          "game-obj": "Traits",
+                          "type": "alternate_link"
+                        },
+                        "edition": "legacy",
+                        "game-id": "0d7ce784f802442aeb7924ae7137e68a",
+                        "game-obj": "Traits",
+                        "links": [
+                          {
+                            "alt": "magical",
+                            "aonid": 103,
+                            "game-obj": "Traits",
+                            "name": "magical",
+                            "type": "link"
+                          }
+                        ],
+                        "name": "Occult",
+                        "sources": [
+                          {
+                            "errata": {
+                              "alt": "4.0",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "4.0",
+                              "type": "link"
+                            },
+                            "link": {
+                              "alt": "Core Rulebook pg. 634",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "Core Rulebook pg. 634",
+                              "type": "link"
+                            },
+                            "name": "Core Rulebook",
+                            "page": 634,
+                            "type": "source"
+                          }
+                        ],
+                        "text": "This magic comes from the occult tradition, calling upon bizarre and ephemeral mysteries. Anything with this trait is magical.",
+                        "type": "trait"
+                      }
+                    ],
+                    "type": "stat_block_section"
+                  },
+                  {
+                    "ability_type": "ability",
+                    "links": [
+                      {
+                        "alt": "tongues",
+                        "aonid": 340,
+                        "game-obj": "Spells",
+                        "name": "tongues",
+                        "type": "link"
+                      }
+                    ],
+                    "name": "Occult Innate Spells",
+                    "subtype": "ability",
+                    "text": "A vetalarana manipulator has *tongues* as a constant occult innate spell.",
+                    "type": "stat_block_section"
+                  },
+                  {
+                    "ability_category": "offensive",
+                    "ability_type": "ability",
+                    "links": [
+                      {
+                        "alt": "paralyzed",
+                        "aonid": 28,
+                        "game-obj": "Conditions",
+                        "name": "paralyzed",
+                        "type": "link"
+                      },
+                      {
+                        "alt": "Spell DC and Spell Attack Bonus",
+                        "aonid": 1020,
+                        "game-obj": "Rules",
+                        "name": "Spell DC and Spell Attack Bonus",
+                        "type": "link"
+                      }
+                    ],
+                    "name": "Paralyzing Claws",
+                    "subtype": "ability",
+                    "text": "Any living creature hit by a vetalarana manipulator's claw Strike must succeed at a Fortitude save or become paralyzed. The target can attempt a new save at the end of each of its turns to end the effect, and the DC cumulatively decreases by 1 on each such save. Use the moderate DC for the creature's level on the Spell DC and Spell Attack Bonus table.",
+                    "traits": [
+                      {
+                        "alternate_link": {
+                          "alternate_type": "remastered",
+                          "aonid": 631,
+                          "game-obj": "Traits",
+                          "type": "alternate_link"
+                        },
+                        "edition": "legacy",
+                        "game-id": "0117a107e4e57339a57d0dabe2194466",
+                        "game-obj": "Traits",
+                        "name": "Incapacitation",
+                        "sources": [
+                          {
+                            "errata": {
+                              "alt": "4.0",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "4.0",
+                              "type": "link"
+                            },
+                            "link": {
+                              "alt": "Core Rulebook pg. 633",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "Core Rulebook pg. 633",
+                              "type": "link"
+                            },
+                            "name": "Core Rulebook",
+                            "page": 633,
+                            "type": "source"
+                          }
+                        ],
+                        "text": "An ability with this trait can take a character completely out of the fight or even kill them, and it\u2019s harder to use on a more powerful character. If a spell has the incapacitation trait, any creature of more than twice the spell\u2019s level treats the result of their check to prevent being incapacitated by the spell as one degree of success better, or the result of any check the spellcaster made to incapacitate them as one degree of success worse. If any other effect has the incapacitation trait, a creature of higher level than the item, creature, or hazard generating the effect gains the same benefits.",
+                        "type": "trait"
+                      },
+                      {
+                        "alternate_link": {
+                          "alternate_type": "remastered",
+                          "aonid": 662,
+                          "game-obj": "Traits",
+                          "type": "alternate_link"
+                        },
+                        "edition": "legacy",
+                        "game-id": "0d7ce784f802442aeb7924ae7137e68a",
+                        "game-obj": "Traits",
+                        "links": [
+                          {
+                            "alt": "magical",
+                            "aonid": 103,
+                            "game-obj": "Traits",
+                            "name": "magical",
+                            "type": "link"
+                          }
+                        ],
+                        "name": "Occult",
+                        "sources": [
+                          {
+                            "errata": {
+                              "alt": "4.0",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "4.0",
+                              "type": "link"
+                            },
+                            "link": {
+                              "alt": "Core Rulebook pg. 634",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "Core Rulebook pg. 634",
+                              "type": "link"
+                            },
+                            "name": "Core Rulebook",
+                            "page": 634,
+                            "type": "source"
+                          }
+                        ],
+                        "text": "This magic comes from the occult tradition, calling upon bizarre and ephemeral mysteries. Anything with this trait is magical.",
+                        "type": "trait"
+                      },
+                      {
+                        "edition": "legacy",
+                        "game-id": "43f6a564e13fcacc75648269d2f58f98",
+                        "game-obj": "Traits",
+                        "name": "Necromancy",
+                        "sources": [
+                          {
+                            "errata": {
+                              "alt": "4.0",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "4.0",
+                              "type": "link"
+                            },
+                            "link": {
+                              "alt": "Core Rulebook pg. 634",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "Core Rulebook pg. 634",
+                              "type": "link"
+                            },
+                            "name": "Core Rulebook",
+                            "page": 634,
+                            "type": "source"
+                          }
+                        ],
+                        "text": "Effects and magic items with this trait are associated with the necromancy school of magic, typically involving forces of life and death.",
+                        "type": "trait"
+                      }
+                    ],
+                    "type": "stat_block_section"
+                  }
+                ],
+                "links": [
+                  {
+                    "alt": "mental",
+                    "aonid": 106,
+                    "game-obj": "Traits",
+                    "name": "mental",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "magical",
+                    "aonid": 103,
+                    "game-obj": "Traits",
+                    "name": "magical",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "cold iron",
+                    "aonid": 375,
+                    "game-obj": "Equipment",
+                    "name": "cold iron",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "exploration",
+                    "aonid": 66,
+                    "game-obj": "Traits",
+                    "name": "exploration",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "incapacitation",
+                    "aonid": 93,
+                    "game-obj": "Traits",
+                    "name": "incapacitation",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "mental",
+                    "aonid": 106,
+                    "game-obj": "Traits",
+                    "name": "mental",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "necromancy",
+                    "aonid": 117,
+                    "game-obj": "Traits",
+                    "name": "necromancy",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "occult",
+                    "aonid": 120,
+                    "game-obj": "Traits",
+                    "name": "occult",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "possession",
+                    "aonid": 129,
+                    "game-obj": "Traits",
+                    "name": "possession",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "possession",
+                    "aonid": 225,
+                    "game-obj": "Spells",
+                    "name": "possession",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "divination",
+                    "aonid": 47,
+                    "game-obj": "Traits",
+                    "name": "divination",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "mental",
+                    "aonid": 106,
+                    "game-obj": "Traits",
+                    "name": "mental",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "occult",
+                    "aonid": 120,
+                    "game-obj": "Traits",
+                    "name": "occult",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "modify memory",
+                    "aonid": 200,
+                    "game-obj": "Spells",
+                    "name": "modify memory",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "tongues",
+                    "aonid": 340,
+                    "game-obj": "Spells",
+                    "name": "tongues",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "incapacitation",
+                    "aonid": 93,
+                    "game-obj": "Traits",
+                    "name": "incapacitation",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "occult",
+                    "aonid": 120,
+                    "game-obj": "Traits",
+                    "name": "occult",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "necromancy",
+                    "aonid": 117,
+                    "game-obj": "Traits",
+                    "name": "necromancy",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "paralyzed",
+                    "aonid": 28,
+                    "game-obj": "Conditions",
+                    "name": "paralyzed",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "Spell DC and Spell Attack Bonus",
+                    "aonid": 1020,
+                    "game-obj": "Rules",
+                    "name": "Spell DC and Spell Attack Bonus",
+                    "type": "link"
+                  }
+                ],
+                "name": "Vetalarana Manipulator Abilities",
+                "sources": [
+                  {
+                    "link": {
+                      "alt": "Book of the Dead pg. 160",
+                      "aonid": 118,
+                      "game-obj": "Sources",
+                      "name": "Book of the Dead pg. 160",
+                      "type": "link"
+                    },
+                    "name": "Book of the Dead",
+                    "page": 160,
+                    "type": "source"
+                  }
+                ],
+                "text": "Extremely powerful vetalaranas who've tasted the thoughts of hundreds of people or more become empowered by the memories and experiences they've consumed, overcoming their revulsions. They gain greater control over their comatose victims, can manipulate memories, and even paralyze with a touch. These vetalaranas are known as \u201cmanipulators,\u201d although those with psychic powers of their own often prefer the terms \u201cdoyen\u201d or \u201cthoughtseer.\u201d   \n  \nVetalarana manipulators gain additional abilities, as detailed below. A creature below 10th level isn't powerful enough to become a vetalarana manipulator; instead, make such a creature into a regular vetalarana or rebuild the creature so that it's at least 10th level before making it a vetalarana manipulator.  \n  \n**Resistances** The vetalarana manipulator resists mental damage and all physical damage (except magical cold iron).  \n  \n**Control Comatose** (exploration, incapacitation, mental, necromancy, occult, possession) **Frequency** once per day; **Effect** The vetalarana manipulator spends 10 minutes to take psychic control of the creatures they've rendered comatose with Drain Thoughts. This has the effects of the *possession* spell, but lasts for up to 6 hours, has a range of 1 mile, and the vetalarana can control a number of comatose victims at a time equal to half the vetalarana's level. A comatose victim can't resist this possession and automatically gets a critical failure on its saving throw against Control Comatose.  \n As long as a comatose victim is controlled by a vetalarana manipulator in this way, the victim's stupefied and unconscious conditions are temporarily suppressed.  \n  \n**Drain Thoughts** [#] (divination, mental, occult) As a basic vetalarana, but the vetalarana manipulator can choose to alter, enhance, or erase the memory they view as a 4th-level *modify memory* spell. If the vetalarana gets a critical success on their Athletics check to Drain Thoughts, the target is stupefied 2 instead of stupefied 1.  \n  \n**Occult Innate Spells** A vetalarana manipulator has *tongues* as a constant occult innate spell.  \n  \n**Paralyzing Claws** (incapacitation, occult, necromancy) Any living creature hit by a vetalarana manipulator's claw Strike must succeed at a Fortitude save or become paralyzed. The target can attempt a new save at the end of each of its turns to end the effect, and the DC cumulatively decreases by 1 on each such save. Use the moderate DC for the creature's level on the Spell DC and Spell Attack Bonus table.",
+                "type": "section"
+              },
               {
                 "name": "Mistaken Identity",
                 "sources": [

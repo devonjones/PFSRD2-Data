@@ -68,6 +68,12 @@
         "edition": "legacy",
         "game-id": "5588dcdf1ec8b80202701595589186ba",
         "game-obj": "MonsterFamilies",
+        "image": {
+          "game-obj": "MonsterFamilies",
+          "image": "WormThatWalks.png",
+          "name": "Worm That Walks",
+          "type": "image"
+        },
         "link": {
           "alt": "Worm That Walks",
           "aonid": 161,
@@ -76,6 +82,36 @@
           "type": "link"
         },
         "monster_family": {
+          "adjustments": [
+            {
+              "fast_healing,_resistance,_and_weakness": "5",
+              "hp_decrease": "-20",
+              "starting_level": "4 or less",
+              "subtype": "adjustment",
+              "type": "stat_block_section"
+            },
+            {
+              "fast_healing,_resistance,_and_weakness": "7",
+              "hp_decrease": "-30",
+              "starting_level": "5-7",
+              "subtype": "adjustment",
+              "type": "stat_block_section"
+            },
+            {
+              "fast_healing,_resistance,_and_weakness": "10",
+              "hp_decrease": "-40",
+              "starting_level": "8-14",
+              "subtype": "adjustment",
+              "type": "stat_block_section"
+            },
+            {
+              "fast_healing,_resistance,_and_weakness": "15",
+              "hp_decrease": "-60",
+              "starting_level": "15 or higher",
+              "subtype": "adjustment",
+              "type": "stat_block_section"
+            }
+          ],
           "changes": [
             {
               "change_category": "traits",
@@ -86,9 +122,117 @@
                   "target": "$.creature_type.creature_types"
                 },
                 {
+                  "item": {
+                    "alternate_link": {
+                      "alternate_type": "legacy",
+                      "aonid": 1,
+                      "game-obj": "Traits",
+                      "type": "alternate_link"
+                    },
+                    "edition": "remastered",
+                    "game-id": "00eec53f8ff824a5080c3d092eecd593",
+                    "game-obj": "Traits",
+                    "name": "Aberration",
+                    "sources": [
+                      {
+                        "errata": {
+                          "alt": "2.0",
+                          "aonid": 216,
+                          "game-obj": "Sources",
+                          "name": "2.0",
+                          "type": "link"
+                        },
+                        "link": {
+                          "alt": "Player Core pg. 452",
+                          "aonid": 216,
+                          "game-obj": "Sources",
+                          "name": "Player Core pg. 452",
+                          "type": "link"
+                        },
+                        "name": "Player Core",
+                        "page": 452,
+                        "type": "source"
+                      }
+                    ],
+                    "text": "Aberrations are creatures from beyond the planes or corruptions of the natural order.",
+                    "type": "trait"
+                  },
+                  "operation": "add_item",
+                  "target": "$.creature_type.traits"
+                },
+                {
                   "name": "Swarm",
                   "operation": "add_item",
                   "target": "$.creature_type.creature_types"
+                },
+                {
+                  "item": {
+                    "alternate_link": {
+                      "alternate_type": "legacy",
+                      "aonid": 239,
+                      "game-obj": "Traits",
+                      "type": "alternate_link"
+                    },
+                    "edition": "remastered",
+                    "game-id": "828b2a9a3889cf3809b0e69b5a91c24a",
+                    "game-obj": "Traits",
+                    "links": [
+                      {
+                        "alt": "splash",
+                        "aonid": 150,
+                        "game-obj": "Traits",
+                        "name": "splash",
+                        "type": "link"
+                      },
+                      {
+                        "alt": "grappled",
+                        "aonid": 20,
+                        "game-obj": "Conditions",
+                        "name": "grappled",
+                        "type": "link"
+                      },
+                      {
+                        "alt": "prone",
+                        "aonid": 31,
+                        "game-obj": "Conditions",
+                        "name": "prone",
+                        "type": "link"
+                      },
+                      {
+                        "alt": "restrained",
+                        "aonid": 33,
+                        "game-obj": "Conditions",
+                        "name": "restrained",
+                        "type": "link"
+                      }
+                    ],
+                    "name": "Swarm",
+                    "sources": [
+                      {
+                        "errata": {
+                          "alt": "2.0",
+                          "aonid": 218,
+                          "game-obj": "Sources",
+                          "name": "2.0",
+                          "type": "link"
+                        },
+                        "link": {
+                          "alt": "GM Core pg. 334",
+                          "aonid": 218,
+                          "game-obj": "Sources",
+                          "name": "GM Core pg. 334",
+                          "type": "link"
+                        },
+                        "name": "GM Core",
+                        "page": 334,
+                        "type": "source"
+                      }
+                    ],
+                    "text": "A swarm is a mass or cloud of creatures that functions as one monster. Its size entry gives the size of the entire mass, though for most swarms, the individual creatures that make up that mass are Tiny. A swarm can occupy the same space as other creatures and must do so in order to use its damaging action. A swarm typically has weakness to effects that deal damage over an area (like area spells and splash weapons). Swarms are immune to the grappled, prone, and restrained conditions.",
+                    "type": "trait"
+                  },
+                  "operation": "add_item",
+                  "target": "$.creature_type.traits"
                 }
               ],
               "subtype": "change",
@@ -106,6 +250,11 @@
                 {
                   "operation": "adjustment",
                   "target": "$.offense.offensive_actions[*].attack.bonus.bonuses",
+                  "value": 1
+                },
+                {
+                  "operation": "adjustment",
+                  "target": "$.offense.offensive_actions[*].spells.spell_attack",
                   "value": 1
                 },
                 {
@@ -155,6 +304,32 @@
             },
             {
               "change_category": "hit_points",
+              "effects": [
+                {
+                  "conditional": "$.creature_type.level <= 4",
+                  "operation": "adjustment",
+                  "target": "$.defense.hitpoints[*].hp",
+                  "value": -20
+                },
+                {
+                  "conditional": "$.creature_type.level >= 5 && $.creature_type.level <= 7",
+                  "operation": "adjustment",
+                  "target": "$.defense.hitpoints[*].hp",
+                  "value": -30
+                },
+                {
+                  "conditional": "$.creature_type.level >= 8 && $.creature_type.level <= 14",
+                  "operation": "adjustment",
+                  "target": "$.defense.hitpoints[*].hp",
+                  "value": -40
+                },
+                {
+                  "conditional": "$.creature_type.level >= 15",
+                  "operation": "adjustment",
+                  "target": "$.defense.hitpoints[*].hp",
+                  "value": -60
+                }
+              ],
               "subtype": "change",
               "text": "- Reduce its Hit Points by the amount listed on the table (to a minimum of 2 HP per level).",
               "type": "stat_block_section"
@@ -163,10 +338,277 @@
               "change_category": "weaknesses",
               "effects": [
                 {
+                  "conditional": "$.creature_type.level <= 4",
                   "item": {
-                    "name": "area damage and splash damage as indicated in the table",
+                    "ability_type": "automatic",
+                    "name": "Fast Healing",
+                    "subtype": "ability",
+                    "type": "stat_block_section",
+                    "universal_monster_ability": {
+                      "ability_type": "universal_monster_ability",
+                      "aonid": 15,
+                      "edition": "legacy",
+                      "game-id": "fe1c17e78f6d3164529bc07d7374d9c9",
+                      "game-obj": "MonsterAbilities",
+                      "name": "Fast Healing",
+                      "sources": [
+                        {
+                          "link": {
+                            "alt": "Bestiary pg. 343",
+                            "aonid": 2,
+                            "game-obj": "Sources",
+                            "name": "Bestiary pg. 343",
+                            "type": "link"
+                          },
+                          "name": "Bestiary",
+                          "page": 343,
+                          "type": "source"
+                        }
+                      ],
+                      "text": "A monster with this ability regains the given number of Hit Points each round at the beginning of its turn.",
+                      "type": "ability"
+                    },
+                    "value": 5
+                  },
+                  "operation": "add_item",
+                  "target": "$.defense.hitpoints[*].automatic_abilities"
+                },
+                {
+                  "conditional": "$.creature_type.level >= 5 && $.creature_type.level <= 7",
+                  "item": {
+                    "ability_type": "automatic",
+                    "name": "Fast Healing",
+                    "subtype": "ability",
+                    "type": "stat_block_section",
+                    "universal_monster_ability": {
+                      "ability_type": "universal_monster_ability",
+                      "aonid": 15,
+                      "edition": "legacy",
+                      "game-id": "fe1c17e78f6d3164529bc07d7374d9c9",
+                      "game-obj": "MonsterAbilities",
+                      "name": "Fast Healing",
+                      "sources": [
+                        {
+                          "link": {
+                            "alt": "Bestiary pg. 343",
+                            "aonid": 2,
+                            "game-obj": "Sources",
+                            "name": "Bestiary pg. 343",
+                            "type": "link"
+                          },
+                          "name": "Bestiary",
+                          "page": 343,
+                          "type": "source"
+                        }
+                      ],
+                      "text": "A monster with this ability regains the given number of Hit Points each round at the beginning of its turn.",
+                      "type": "ability"
+                    },
+                    "value": 7
+                  },
+                  "operation": "add_item",
+                  "target": "$.defense.hitpoints[*].automatic_abilities"
+                },
+                {
+                  "conditional": "$.creature_type.level >= 8 && $.creature_type.level <= 14",
+                  "item": {
+                    "ability_type": "automatic",
+                    "name": "Fast Healing",
+                    "subtype": "ability",
+                    "type": "stat_block_section",
+                    "universal_monster_ability": {
+                      "ability_type": "universal_monster_ability",
+                      "aonid": 15,
+                      "edition": "legacy",
+                      "game-id": "fe1c17e78f6d3164529bc07d7374d9c9",
+                      "game-obj": "MonsterAbilities",
+                      "name": "Fast Healing",
+                      "sources": [
+                        {
+                          "link": {
+                            "alt": "Bestiary pg. 343",
+                            "aonid": 2,
+                            "game-obj": "Sources",
+                            "name": "Bestiary pg. 343",
+                            "type": "link"
+                          },
+                          "name": "Bestiary",
+                          "page": 343,
+                          "type": "source"
+                        }
+                      ],
+                      "text": "A monster with this ability regains the given number of Hit Points each round at the beginning of its turn.",
+                      "type": "ability"
+                    },
+                    "value": 10
+                  },
+                  "operation": "add_item",
+                  "target": "$.defense.hitpoints[*].automatic_abilities"
+                },
+                {
+                  "conditional": "$.creature_type.level >= 15",
+                  "item": {
+                    "ability_type": "automatic",
+                    "name": "Fast Healing",
+                    "subtype": "ability",
+                    "type": "stat_block_section",
+                    "universal_monster_ability": {
+                      "ability_type": "universal_monster_ability",
+                      "aonid": 15,
+                      "edition": "legacy",
+                      "game-id": "fe1c17e78f6d3164529bc07d7374d9c9",
+                      "game-obj": "MonsterAbilities",
+                      "name": "Fast Healing",
+                      "sources": [
+                        {
+                          "link": {
+                            "alt": "Bestiary pg. 343",
+                            "aonid": 2,
+                            "game-obj": "Sources",
+                            "name": "Bestiary pg. 343",
+                            "type": "link"
+                          },
+                          "name": "Bestiary",
+                          "page": 343,
+                          "type": "source"
+                        }
+                      ],
+                      "text": "A monster with this ability regains the given number of Hit Points each round at the beginning of its turn.",
+                      "type": "ability"
+                    },
+                    "value": 15
+                  },
+                  "operation": "add_item",
+                  "target": "$.defense.hitpoints[*].automatic_abilities"
+                },
+                {
+                  "conditional": "$.creature_type.level <= 4",
+                  "item": {
+                    "name": "physical",
+                    "subtype": "resistance",
+                    "type": "stat_block_section",
+                    "value": 5
+                  },
+                  "operation": "add_item",
+                  "target": "$.defense.hitpoints[*].resistances"
+                },
+                {
+                  "conditional": "$.creature_type.level >= 5 && $.creature_type.level <= 7",
+                  "item": {
+                    "name": "physical",
+                    "subtype": "resistance",
+                    "type": "stat_block_section",
+                    "value": 7
+                  },
+                  "operation": "add_item",
+                  "target": "$.defense.hitpoints[*].resistances"
+                },
+                {
+                  "conditional": "$.creature_type.level >= 8 && $.creature_type.level <= 14",
+                  "item": {
+                    "name": "physical",
+                    "subtype": "resistance",
+                    "type": "stat_block_section",
+                    "value": 10
+                  },
+                  "operation": "add_item",
+                  "target": "$.defense.hitpoints[*].resistances"
+                },
+                {
+                  "conditional": "$.creature_type.level >= 15",
+                  "item": {
+                    "name": "physical",
+                    "subtype": "resistance",
+                    "type": "stat_block_section",
+                    "value": 15
+                  },
+                  "operation": "add_item",
+                  "target": "$.defense.hitpoints[*].resistances"
+                },
+                {
+                  "conditional": "$.creature_type.level <= 4",
+                  "item": {
+                    "name": "area damage",
                     "subtype": "weakness",
-                    "type": "stat_block_section"
+                    "type": "stat_block_section",
+                    "value": 5
+                  },
+                  "operation": "add_item",
+                  "target": "$.defense.hitpoints[*].weaknesses"
+                },
+                {
+                  "conditional": "$.creature_type.level >= 5 && $.creature_type.level <= 7",
+                  "item": {
+                    "name": "area damage",
+                    "subtype": "weakness",
+                    "type": "stat_block_section",
+                    "value": 7
+                  },
+                  "operation": "add_item",
+                  "target": "$.defense.hitpoints[*].weaknesses"
+                },
+                {
+                  "conditional": "$.creature_type.level >= 8 && $.creature_type.level <= 14",
+                  "item": {
+                    "name": "area damage",
+                    "subtype": "weakness",
+                    "type": "stat_block_section",
+                    "value": 10
+                  },
+                  "operation": "add_item",
+                  "target": "$.defense.hitpoints[*].weaknesses"
+                },
+                {
+                  "conditional": "$.creature_type.level >= 15",
+                  "item": {
+                    "name": "area damage",
+                    "subtype": "weakness",
+                    "type": "stat_block_section",
+                    "value": 15
+                  },
+                  "operation": "add_item",
+                  "target": "$.defense.hitpoints[*].weaknesses"
+                },
+                {
+                  "conditional": "$.creature_type.level <= 4",
+                  "item": {
+                    "name": "splash damage",
+                    "subtype": "weakness",
+                    "type": "stat_block_section",
+                    "value": 5
+                  },
+                  "operation": "add_item",
+                  "target": "$.defense.hitpoints[*].weaknesses"
+                },
+                {
+                  "conditional": "$.creature_type.level >= 5 && $.creature_type.level <= 7",
+                  "item": {
+                    "name": "splash damage",
+                    "subtype": "weakness",
+                    "type": "stat_block_section",
+                    "value": 7
+                  },
+                  "operation": "add_item",
+                  "target": "$.defense.hitpoints[*].weaknesses"
+                },
+                {
+                  "conditional": "$.creature_type.level >= 8 && $.creature_type.level <= 14",
+                  "item": {
+                    "name": "splash damage",
+                    "subtype": "weakness",
+                    "type": "stat_block_section",
+                    "value": 10
+                  },
+                  "operation": "add_item",
+                  "target": "$.defense.hitpoints[*].weaknesses"
+                },
+                {
+                  "conditional": "$.creature_type.level >= 15",
+                  "item": {
+                    "name": "splash damage",
+                    "subtype": "weakness",
+                    "type": "stat_block_section",
+                    "value": 15
                   },
                   "operation": "add_item",
                   "target": "$.defense.hitpoints[*].weaknesses"
@@ -174,6 +616,24 @@
               ],
               "subtype": "change",
               "text": "- The worm that walks gains fast healing, resistance to physical damage, and weakness to area damage and splash damage as indicated in the table. These abilities are the reason the worm that walks has fewer HP.",
+              "type": "stat_block_section"
+            },
+            {
+              "subtype": "change",
+              "text": "A worm that walks loses any abilities that came from its previous physical form and any traits that represent its life, such as human and humanoid.",
+              "type": "stat_block_section"
+            },
+            {
+              "change_category": "level",
+              "effects": [
+                {
+                  "operation": "adjustment",
+                  "target": "$.creature_type.level",
+                  "value": 1
+                }
+              ],
+              "subtype": "change",
+              "text": "Increase the creature\u2019s level by 1 and change its statistics as follows.",
               "type": "stat_block_section"
             }
           ],
@@ -183,343 +643,135 @@
             {
               "changes": [
                 {
-                  "abilities": [
-                    {
-                      "ability_category": "special_sense",
-                      "ability_type": "ability",
-                      "link": {
-                        "alt": "Darkvision",
-                        "aonid": 12,
-                        "game-obj": "MonsterAbilities",
-                        "name": "Darkvision",
-                        "type": "link"
-                      },
-                      "name": "Darkvision",
-                      "subtype": "ability",
-                      "type": "stat_block_section",
-                      "universal_monster_ability": {
-                        "ability_type": "universal_monster_ability",
-                        "aonid": 12,
-                        "edition": "legacy",
-                        "game-id": "fbaadf5607a32287e723316e8772a2c6",
-                        "game-obj": "MonsterAbilities",
-                        "links": [
-                          {
-                            "alt": "darkvision",
-                            "aonid": 415,
-                            "game-obj": "Rules",
-                            "name": "darkvision",
-                            "type": "link"
-                          },
-                          {
-                            "alt": "darkness",
-                            "aonid": 409,
-                            "game-obj": "Rules",
-                            "name": "darkness",
-                            "type": "link"
-                          },
-                          {
-                            "alt": "dim light",
-                            "aonid": 408,
-                            "game-obj": "Rules",
-                            "name": "dim light",
-                            "type": "link"
-                          },
-                          {
-                            "alt": "darkness",
-                            "aonid": 59,
-                            "game-obj": "Spells",
-                            "name": "darkness",
-                            "type": "link"
-                          }
-                        ],
-                        "name": "Darkvision",
-                        "sources": [
-                          {
-                            "link": {
-                              "alt": "Bestiary pg. 343",
-                              "aonid": 2,
-                              "game-obj": "Sources",
-                              "name": "Bestiary pg. 343",
-                              "type": "link"
-                            },
-                            "name": "Bestiary",
-                            "page": 343,
-                            "type": "source"
-                          }
-                        ],
-                        "text": "A monster with darkvision can see perfectly well in areas of darkness and dim light, though such vision is in black and white only. Some forms of magical darkness, such as a 4th-level *darkness* spell, block normal darkvision. A monster with greater darkvision, however, can see through even these forms of magical darkness.",
-                        "type": "ability"
-                      }
-                    },
-                    {
-                      "ability_category": "special_sense",
-                      "ability_type": "ability",
-                      "link": {
-                        "alt": "Tremorsense",
-                        "aonid": 40,
-                        "game-obj": "MonsterAbilities",
-                        "name": "Tremorsense",
-                        "type": "link"
-                      },
-                      "name": "Tremorsense",
-                      "subtype": "ability",
-                      "text": "30 feet (imprecise)",
-                      "type": "stat_block_section",
-                      "universal_monster_ability": {
-                        "ability_type": "universal_monster_ability",
-                        "aonid": 40,
-                        "edition": "legacy",
-                        "game-id": "0ee039798743b8879736178247f002d2",
-                        "game-obj": "MonsterAbilities",
-                        "name": "Tremorsense",
-                        "sources": [
-                          {
-                            "link": {
-                              "alt": "Bestiary pg. 344",
-                              "aonid": 2,
-                              "game-obj": "Sources",
-                              "name": "Bestiary pg. 344",
-                              "type": "link"
-                            },
-                            "name": "Bestiary",
-                            "page": 344,
-                            "type": "source"
-                          }
-                        ],
-                        "text": "Tremorsense allows a monster to feel the vibrations through a solid surface caused by movement. It is an imprecise sense with a limited range (listed in the ability). Tremorsense functions only if the monster is on the same surface as the subject, and only if the subject is moving along (or burrowing through) the surface.",
-                        "type": "ability"
-                      }
-                    },
-                    {
-                      "ability_category": "automatic",
-                      "ability_type": "ability",
-                      "links": [
-                        {
-                          "alt": "swarm mind",
-                          "aonid": 36,
-                          "game-obj": "MonsterAbilities",
-                          "name": "swarm mind",
-                          "type": "link"
-                        },
-                        {
-                          "alt": "mental",
-                          "aonid": 106,
-                          "game-obj": "Traits",
-                          "name": "mental",
-                          "type": "link"
-                        }
-                      ],
-                      "name": "Immunities",
-                      "subtype": "ability",
-                      "text": "All worms that walk have immunity to disease, paralyzed, poison, precision, and unconscious. They also have the swarm mind ability, which makes them immune to mental effects that target a specific number of creatures, though they are still subject to mental effects that affect all creatures in an area.",
-                      "type": "stat_block_section"
-                    },
-                    {
-                      "ability_category": "special_sense",
-                      "ability_type": "ability",
-                      "link": {
-                        "alt": "All-Around Vision",
-                        "aonid": 1,
-                        "game-obj": "MonsterAbilities",
-                        "name": "All-Around Vision",
-                        "type": "link"
-                      },
-                      "name": "All-Around Vision",
-                      "subtype": "ability",
-                      "type": "stat_block_section",
-                      "universal_monster_ability": {
-                        "ability_type": "universal_monster_ability",
-                        "aonid": 1,
-                        "edition": "legacy",
-                        "game-id": "88dd1f466910b7acdbc5e465908bf003",
-                        "game-obj": "MonsterAbilities",
-                        "links": [
-                          {
-                            "alt": "flanked",
-                            "aonid": 458,
-                            "game-obj": "Rules",
-                            "name": "flanked",
-                            "type": "link"
-                          }
-                        ],
-                        "name": "All-Around Vision",
-                        "sources": [
-                          {
-                            "link": {
-                              "alt": "Bestiary pg. 342",
-                              "aonid": 2,
-                              "game-obj": "Sources",
-                              "name": "Bestiary pg. 342",
-                              "type": "link"
-                            },
-                            "name": "Bestiary",
-                            "page": 342,
-                            "type": "source"
-                          }
-                        ],
-                        "text": "This monster can see in all directions simultaneously, and therefore can't be flanked.",
-                        "type": "ability"
-                      }
-                    },
-                    {
-                      "ability_category": "automatic",
-                      "ability_type": "ability",
-                      "name": "Discorporate",
-                      "subtype": "ability",
-                      "text": "When the worm that walks is reduced to 0 HP, it discorporates and the component worms that make up its body disperse in every direction. If even a single worm escapes, the worm that walks will eventually re-form using a process that typically takes 1d10 days.",
-                      "type": "stat_block_section"
-                    },
-                    {
-                      "ability_category": "offensive",
-                      "ability_type": "ability",
-                      "links": [
-                        {
-                          "alt": "persistent piercing damage",
-                          "aonid": 29,
-                          "game-obj": "Conditions",
-                          "name": "persistent piercing damage",
-                          "type": "link"
-                        },
-                        {
-                          "alt": "agile",
-                          "aonid": 170,
-                          "game-obj": "Traits",
-                          "name": "agile",
-                          "type": "link"
-                        }
-                      ],
-                      "name": "Tendril",
-                      "subtype": "ability",
-                      "text": "Regardless of the creature\u2019s former anatomy, it gains a tendril melee Strike with reach that deals persistent piercing damage as it leaves biting worms on the target. If it had any agile attacks, the damage dealt by its tendril should be roughly the same as the damage dealt by those attacks. If it had only non-agile attacks, its tendril should deal three-quarters of that damage.",
-                      "type": "stat_block_section"
-                    },
-                    {
-                      "ability_category": "offensive",
-                      "ability_type": "ability",
-                      "action_type": {
-                        "name": "One Action",
-                        "subtype": "action_type",
-                        "type": "stat_block_section"
-                      },
-                      "damage": [
-                        {
-                          "damage_type": "piercing",
-                          "formula": "1d8",
-                          "subtype": "attack_damage",
-                          "type": "stat_block_section"
-                        }
-                      ],
-                      "name": "Squirming Embrace",
-                      "subtype": "ability",
-                      "text": "The worm that walks Strides, ending its movement sharing a space with a creature, and deals piercing damage to the creature equal to 1d8 plus an additional 1d8 for every 3 levels the worm that walks has. The creature can attempt a basic Reflex save with a DC of the worm that walks\u2019s spell DC \u2013 2.",
-                      "type": "stat_block_section"
-                    },
-                    {
-                      "ability_category": "offensive",
-                      "ability_type": "ability",
-                      "action_type": {
-                        "name": "One Action",
-                        "subtype": "action_type",
-                        "type": "stat_block_section"
-                      },
-                      "links": [
-                        {
-                          "alt": "Squeeze",
-                          "aonid": 31,
-                          "game-obj": "Actions",
-                          "name": "Squeeze",
-                          "type": "link"
-                        }
-                      ],
-                      "name": "Swarm Shape",
-                      "subtype": "ability",
-                      "text": "The worm that walks collapses into a shapeless swarm of worms. It drops all held, worn, and carried items. While discorporated, the worm that walks can\u2019t use attack actions and can\u2019t cast spells, but it can move through areas small enough for its individual worms to fit without having to Squeeze. It can use the same action to coalesce back into its normal form.",
-                      "traits": [
-                        {
-                          "alternate_link": {
-                            "alternate_type": "remastered",
-                            "aonid": 561,
-                            "game-obj": "Traits",
-                            "type": "alternate_link"
-                          },
-                          "edition": "legacy",
-                          "game-id": "54ee4c00d9eb2a8f3bf241ba59fd178c",
-                          "game-obj": "Traits",
-                          "name": "Concentrate",
-                          "sources": [
-                            {
-                              "errata": {
-                                "alt": "4.0",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "4.0",
-                                "type": "link"
-                              },
-                              "link": {
-                                "alt": "Core Rulebook pg. 630",
-                                "aonid": 1,
-                                "game-obj": "Sources",
-                                "name": "Core Rulebook pg. 630",
-                                "type": "link"
-                              },
-                              "name": "Core Rulebook",
-                              "page": 630,
-                              "type": "source"
-                            }
-                          ],
-                          "text": "An action with this trait requires a degree of mental concentration and discipline.",
-                          "type": "trait"
-                        }
-                      ],
-                      "type": "stat_block_section"
-                    }
-                  ],
                   "change_category": "abilities",
                   "effects": [
                     {
                       "operation": "add_items",
-                      "source": "$.monster_family.subtypes[*].changes[*].abilities",
+                      "source": "$.sections[?(@.name=='Worm That Walks')].sections[?(@.name=='Worm That Walks Abilities')].abilities",
                       "target": "$.defense.automatic_abilities"
+                    }
+                  ],
+                  "links": [
+                    {
+                      "alt": "Darkvision",
+                      "aonid": 12,
+                      "game-obj": "MonsterAbilities",
+                      "name": "Darkvision",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "Tremorsense",
+                      "aonid": 40,
+                      "game-obj": "MonsterAbilities",
+                      "name": "Tremorsense",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "swarm mind",
+                      "aonid": 36,
+                      "game-obj": "MonsterAbilities",
+                      "name": "swarm mind",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "mental",
+                      "aonid": 106,
+                      "game-obj": "Traits",
+                      "name": "mental",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "All-Around Vision",
+                      "aonid": 1,
+                      "game-obj": "MonsterAbilities",
+                      "name": "All-Around Vision",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "splash",
+                      "aonid": 150,
+                      "game-obj": "Traits",
+                      "name": "splash",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "persistent piercing damage",
+                      "aonid": 29,
+                      "game-obj": "Conditions",
+                      "name": "persistent piercing damage",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "agile",
+                      "aonid": 170,
+                      "game-obj": "Traits",
+                      "name": "agile",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "concentrate",
+                      "aonid": 32,
+                      "game-obj": "Traits",
+                      "name": "concentrate",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "Squeeze",
+                      "aonid": 31,
+                      "game-obj": "Actions",
+                      "name": "Squeeze",
+                      "type": "link"
                     }
                   ],
                   "subtype": "change",
                   "text": "Worm That Walks Abilities",
                   "type": "stat_block_section"
+                },
+                {
+                  "change_category": "immunities",
+                  "links": [
+                    {
+                      "alt": "swarm mind",
+                      "aonid": 36,
+                      "game-obj": "MonsterAbilities",
+                      "name": "swarm mind",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "mental",
+                      "aonid": 106,
+                      "game-obj": "Traits",
+                      "name": "mental",
+                      "type": "link"
+                    }
+                  ],
+                  "subtype": "change",
+                  "text": "**Immunities** All worms that walk have immunity to disease, paralyzed, poison, precision, and unconscious. They also have the swarm mind ability, which makes them immune to mental effects that target a specific number of creatures, though they are still subject to mental effects that affect all creatures in an area.",
+                  "type": "stat_block_section"
                 }
               ],
               "name": "Worm That Walks Abilities",
               "subtype": "monster_family",
-              "text": "A worm that walks loses any abilities that came from its previous physical form and any traits that represent its life, such as human and humanoid. It retains any spellcasting abilities it had in life, regardless of their origin, and gains the abilities listed below. You might need to adjust other abilities that conflict with the monster\u2019s new theme as a worm that walks.",
               "type": "stat_block_section"
             },
             {
               "changes": [
                 {
-                  "abilities": [
-                    {
-                      "ability_type": "ability",
-                      "links": [
-                        {
-                          "alt": "light blindness",
-                          "aonid": 22,
-                          "game-obj": "MonsterAbilities",
-                          "name": "light blindness",
-                          "type": "link"
-                        }
-                      ],
-                      "name": "Cockroaches",
-                      "subtype": "ability",
-                      "text": ": A worm that walks made of cockroaches gains a +1 bonus to AC and light blindness.",
-                      "type": "stat_block_section"
-                    }
-                  ],
                   "change_category": "abilities",
                   "effects": [
                     {
                       "operation": "add_items",
-                      "source": "$.monster_family.subtypes[*].changes[*].abilities",
+                      "source": "$.sections[?(@.name=='Worm That Walks')].sections[?(@.name=='Other Walking Vermin')].abilities",
                       "target": "$.defense.automatic_abilities"
+                    }
+                  ],
+                  "links": [
+                    {
+                      "alt": "light blindness",
+                      "aonid": 22,
+                      "game-obj": "MonsterAbilities",
+                      "name": "light blindness",
+                      "type": "link"
                     }
                   ],
                   "subtype": "change",
@@ -529,7 +781,6 @@
               ],
               "name": "Other Walking Vermin",
               "subtype": "monster_family",
-              "text": "While worms are the most common type of creature to form the composite body of a worm that walks, other verminous variations are possible. \n* \n* **Leeches**: A worm that walks made of leeches gains a swim Speed of 25 feet, but its land Speed is 10 feet.\n* **Spiders**: A worm that walks made of spiders gains a climb Speed equal to half its land Speed, and half the damage from its Squirming Embrace is poison damage.",
               "type": "stat_block_section"
             }
           ],
@@ -566,6 +817,457 @@
           {
             "name": "Worm That Walks",
             "sections": [
+              {
+                "abilities": [
+                  {
+                    "ability_category": "special_sense",
+                    "ability_type": "ability",
+                    "link": {
+                      "alt": "Darkvision",
+                      "aonid": 12,
+                      "game-obj": "MonsterAbilities",
+                      "name": "Darkvision",
+                      "type": "link"
+                    },
+                    "name": "Darkvision",
+                    "subtype": "ability",
+                    "type": "stat_block_section",
+                    "universal_monster_ability": {
+                      "ability_type": "universal_monster_ability",
+                      "aonid": 12,
+                      "edition": "legacy",
+                      "game-id": "fbaadf5607a32287e723316e8772a2c6",
+                      "game-obj": "MonsterAbilities",
+                      "links": [
+                        {
+                          "alt": "darkvision",
+                          "aonid": 415,
+                          "game-obj": "Rules",
+                          "name": "darkvision",
+                          "type": "link"
+                        },
+                        {
+                          "alt": "darkness",
+                          "aonid": 409,
+                          "game-obj": "Rules",
+                          "name": "darkness",
+                          "type": "link"
+                        },
+                        {
+                          "alt": "dim light",
+                          "aonid": 408,
+                          "game-obj": "Rules",
+                          "name": "dim light",
+                          "type": "link"
+                        },
+                        {
+                          "alt": "darkness",
+                          "aonid": 59,
+                          "game-obj": "Spells",
+                          "name": "darkness",
+                          "type": "link"
+                        }
+                      ],
+                      "name": "Darkvision",
+                      "sources": [
+                        {
+                          "link": {
+                            "alt": "Bestiary pg. 343",
+                            "aonid": 2,
+                            "game-obj": "Sources",
+                            "name": "Bestiary pg. 343",
+                            "type": "link"
+                          },
+                          "name": "Bestiary",
+                          "page": 343,
+                          "type": "source"
+                        }
+                      ],
+                      "text": "A monster with darkvision can see perfectly well in areas of darkness and dim light, though such vision is in black and white only. Some forms of magical darkness, such as a 4th-level *darkness* spell, block normal darkvision. A monster with greater darkvision, however, can see through even these forms of magical darkness.",
+                      "type": "ability"
+                    }
+                  },
+                  {
+                    "ability_category": "special_sense",
+                    "ability_type": "ability",
+                    "link": {
+                      "alt": "Tremorsense",
+                      "aonid": 40,
+                      "game-obj": "MonsterAbilities",
+                      "name": "Tremorsense",
+                      "type": "link"
+                    },
+                    "name": "Tremorsense",
+                    "subtype": "ability",
+                    "text": "30 feet (imprecise)",
+                    "type": "stat_block_section",
+                    "universal_monster_ability": {
+                      "ability_type": "universal_monster_ability",
+                      "aonid": 40,
+                      "edition": "legacy",
+                      "game-id": "0ee039798743b8879736178247f002d2",
+                      "game-obj": "MonsterAbilities",
+                      "name": "Tremorsense",
+                      "sources": [
+                        {
+                          "link": {
+                            "alt": "Bestiary pg. 344",
+                            "aonid": 2,
+                            "game-obj": "Sources",
+                            "name": "Bestiary pg. 344",
+                            "type": "link"
+                          },
+                          "name": "Bestiary",
+                          "page": 344,
+                          "type": "source"
+                        }
+                      ],
+                      "text": "Tremorsense allows a monster to feel the vibrations through a solid surface caused by movement. It is an imprecise sense with a limited range (listed in the ability). Tremorsense functions only if the monster is on the same surface as the subject, and only if the subject is moving along (or burrowing through) the surface.",
+                      "type": "ability"
+                    }
+                  },
+                  {
+                    "ability_category": "special_sense",
+                    "ability_type": "ability",
+                    "link": {
+                      "alt": "All-Around Vision",
+                      "aonid": 1,
+                      "game-obj": "MonsterAbilities",
+                      "name": "All-Around Vision",
+                      "type": "link"
+                    },
+                    "name": "All-Around Vision",
+                    "subtype": "ability",
+                    "type": "stat_block_section",
+                    "universal_monster_ability": {
+                      "ability_type": "universal_monster_ability",
+                      "aonid": 1,
+                      "edition": "legacy",
+                      "game-id": "88dd1f466910b7acdbc5e465908bf003",
+                      "game-obj": "MonsterAbilities",
+                      "links": [
+                        {
+                          "alt": "flanked",
+                          "aonid": 458,
+                          "game-obj": "Rules",
+                          "name": "flanked",
+                          "type": "link"
+                        }
+                      ],
+                      "name": "All-Around Vision",
+                      "sources": [
+                        {
+                          "link": {
+                            "alt": "Bestiary pg. 342",
+                            "aonid": 2,
+                            "game-obj": "Sources",
+                            "name": "Bestiary pg. 342",
+                            "type": "link"
+                          },
+                          "name": "Bestiary",
+                          "page": 342,
+                          "type": "source"
+                        }
+                      ],
+                      "text": "This monster can see in all directions simultaneously, and therefore can't be flanked.",
+                      "type": "ability"
+                    }
+                  },
+                  {
+                    "ability_category": "automatic",
+                    "ability_type": "ability",
+                    "links": [
+                      {
+                        "alt": "splash",
+                        "aonid": 150,
+                        "game-obj": "Traits",
+                        "name": "splash",
+                        "type": "link"
+                      }
+                    ],
+                    "name": "Discorporate",
+                    "saving_throw": [
+                      {
+                        "dc": 15,
+                        "save_type": "Flat Check",
+                        "subtype": "save_dc",
+                        "text": "DC 15 flat check",
+                        "type": "stat_block_section"
+                      },
+                      {
+                        "dc": 5,
+                        "subtype": "save_dc",
+                        "text": "DC 5",
+                        "type": "stat_block_section"
+                      }
+                    ],
+                    "subtype": "ability",
+                    "text": "When the worm that walks is reduced to 0 HP, it discorporates and the component worms that make up its body disperse in every direction. If even a single worm escapes, the worm that walks will eventually re-form using a process that typically takes 1d10 days. While the exact circumstances and surroundings determine how long the worm that walks\u2019s foes have to dispatch the fleeing worms before they escape, usually its foes have only a single round. Typically, this requires the application of an area effect or splash weapon within 1 round to the space where the worm that walks collapsed. After any amount of area or splash damage is dealt to that space, the character dealing the damage must attempt a DC 15 flat check. Each subsequent area or splash damage effect performed on the area reduces the DC of this flat check by 2, to a minimum of DC 5. If any of these flat checks succeed, none of the worms escape, and the worm that walks is destroyed permanently. At the GM\u2019s discretion, clever means of trapping or otherwise detaining the vermin may extend the time allowed to finish off the worm that walks.",
+                    "type": "stat_block_section"
+                  },
+                  {
+                    "ability_category": "offensive",
+                    "ability_type": "ability",
+                    "links": [
+                      {
+                        "alt": "persistent piercing damage",
+                        "aonid": 29,
+                        "game-obj": "Conditions",
+                        "name": "persistent piercing damage",
+                        "type": "link"
+                      },
+                      {
+                        "alt": "agile",
+                        "aonid": 170,
+                        "game-obj": "Traits",
+                        "name": "agile",
+                        "type": "link"
+                      }
+                    ],
+                    "name": "Tendril",
+                    "subtype": "ability",
+                    "text": "Regardless of the creature\u2019s former anatomy, it gains a tendril melee Strike with reach that deals persistent piercing damage as it leaves biting worms on the target. If it had any agile attacks, the damage dealt by its tendril should be roughly the same as the damage dealt by those attacks. If it had only non-agile attacks, its tendril should deal three-quarters of that damage.",
+                    "type": "stat_block_section"
+                  },
+                  {
+                    "ability_category": "offensive",
+                    "ability_type": "ability",
+                    "action_type": {
+                      "name": "One Action",
+                      "subtype": "action_type",
+                      "type": "stat_block_section"
+                    },
+                    "damage": [
+                      {
+                        "damage_type": "piercing",
+                        "formula": "1d8",
+                        "level_scaling": {
+                          "additive": true,
+                          "increment": "1d8",
+                          "per_levels": 3,
+                          "start_level": 3,
+                          "subtype": "level_scaling",
+                          "type": "stat_block_section"
+                        },
+                        "subtype": "attack_damage",
+                        "type": "stat_block_section"
+                      }
+                    ],
+                    "name": "Squirming Embrace",
+                    "subtype": "ability",
+                    "text": "The worm that walks Strides, ending its movement sharing a space with a creature, and deals piercing damage to the creature equal to 1d8 plus an additional 1d8 for every 3 levels the worm that walks has. The creature can attempt a basic Reflex save with a DC of the worm that walks\u2019s spell DC \u2013 2.",
+                    "type": "stat_block_section"
+                  },
+                  {
+                    "ability_category": "offensive",
+                    "ability_type": "ability",
+                    "action_type": {
+                      "name": "One Action",
+                      "subtype": "action_type",
+                      "type": "stat_block_section"
+                    },
+                    "links": [
+                      {
+                        "alt": "Squeeze",
+                        "aonid": 31,
+                        "game-obj": "Actions",
+                        "name": "Squeeze",
+                        "type": "link"
+                      }
+                    ],
+                    "name": "Swarm Shape",
+                    "subtype": "ability",
+                    "text": "The worm that walks collapses into a shapeless swarm of worms. It drops all held, worn, and carried items. While discorporated, the worm that walks can\u2019t use attack actions and can\u2019t cast spells, but it can move through areas small enough for its individual worms to fit without having to Squeeze. It can use the same action to coalesce back into its normal form.",
+                    "traits": [
+                      {
+                        "alternate_link": {
+                          "alternate_type": "remastered",
+                          "aonid": 561,
+                          "game-obj": "Traits",
+                          "type": "alternate_link"
+                        },
+                        "edition": "legacy",
+                        "game-id": "54ee4c00d9eb2a8f3bf241ba59fd178c",
+                        "game-obj": "Traits",
+                        "name": "Concentrate",
+                        "sources": [
+                          {
+                            "errata": {
+                              "alt": "4.0",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "4.0",
+                              "type": "link"
+                            },
+                            "link": {
+                              "alt": "Core Rulebook pg. 630",
+                              "aonid": 1,
+                              "game-obj": "Sources",
+                              "name": "Core Rulebook pg. 630",
+                              "type": "link"
+                            },
+                            "name": "Core Rulebook",
+                            "page": 630,
+                            "type": "source"
+                          }
+                        ],
+                        "text": "An action with this trait requires a degree of mental concentration and discipline.",
+                        "type": "trait"
+                      }
+                    ],
+                    "type": "stat_block_section"
+                  }
+                ],
+                "links": [
+                  {
+                    "alt": "Darkvision",
+                    "aonid": 12,
+                    "game-obj": "MonsterAbilities",
+                    "name": "Darkvision",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "Tremorsense",
+                    "aonid": 40,
+                    "game-obj": "MonsterAbilities",
+                    "name": "Tremorsense",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "swarm mind",
+                    "aonid": 36,
+                    "game-obj": "MonsterAbilities",
+                    "name": "swarm mind",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "mental",
+                    "aonid": 106,
+                    "game-obj": "Traits",
+                    "name": "mental",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "All-Around Vision",
+                    "aonid": 1,
+                    "game-obj": "MonsterAbilities",
+                    "name": "All-Around Vision",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "splash",
+                    "aonid": 150,
+                    "game-obj": "Traits",
+                    "name": "splash",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "persistent piercing damage",
+                    "aonid": 29,
+                    "game-obj": "Conditions",
+                    "name": "persistent piercing damage",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "agile",
+                    "aonid": 170,
+                    "game-obj": "Traits",
+                    "name": "agile",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "concentrate",
+                    "aonid": 32,
+                    "game-obj": "Traits",
+                    "name": "concentrate",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "Squeeze",
+                    "aonid": 31,
+                    "game-obj": "Actions",
+                    "name": "Squeeze",
+                    "type": "link"
+                  }
+                ],
+                "name": "Worm That Walks Abilities",
+                "sources": [
+                  {
+                    "errata": {
+                      "alt": "2.0",
+                      "aonid": 32,
+                      "game-obj": "Sources",
+                      "name": "2.0",
+                      "type": "link"
+                    },
+                    "link": {
+                      "alt": "Bestiary 2 pg. 296",
+                      "aonid": 32,
+                      "game-obj": "Sources",
+                      "name": "Bestiary 2 pg. 296",
+                      "type": "link"
+                    },
+                    "name": "Bestiary 2",
+                    "page": 296,
+                    "type": "source"
+                  }
+                ],
+                "text": "A worm that walks loses any abilities that came from its previous physical form and any traits that represent its life, such as human and humanoid. It retains any spellcasting abilities it had in life, regardless of their origin, and gains the abilities listed below. You might need to adjust other abilities that conflict with the monster\u2019s new theme as a worm that walks.   \n  \n**Darkvision**   \n  \n**Tremorsense** 30 feet (imprecise)   \n  \n**Immunities** All worms that walk have immunity to disease, paralyzed, poison, precision, and unconscious. They also have the swarm mind ability, which makes them immune to mental effects that target a specific number of creatures, though they are still subject to mental effects that affect all creatures in an area.   \n  \n**All-Around Vision**   \n  \n**Discorporate** When the worm that walks is reduced to 0 HP, it discorporates and the component worms that make up its body disperse in every direction. If even a single worm escapes, the worm that walks will eventually re-form using a process that typically takes 1d10 days.  \n  \n While the exact circumstances and surroundings determine how long the worm that walks\u2019s foes have to dispatch the fleeing worms before they escape, usually its foes have only a single round. Typically, this requires the application of an area effect or splash weapon within 1 round to the space where the worm that walks collapsed. After any amount of area or splash damage is dealt to that space, the character dealing the damage must attempt a DC 15 flat check. Each subsequent area or splash damage effect performed on the area reduces the DC of this flat check by 2, to a minimum of DC 5. If any of these flat checks succeed, none of the worms escape, and the worm that walks is destroyed permanently. At the GM\u2019s discretion, clever means of trapping or otherwise detaining the vermin may extend the time allowed to finish off the worm that walks.   \n  \n**Tendril** Regardless of the creature\u2019s former anatomy, it gains a tendril melee Strike with reach that deals persistent piercing damage as it leaves biting worms on the target. If it had any agile attacks, the damage dealt by its tendril should be roughly the same as the damage dealt by those attacks. If it had only non-agile attacks, its tendril should deal three-quarters of that damage.   \n  \n**Squirming Embrace** [#] The worm that walks Strides, ending its movement sharing a space with a creature, and deals piercing damage to the creature equal to 1d8 plus an additional 1d8 for every 3 levels the worm that walks has. The creature can attempt a basic Reflex save with a DC of the worm that walks\u2019s spell DC \u2013 2.   \n  \n**Swarm Shape** [#] (concentrate) The worm that walks collapses into a shapeless swarm of worms. It drops all held, worn, and carried items. While discorporated, the worm that walks can\u2019t use attack actions and can\u2019t cast spells, but it can move through areas small enough for its individual worms to fit without having to Squeeze. It can use the same action to coalesce back into its normal form.",
+                "type": "section"
+              },
+              {
+                "abilities": [
+                  {
+                    "ability_type": "ability",
+                    "links": [
+                      {
+                        "alt": "light blindness",
+                        "aonid": 22,
+                        "game-obj": "MonsterAbilities",
+                        "name": "light blindness",
+                        "type": "link"
+                      }
+                    ],
+                    "name": "Cockroaches",
+                    "subtype": "ability",
+                    "text": ": A worm that walks made of cockroaches gains a +1 bonus to AC and light blindness.",
+                    "type": "stat_block_section"
+                  }
+                ],
+                "links": [
+                  {
+                    "alt": "light blindness",
+                    "aonid": 22,
+                    "game-obj": "MonsterAbilities",
+                    "name": "light blindness",
+                    "type": "link"
+                  }
+                ],
+                "name": "Other Walking Vermin",
+                "sources": [
+                  {
+                    "errata": {
+                      "alt": "2.0",
+                      "aonid": 32,
+                      "game-obj": "Sources",
+                      "name": "2.0",
+                      "type": "link"
+                    },
+                    "link": {
+                      "alt": "Bestiary 2 pg. 296",
+                      "aonid": 32,
+                      "game-obj": "Sources",
+                      "name": "Bestiary 2 pg. 296",
+                      "type": "link"
+                    },
+                    "name": "Bestiary 2",
+                    "page": 296,
+                    "type": "source"
+                  }
+                ],
+                "text": "While worms are the most common type of creature to form the composite body of a worm that walks, other verminous variations are possible. \n* **Cockroaches**: A worm that walks made of cockroaches gains a +1 bonus to AC and light blindness.\n* **Leeches**: A worm that walks made of leeches gains a swim Speed of 25 feet, but its land Speed is 10 feet.\n* **Spiders**: A worm that walks made of spiders gains a climb Speed equal to half its land Speed, and half the damage from its Squirming Embrace is poison damage.",
+                "type": "section"
+              },
               {
                 "name": "Worms Redeemed",
                 "sources": [

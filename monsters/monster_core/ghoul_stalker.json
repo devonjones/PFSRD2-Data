@@ -124,6 +124,13 @@
         },
         "aonid": 419,
         "edition": "remastered",
+        "equivalent_link": {
+          "edition": "legacy",
+          "entry_type": "monster_templates",
+          "game_id": "d3b4f731598ea8ac7297c168c40ad65c",
+          "name": "Ghoul",
+          "type": "equivalent_link"
+        },
         "game-id": "a81c7e0d4c5156fe62702aa87b6d4a96",
         "game-obj": "MonsterFamilies",
         "link": {
@@ -136,6 +143,19 @@
         "monster_family": {
           "changes": [
             {
+              "change_category": "level",
+              "effects": [
+                {
+                  "operation": "adjustment",
+                  "target": "$.creature_type.level",
+                  "value": 1
+                }
+              ],
+              "subtype": "change",
+              "text": "First, increase the creature's level by 1 and change its statistics as follows.",
+              "type": "stat_block_section"
+            },
+            {
               "change_category": "combat_stats",
               "effects": [
                 {
@@ -146,6 +166,11 @@
                 {
                   "operation": "adjustment",
                   "target": "$.offense.offensive_actions[*].attack.bonus.bonuses",
+                  "value": 1
+                },
+                {
+                  "operation": "adjustment",
+                  "target": "$.offense.offensive_actions[*].spells.spell_attack",
                   "value": 1
                 },
                 {
@@ -227,6 +252,135 @@
               "subtype": "change",
               "text": "- Increase its damage with Strikes and other offensive abilities by 1. If the creature is limited in how often it can use an ability (such as dragon breath), increase that ability's damage by 2 instead.",
               "type": "stat_block_section"
+            },
+            {
+              "change_category": "traits",
+              "effects": [
+                {
+                  "name": "Undead",
+                  "operation": "add_item",
+                  "target": "$.creature_type.creature_types"
+                },
+                {
+                  "item": {
+                    "alternate_link": {
+                      "alternate_type": "legacy",
+                      "aonid": 160,
+                      "game-obj": "Traits",
+                      "type": "alternate_link"
+                    },
+                    "edition": "remastered",
+                    "game-id": "20f6f5f93a453f3006eb194c6d712042",
+                    "game-obj": "Traits",
+                    "name": "Undead",
+                    "sources": [
+                      {
+                        "errata": {
+                          "alt": "2.0",
+                          "aonid": 216,
+                          "game-obj": "Sources",
+                          "name": "2.0",
+                          "type": "link"
+                        },
+                        "link": {
+                          "alt": "Player Core pg. 462",
+                          "aonid": 216,
+                          "game-obj": "Sources",
+                          "name": "Player Core pg. 462",
+                          "type": "link"
+                        },
+                        "name": "Player Core",
+                        "page": 462,
+                        "type": "source"
+                      }
+                    ],
+                    "text": "Once living, these creatures were infused after death with void energy and soul-corrupting unholy magic. When reduced to 0 Hit Points, an undead creature is destroyed. Undead creatures are damaged by vitality energy and are healed by void energy, and don\u2019t benefit from healing vitality effects.",
+                    "type": "trait"
+                  },
+                  "operation": "add_item",
+                  "target": "$.creature_type.traits"
+                },
+                {
+                  "name": "Ghoul",
+                  "operation": "add_item",
+                  "target": "$.creature_type.creature_types"
+                },
+                {
+                  "item": {
+                    "alternate_link": {
+                      "alternate_type": "legacy",
+                      "aonid": 218,
+                      "game-obj": "Traits",
+                      "type": "alternate_link"
+                    },
+                    "edition": "remastered",
+                    "game-id": "31ccb4e5fb2dd38408fc6d16553c8b3c",
+                    "game-obj": "Traits",
+                    "name": "Ghoul",
+                    "sources": [
+                      {
+                        "errata": {
+                          "alt": "1.1",
+                          "aonid": 221,
+                          "game-obj": "Sources",
+                          "name": "1.1",
+                          "type": "link"
+                        },
+                        "link": {
+                          "alt": "Monster Core pg. 362",
+                          "aonid": 221,
+                          "game-obj": "Sources",
+                          "name": "Monster Core pg. 362",
+                          "type": "link"
+                        },
+                        "name": "Monster Core",
+                        "page": 362,
+                        "type": "source"
+                      }
+                    ],
+                    "text": "Ghouls are vile undead creatures that feast on flesh.",
+                    "type": "trait"
+                  },
+                  "operation": "add_item",
+                  "target": "$.creature_type.traits"
+                }
+              ],
+              "subtype": "change",
+              "text": "A ghoul gains the undead and ghoul traits, and it usually becomes unholy.",
+              "type": "stat_block_section"
+            },
+            {
+              "subtype": "change",
+              "text": "If the base creature has any abilities that come from it being a living creature, it loses them.",
+              "type": "stat_block_section"
+            },
+            {
+              "change_category": "traits",
+              "effects": [
+                {
+                  "name": "Human",
+                  "operation": "remove_item",
+                  "target": "$.creature_type.creature_types"
+                },
+                {
+                  "name": "Human",
+                  "operation": "remove_item",
+                  "target": "$.creature_type.traits"
+                },
+                {
+                  "name": "Humanoid",
+                  "operation": "remove_item",
+                  "target": "$.creature_type.creature_types"
+                },
+                {
+                  "name": "Humanoid",
+                  "operation": "remove_item",
+                  "target": "$.creature_type.traits"
+                }
+              ],
+              "subtype": "change",
+              "text": "It also loses any traits that represent its life as a living creature, such as human and humanoid.",
+              "type": "stat_block_section"
             }
           ],
           "name": "Ghoul",
@@ -235,434 +389,11 @@
             {
               "changes": [
                 {
-                  "abilities": [
-                    {
-                      "ability_category": "special_sense",
-                      "ability_type": "ability",
-                      "name": "Burrow",
-                      "subtype": "ability",
-                      "text": "The ghoul gains a burrow speed of 5 feet.",
-                      "type": "stat_block_section"
-                    },
-                    {
-                      "ability_category": "offensive",
-                      "ability_type": "ability",
-                      "links": [
-                        {
-                          "alt": "agile",
-                          "aonid": 526,
-                          "game-obj": "Traits",
-                          "name": "agile",
-                          "type": "link"
-                        },
-                        {
-                          "alt": "unarmed",
-                          "aonid": 719,
-                          "game-obj": "Traits",
-                          "name": "unarmed",
-                          "type": "link"
-                        },
-                        {
-                          "alt": "Grab",
-                          "aonid": 45,
-                          "game-obj": "MonsterAbilities",
-                          "name": "Grab",
-                          "type": "link"
-                        }
-                      ],
-                      "name": "Claws",
-                      "subtype": "ability",
-                      "text": "If the creature had hands, it gains a claw Strike (an agile unarmed attack that deals slashing damage plus Grab). If it had any agile attacks, the damage dealt by its claws should be roughly the same as the damage dealt by those attacks. If it had only non-agile attacks, its claws should deal three-quarters that damage.",
-                      "type": "stat_block_section"
-                    },
-                    {
-                      "ability_category": "offensive",
-                      "ability_type": "ability",
-                      "name": "Jaws",
-                      "subtype": "ability",
-                      "text": "If the creature had a mouth, it gains a jaws Strike (an unarmed attack that deals slashing damage). The damage amount should be the same as the creature's non-agile attacks.",
-                      "type": "stat_block_section"
-                    },
-                    {
-                      "ability_category": "offensive",
-                      "ability_type": "ability",
-                      "action_type": {
-                        "name": "One Action",
-                        "subtype": "action_type",
-                        "type": "stat_block_section"
-                      },
-                      "effect": "The ghoul devours a chunk of the corpse and regains 1d6 Hit Points plus 1d6 for every 2 levels the ghoul has. It can regain Hit Points from any given corpse only once.",
-                      "links": [
-                        {
-                          "alt": "manipulate",
-                          "aonid": 2229,
-                          "game-obj": "Actions",
-                          "name": "manipulate",
-                          "type": "link"
-                        }
-                      ],
-                      "name": "Consume Flesh",
-                      "requirement": "The ghoul is adjacent to the corpse of a creature that died within the last hour",
-                      "subtype": "ability",
-                      "text": "(manipulate);",
-                      "type": "stat_block_section"
-                    },
-                    {
-                      "ability_category": "offensive",
-                      "ability_type": "ability",
-                      "action_type": {
-                        "name": "One Action",
-                        "subtype": "action_type",
-                        "type": "stat_block_section"
-                      },
-                      "effect": "The ghoul whispers dark thoughts and vile cravings into the creature's ears. The creature must save against the forbidden cravings curse.",
-                      "links": [
-                        {
-                          "alt": "grabbed",
-                          "aonid": 77,
-                          "game-obj": "Conditions",
-                          "name": "grabbed",
-                          "type": "link"
-                        },
-                        {
-                          "alt": "paralyzed",
-                          "aonid": 85,
-                          "game-obj": "Conditions",
-                          "name": "paralyzed",
-                          "type": "link"
-                        },
-                        {
-                          "alt": "restrained",
-                          "aonid": 90,
-                          "game-obj": "Conditions",
-                          "name": "restrained",
-                          "type": "link"
-                        },
-                        {
-                          "alt": "unconscious",
-                          "aonid": 95,
-                          "game-obj": "Conditions",
-                          "name": "unconscious",
-                          "type": "link"
-                        }
-                      ],
-                      "name": "Ghoul Whispers",
-                      "requirement": "A grabbed, paralyzed, restrained, or unconscious creature is within the ghoul's reach",
-                      "subtype": "ability",
-                      "traits": [
-                        {
-                          "alternate_link": {
-                            "alternate_type": "legacy",
-                            "aonid": 16,
-                            "game-obj": "Traits",
-                            "type": "alternate_link"
-                          },
-                          "edition": "remastered",
-                          "game-id": "84c09922ddd30f2144494f2cb6f19412",
-                          "game-obj": "Traits",
-                          "name": "Auditory",
-                          "sources": [
-                            {
-                              "errata": {
-                                "alt": "2.0",
-                                "aonid": 216,
-                                "game-obj": "Sources",
-                                "name": "2.0",
-                                "type": "link"
-                              },
-                              "link": {
-                                "alt": "Player Core pg. 453",
-                                "aonid": 216,
-                                "game-obj": "Sources",
-                                "name": "Player Core pg. 453",
-                                "type": "link"
-                              },
-                              "name": "Player Core",
-                              "page": 453,
-                              "type": "source"
-                            }
-                          ],
-                          "text": "Auditory actions and effects rely on sound. An action with the auditory trait can be successfully performed only if the creature using the action can speak or otherwise produce the required sounds. A spell or effect with the auditory trait has its effect only if the target can hear it. This applies only to sound-based parts of the effect, as determined by the GM. This is different from a sonic effect, which still affects targets who can\u2019t hear it (such as deaf targets) as long as the effect itself makes sound.",
-                          "type": "trait"
-                        },
-                        {
-                          "alternate_link": {
-                            "alternate_type": "legacy",
-                            "aonid": 101,
-                            "game-obj": "Traits",
-                            "type": "alternate_link"
-                          },
-                          "edition": "remastered",
-                          "game-id": "c1c0a189dd3d1a3d7c5daf9a6bafba49",
-                          "game-obj": "Traits",
-                          "name": "Linguistic",
-                          "sources": [
-                            {
-                              "errata": {
-                                "alt": "2.0",
-                                "aonid": 216,
-                                "game-obj": "Sources",
-                                "name": "2.0",
-                                "type": "link"
-                              },
-                              "link": {
-                                "alt": "Player Core pg. 458",
-                                "aonid": 216,
-                                "game-obj": "Sources",
-                                "name": "Player Core pg. 458",
-                                "type": "link"
-                              },
-                              "name": "Player Core",
-                              "page": 458,
-                              "type": "source"
-                            }
-                          ],
-                          "text": "An effect with this trait depends on language comprehension. A linguistic effect that targets a creature works only if the target understands the language you are using.",
-                          "type": "trait"
-                        },
-                        {
-                          "alternate_link": {
-                            "alternate_type": "legacy",
-                            "aonid": 120,
-                            "game-obj": "Traits",
-                            "type": "alternate_link"
-                          },
-                          "edition": "remastered",
-                          "game-id": "a9126c150baeaac5ec247ce82c9b8ce2",
-                          "game-obj": "Traits",
-                          "name": "Occult",
-                          "sources": [
-                            {
-                              "errata": {
-                                "alt": "2.0",
-                                "aonid": 216,
-                                "game-obj": "Sources",
-                                "name": "2.0",
-                                "type": "link"
-                              },
-                              "link": {
-                                "alt": "Player Core pg. 459",
-                                "aonid": 216,
-                                "game-obj": "Sources",
-                                "name": "Player Core pg. 459",
-                                "type": "link"
-                              },
-                              "name": "Player Core",
-                              "page": 459,
-                              "type": "source"
-                            }
-                          ],
-                          "text": "This magic comes from the occult tradition, calling upon bizarre and ephemeral mysteries. Anything with this trait is magical.  \n  \nA creature with this trait is primarily constituted of or has a strong connection to occult magic.",
-                          "type": "trait"
-                        }
-                      ],
-                      "type": "stat_block_section"
-                    },
-                    {
-                      "ability_category": "special_sense",
-                      "ability_type": "affliction",
-                      "links": [
-                        {
-                          "alt": "high spell DC for the ghoul's level",
-                          "aonid": 2899,
-                          "game-obj": "Rules",
-                          "name": "high spell DC for the ghoul's level",
-                          "type": "link"
-                        }
-                      ],
-                      "name": "Forbidden Cravings",
-                      "saving_throw": [
-                        {
-                          "save_type": "Will",
-                          "subtype": "save_dc",
-                          "text": "Will, using the high spell DC for the ghoul's level",
-                          "type": "stat_block_section"
-                        }
-                      ],
-                      "stages": [
-                        {
-                          "name": "Stage 1",
-                          "subtype": "affliction_stage",
-                          "text": "carrier with no ill effects (1 day)",
-                          "type": "stat_block_section"
-                        },
-                        {
-                          "name": "Stage 2",
-                          "subtype": "affliction_stage",
-                          "text": "2d6 void damage and the target is sickened 1 until it consumes raw meat (1 day)",
-                          "type": "stat_block_section"
-                        },
-                        {
-                          "name": "Stage 3",
-                          "subtype": "affliction_stage",
-                          "text": "as stage 2",
-                          "type": "stat_block_section"
-                        },
-                        {
-                          "name": "Stage 4",
-                          "subtype": "affliction_stage",
-                          "text": "as stage 2 unless the target has consumed raw meat in the past 24 hours, then it takes 4d6 void damage and is sickened 2 until it consumes raw meat",
-                          "type": "stat_block_section"
-                        },
-                        {
-                          "name": "Stage 5",
-                          "subtype": "affliction_stage",
-                          "text": "if the creature has eaten raw meat in the past 24 hours, it dies and rises as a ghoul, if not, it returns to stage 4",
-                          "type": "stat_block_section"
-                        }
-                      ],
-                      "subtype": "ability",
-                      "text": "A creature can still eat and drink while sickened by this curse;",
-                      "traits": [
-                        {
-                          "alternate_link": {
-                            "alternate_type": "legacy",
-                            "aonid": 38,
-                            "game-obj": "Traits",
-                            "type": "alternate_link"
-                          },
-                          "edition": "remastered",
-                          "game-id": "d108d452587889359960cb6377f62982",
-                          "game-obj": "Traits",
-                          "name": "Curse",
-                          "sources": [
-                            {
-                              "errata": {
-                                "alt": "2.0",
-                                "aonid": 216,
-                                "game-obj": "Sources",
-                                "name": "2.0",
-                                "type": "link"
-                              },
-                              "link": {
-                                "alt": "Player Core pg. 454",
-                                "aonid": 216,
-                                "game-obj": "Sources",
-                                "name": "Player Core pg. 454",
-                                "type": "link"
-                              },
-                              "name": "Player Core",
-                              "page": 454,
-                              "type": "source"
-                            }
-                          ],
-                          "text": "A curse is an effect that places some long-term affliction on a creature. Curses are always magical and are typically the result of a spell or trap. Effects with this trait can be removed only by effects that specifically target curses.",
-                          "type": "trait"
-                        }
-                      ],
-                      "type": "stat_block_section"
-                    },
-                    {
-                      "ability_category": "offensive",
-                      "ability_type": "ability",
-                      "effect": "The ghoul calls upon knowledge it retains from one creature it has consumed in the past 7 days. The ghoul attempts a skill check using a skill in which the consumed creature was trained (if it's unclear whether the creature was trained, the GM decides). The ghoul is treated  as trained and uses the high skill modifier for the ghoul's level. This takes the same amount of actions or time as usual for the check.",
-                      "frequency": "once per hour",
-                      "links": [
-                        {
-                          "alt": "high skill modifier for the ghoul's level",
-                          "aonid": 2885,
-                          "game-obj": "Rules",
-                          "name": "high skill modifier for the ghoul's level",
-                          "type": "link"
-                        }
-                      ],
-                      "name": "Grave Knowledge",
-                      "subtype": "ability",
-                      "traits": [
-                        {
-                          "alternate_link": {
-                            "alternate_type": "legacy",
-                            "aonid": 120,
-                            "game-obj": "Traits",
-                            "type": "alternate_link"
-                          },
-                          "edition": "remastered",
-                          "game-id": "a9126c150baeaac5ec247ce82c9b8ce2",
-                          "game-obj": "Traits",
-                          "name": "Occult",
-                          "sources": [
-                            {
-                              "errata": {
-                                "alt": "2.0",
-                                "aonid": 216,
-                                "game-obj": "Sources",
-                                "name": "2.0",
-                                "type": "link"
-                              },
-                              "link": {
-                                "alt": "Player Core pg. 459",
-                                "aonid": 216,
-                                "game-obj": "Sources",
-                                "name": "Player Core pg. 459",
-                                "type": "link"
-                              },
-                              "name": "Player Core",
-                              "page": 459,
-                              "type": "source"
-                            }
-                          ],
-                          "text": "This magic comes from the occult tradition, calling upon bizarre and ephemeral mysteries. Anything with this trait is magical.  \n  \nA creature with this trait is primarily constituted of or has a strong connection to occult magic.",
-                          "type": "trait"
-                        }
-                      ],
-                      "type": "stat_block_section"
-                    },
-                    {
-                      "ability_category": "offensive",
-                      "ability_type": "ability",
-                      "action_type": {
-                        "name": "One Action",
-                        "subtype": "action_type",
-                        "type": "stat_block_section"
-                      },
-                      "name": "Swift Leap",
-                      "subtype": "ability",
-                      "text": "The ghoul jumps up to half its Speed. This movement doesn't trigger reactions.",
-                      "traits": [
-                        {
-                          "alternate_link": {
-                            "alternate_type": "legacy",
-                            "aonid": 114,
-                            "game-obj": "Traits",
-                            "type": "alternate_link"
-                          },
-                          "edition": "remastered",
-                          "game-id": "43fcaf1d1171371e823b967f56d0b7a2",
-                          "game-obj": "Traits",
-                          "name": "Move",
-                          "sources": [
-                            {
-                              "errata": {
-                                "alt": "2.0",
-                                "aonid": 216,
-                                "game-obj": "Sources",
-                                "name": "2.0",
-                                "type": "link"
-                              },
-                              "link": {
-                                "alt": "Player Core pg. 458",
-                                "aonid": 216,
-                                "game-obj": "Sources",
-                                "name": "Player Core pg. 458",
-                                "type": "link"
-                              },
-                              "name": "Player Core",
-                              "page": 458,
-                              "type": "source"
-                            }
-                          ],
-                          "text": "An action with this trait involves moving from one space to another.",
-                          "type": "trait"
-                        }
-                      ],
-                      "type": "stat_block_section"
-                    }
-                  ],
                   "change_category": "abilities",
                   "effects": [
                     {
                       "operation": "add_items",
-                      "source": "$.monster_family.subtypes[*].changes[*].abilities",
+                      "source": "$.sections[?(@.name=='Ghoul Abilities')].abilities",
                       "target": "$.defense.automatic_abilities"
                     }
                   ],
@@ -750,16 +481,226 @@
                       "game-obj": "Rules",
                       "name": "moderate spell DC for the ghoul's level",
                       "type": "link"
+                    },
+                    {
+                      "alt": "agile",
+                      "aonid": 526,
+                      "game-obj": "Traits",
+                      "name": "agile",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "unarmed",
+                      "aonid": 719,
+                      "game-obj": "Traits",
+                      "name": "unarmed",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "Grab",
+                      "aonid": 45,
+                      "game-obj": "MonsterAbilities",
+                      "name": "Grab",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "manipulate",
+                      "aonid": 2229,
+                      "game-obj": "Actions",
+                      "name": "manipulate",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "auditory",
+                      "aonid": 541,
+                      "game-obj": "Traits",
+                      "name": "auditory",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "linguistic",
+                      "aonid": 642,
+                      "game-obj": "Traits",
+                      "name": "linguistic",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "occult",
+                      "aonid": 662,
+                      "game-obj": "Traits",
+                      "name": "occult",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "grabbed",
+                      "aonid": 77,
+                      "game-obj": "Conditions",
+                      "name": "grabbed",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "paralyzed",
+                      "aonid": 85,
+                      "game-obj": "Conditions",
+                      "name": "paralyzed",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "restrained",
+                      "aonid": 90,
+                      "game-obj": "Conditions",
+                      "name": "restrained",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "unconscious",
+                      "aonid": 95,
+                      "game-obj": "Conditions",
+                      "name": "unconscious",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "curse",
+                      "aonid": 566,
+                      "game-obj": "Traits",
+                      "name": "curse",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "high spell DC for the ghoul's level",
+                      "aonid": 2899,
+                      "game-obj": "Rules",
+                      "name": "high spell DC for the ghoul's level",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "occult",
+                      "aonid": 662,
+                      "game-obj": "Traits",
+                      "name": "occult",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "high skill modifier for the ghoul's level",
+                      "aonid": 2885,
+                      "game-obj": "Rules",
+                      "name": "high skill modifier for the ghoul's level",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "move",
+                      "aonid": 658,
+                      "game-obj": "Traits",
+                      "name": "move",
+                      "type": "link"
                     }
                   ],
                   "subtype": "change",
                   "text": "Ghoul Abilities",
                   "type": "stat_block_section"
+                },
+                {
+                  "change_category": "immunities",
+                  "effects": [
+                    {
+                      "item": {
+                        "name": "bleed",
+                        "subtype": "immunity",
+                        "type": "stat_block_section"
+                      },
+                      "operation": "add_item",
+                      "target": "$.defense.hitpoints[*].immunities"
+                    },
+                    {
+                      "item": {
+                        "name": "death effects",
+                        "subtype": "immunity",
+                        "type": "stat_block_section"
+                      },
+                      "operation": "add_item",
+                      "target": "$.defense.hitpoints[*].immunities"
+                    },
+                    {
+                      "item": {
+                        "name": "disease",
+                        "subtype": "immunity",
+                        "type": "stat_block_section"
+                      },
+                      "operation": "add_item",
+                      "target": "$.defense.hitpoints[*].immunities"
+                    },
+                    {
+                      "item": {
+                        "name": "paralyzed",
+                        "subtype": "immunity",
+                        "type": "stat_block_section"
+                      },
+                      "operation": "add_item",
+                      "target": "$.defense.hitpoints[*].immunities"
+                    },
+                    {
+                      "item": {
+                        "name": "poison",
+                        "subtype": "immunity",
+                        "type": "stat_block_section"
+                      },
+                      "operation": "add_item",
+                      "target": "$.defense.hitpoints[*].immunities"
+                    },
+                    {
+                      "item": {
+                        "name": "unconscious",
+                        "subtype": "immunity",
+                        "type": "stat_block_section"
+                      },
+                      "operation": "add_item",
+                      "target": "$.defense.hitpoints[*].immunities"
+                    }
+                  ],
+                  "links": [
+                    {
+                      "alt": "death",
+                      "aonid": 571,
+                      "game-obj": "Traits",
+                      "name": "death",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "disease",
+                      "aonid": 578,
+                      "game-obj": "Traits",
+                      "name": "disease",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "paralyzed",
+                      "aonid": 85,
+                      "game-obj": "Conditions",
+                      "name": "paralyzed",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "poison",
+                      "aonid": 669,
+                      "game-obj": "Traits",
+                      "name": "poison",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "unconscious",
+                      "aonid": 95,
+                      "game-obj": "Conditions",
+                      "name": "unconscious",
+                      "type": "link"
+                    }
+                  ],
+                  "subtype": "change",
+                  "text": "**Immunities** bleed, death effects, disease, paralyzed, poison, unconscious",
+                  "type": "stat_block_section"
                 }
               ],
               "name": "Ghoul Abilities",
               "subtype": "monster_family",
-              "text": "A ghoul gains the undead and ghoul traits, and it usually becomes unholy. If the base creature has any abilities that come from it being a living creature, it loses them. It also loses any traits that represent its life as a living creature, such as human and humanoid. You might also need to adjust abilities that conflict with the theme of a ghoul. All ghouls gain the following abilities. The save DC for all abilities uses the high spell DC of the ghoul's level.  \n  \nDarkvision  \nVoid Healing  \n Immunities bleed, death effects, disease, paralyzed, poison, unconscious  \nStench (aura, olfactory) 10 feet. Use the moderate spell DC for the ghoul's level.",
               "type": "stat_block_section"
             }
           ],
@@ -791,6 +732,1045 @@
               }
             ],
             "text": "The monsters in this section are built from the ground up. Custom-building ghouls is recommended if you have time, using the special abilities listed here but creating the other statistics to match what you want the ghoul to be. You can also turn a living creature into a ghoul by completing the following steps. First, increase the creature's level by 1 and change its statistics as follows.",
+            "type": "section"
+          },
+          {
+            "abilities": [
+              {
+                "ability_category": "special_sense",
+                "ability_type": "ability",
+                "link": {
+                  "alt": "Darkvision",
+                  "aonid": 59,
+                  "game-obj": "MonsterAbilities",
+                  "name": "Darkvision",
+                  "type": "link"
+                },
+                "name": "Darkvision",
+                "subtype": "ability",
+                "type": "stat_block_section",
+                "universal_monster_ability": {
+                  "ability_type": "universal_monster_ability",
+                  "aonid": 59,
+                  "edition": "remastered",
+                  "game-id": "8ec277ab70576ba965a6c33f34a8773e",
+                  "game-obj": "MonsterAbilities",
+                  "links": [
+                    {
+                      "alt": "darkvision",
+                      "aonid": 415,
+                      "game-obj": "Rules",
+                      "name": "darkvision",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "darkness",
+                      "aonid": 409,
+                      "game-obj": "Rules",
+                      "name": "darkness",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "dim light",
+                      "aonid": 408,
+                      "game-obj": "Rules",
+                      "name": "dim light",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "darkness",
+                      "aonid": 1480,
+                      "game-obj": "Spells",
+                      "name": "darkness",
+                      "type": "link"
+                    }
+                  ],
+                  "name": "Darkvision",
+                  "sources": [
+                    {
+                      "errata": {
+                        "alt": "1.1",
+                        "aonid": 221,
+                        "game-obj": "Sources",
+                        "name": "1.1",
+                        "type": "link"
+                      },
+                      "link": {
+                        "alt": "Monster Core pg. 359",
+                        "aonid": 221,
+                        "game-obj": "Sources",
+                        "name": "Monster Core pg. 359",
+                        "type": "link"
+                      },
+                      "name": "Monster Core",
+                      "page": 359,
+                      "type": "source"
+                    }
+                  ],
+                  "text": "A monster with darkvision can see perfectly well in areas of darkness and dim light, though such vision is in black and white only. Some forms of magical darkness, such as a 4th-level *darkness* spell, block normal darkvision. A monster with greater darkvision, however, can see through even these forms of magical darkness.",
+                  "type": "ability"
+                }
+              },
+              {
+                "ability_category": "hp_automatic",
+                "ability_type": "ability",
+                "link": {
+                  "alt": "Void Healing",
+                  "aonid": 83,
+                  "game-obj": "MonsterAbilities",
+                  "name": "Void Healing",
+                  "type": "link"
+                },
+                "name": "Void Healing",
+                "subtype": "ability",
+                "type": "stat_block_section",
+                "universal_monster_ability": {
+                  "ability_type": "universal_monster_ability",
+                  "aonid": 83,
+                  "edition": "remastered",
+                  "game-id": "ebe30e9ccb052cef2a000a746b7233e9",
+                  "game-obj": "MonsterAbilities",
+                  "links": [
+                    {
+                      "alt": "vitality",
+                      "aonid": 509,
+                      "game-obj": "Traits",
+                      "name": "vitality",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "healing",
+                      "aonid": 623,
+                      "game-obj": "Traits",
+                      "name": "healing",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "void",
+                      "aonid": 510,
+                      "game-obj": "Traits",
+                      "name": "void",
+                      "type": "link"
+                    }
+                  ],
+                  "name": "Void Healing",
+                  "sources": [
+                    {
+                      "errata": {
+                        "alt": "1.1",
+                        "aonid": 221,
+                        "game-obj": "Sources",
+                        "name": "1.1",
+                        "type": "link"
+                      },
+                      "link": {
+                        "alt": "Monster Core pg. 360",
+                        "aonid": 221,
+                        "game-obj": "Sources",
+                        "name": "Monster Core pg. 360",
+                        "type": "link"
+                      },
+                      "name": "Monster Core",
+                      "page": 360,
+                      "type": "source"
+                    }
+                  ],
+                  "text": "A creature with void healing draws health from void energy rather than vitality energy. It is damaged by vitality damage and is not healed by healing vitality effects. It does not take void damage, and it is healed by void effects that heal undead.",
+                  "type": "ability"
+                }
+              },
+              {
+                "ability_type": "ability",
+                "link": {
+                  "alt": "Stench",
+                  "aonid": 76,
+                  "game-obj": "MonsterAbilities",
+                  "name": "Stench",
+                  "type": "link"
+                },
+                "links": [
+                  {
+                    "alt": "moderate spell DC for the ghoul's level",
+                    "aonid": 2899,
+                    "game-obj": "Rules",
+                    "name": "moderate spell DC for the ghoul's level",
+                    "type": "link"
+                  }
+                ],
+                "name": "Stench",
+                "range": {
+                  "range": 10,
+                  "subtype": "range",
+                  "text": "10 feet",
+                  "type": "stat_block_section",
+                  "unit": "feet"
+                },
+                "subtype": "ability",
+                "text": "Use the moderate spell DC for the ghoul's level.",
+                "traits": [
+                  {
+                    "alternate_link": {
+                      "alternate_type": "legacy",
+                      "aonid": 206,
+                      "game-obj": "Traits",
+                      "type": "alternate_link"
+                    },
+                    "edition": "remastered",
+                    "game-id": "5315505cfd3f3ba2685e9747898193b2",
+                    "game-obj": "Traits",
+                    "name": "Aura",
+                    "sources": [
+                      {
+                        "errata": {
+                          "alt": "2.0",
+                          "aonid": 216,
+                          "game-obj": "Sources",
+                          "name": "2.0",
+                          "type": "link"
+                        },
+                        "link": {
+                          "alt": "Player Core pg. 453",
+                          "aonid": 216,
+                          "game-obj": "Sources",
+                          "name": "Player Core pg. 453",
+                          "type": "link"
+                        },
+                        "name": "Player Core",
+                        "page": 453,
+                        "type": "source"
+                      }
+                    ],
+                    "text": "An aura is an emanation that continually ebbs out from you, affecting creatures within a certain radius. Aura can also refer to the magical signature of an item.",
+                    "type": "trait"
+                  },
+                  {
+                    "alternate_link": {
+                      "alternate_type": "legacy",
+                      "aonid": 246,
+                      "game-obj": "Traits",
+                      "type": "alternate_link"
+                    },
+                    "edition": "remastered",
+                    "game-id": "1612b09b1aa256bf5512a119600505a6",
+                    "game-obj": "Traits",
+                    "name": "Olfactory",
+                    "sources": [
+                      {
+                        "errata": {
+                          "alt": "2.0",
+                          "aonid": 216,
+                          "game-obj": "Sources",
+                          "name": "2.0",
+                          "type": "link"
+                        },
+                        "link": {
+                          "alt": "Player Core pg. 459",
+                          "aonid": 216,
+                          "game-obj": "Sources",
+                          "name": "Player Core pg. 459",
+                          "type": "link"
+                        },
+                        "name": "Player Core",
+                        "page": 459,
+                        "type": "source"
+                      }
+                    ],
+                    "text": "An olfactory effect can affect only creatures that can smell it. This applies only to olfactory parts of the effect, as determined by the GM.",
+                    "type": "trait"
+                  }
+                ],
+                "type": "stat_block_section",
+                "universal_monster_ability": {
+                  "ability_type": "universal_monster_ability",
+                  "aonid": 76,
+                  "edition": "remastered",
+                  "game-id": "84b6ec99f4ecdeb47e51d74db2ad2de5",
+                  "game-obj": "MonsterAbilities",
+                  "links": [
+                    {
+                      "alt": "sickened 1",
+                      "aonid": 91,
+                      "game-obj": "Conditions",
+                      "name": "sickened 1",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "sickened",
+                      "aonid": 91,
+                      "game-obj": "Conditions",
+                      "name": "sickened",
+                      "type": "link"
+                    }
+                  ],
+                  "name": "Stench",
+                  "sources": [
+                    {
+                      "errata": {
+                        "alt": "1.1",
+                        "aonid": 221,
+                        "game-obj": "Sources",
+                        "name": "1.1",
+                        "type": "link"
+                      },
+                      "link": {
+                        "alt": "Monster Core pg. 360",
+                        "aonid": 221,
+                        "game-obj": "Sources",
+                        "name": "Monster Core pg. 360",
+                        "type": "link"
+                      },
+                      "name": "Monster Core",
+                      "page": 360,
+                      "type": "source"
+                    }
+                  ],
+                  "text": "A creature entering the aura or starting its turn in the area must succeed at a Fortitude save or become sickened 1 (plus slowed 1 as long as it's sickened on a critical failure). A creature that succeeds at its save or recovers from being sickened is temporarily immune to all stench auras for 1 minute.",
+                  "traits": [
+                    {
+                      "alternate_link": {
+                        "alternate_type": "legacy",
+                        "aonid": 206,
+                        "game-obj": "Traits",
+                        "type": "alternate_link"
+                      },
+                      "edition": "remastered",
+                      "game-id": "5315505cfd3f3ba2685e9747898193b2",
+                      "game-obj": "Traits",
+                      "name": "Aura",
+                      "sources": [
+                        {
+                          "errata": {
+                            "alt": "2.0",
+                            "aonid": 216,
+                            "game-obj": "Sources",
+                            "name": "2.0",
+                            "type": "link"
+                          },
+                          "link": {
+                            "alt": "Player Core pg. 453",
+                            "aonid": 216,
+                            "game-obj": "Sources",
+                            "name": "Player Core pg. 453",
+                            "type": "link"
+                          },
+                          "name": "Player Core",
+                          "page": 453,
+                          "type": "source"
+                        }
+                      ],
+                      "text": "An aura is an emanation that continually ebbs out from you, affecting creatures within a certain radius. Aura can also refer to the magical signature of an item.",
+                      "type": "trait"
+                    },
+                    {
+                      "alternate_link": {
+                        "alternate_type": "legacy",
+                        "aonid": 246,
+                        "game-obj": "Traits",
+                        "type": "alternate_link"
+                      },
+                      "edition": "remastered",
+                      "game-id": "1612b09b1aa256bf5512a119600505a6",
+                      "game-obj": "Traits",
+                      "name": "Olfactory",
+                      "sources": [
+                        {
+                          "errata": {
+                            "alt": "2.0",
+                            "aonid": 216,
+                            "game-obj": "Sources",
+                            "name": "2.0",
+                            "type": "link"
+                          },
+                          "link": {
+                            "alt": "Player Core pg. 459",
+                            "aonid": 216,
+                            "game-obj": "Sources",
+                            "name": "Player Core pg. 459",
+                            "type": "link"
+                          },
+                          "name": "Player Core",
+                          "page": 459,
+                          "type": "source"
+                        }
+                      ],
+                      "text": "An olfactory effect can affect only creatures that can smell it. This applies only to olfactory parts of the effect, as determined by the GM.",
+                      "type": "trait"
+                    }
+                  ],
+                  "type": "ability"
+                }
+              },
+              {
+                "ability_category": "offensive",
+                "ability_type": "ability",
+                "name": "Burrow",
+                "subtype": "ability",
+                "text": "The ghoul gains a burrow speed of 5 feet.",
+                "type": "stat_block_section"
+              },
+              {
+                "ability_category": "offensive",
+                "ability_type": "ability",
+                "links": [
+                  {
+                    "alt": "agile",
+                    "aonid": 526,
+                    "game-obj": "Traits",
+                    "name": "agile",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "unarmed",
+                    "aonid": 719,
+                    "game-obj": "Traits",
+                    "name": "unarmed",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "Grab",
+                    "aonid": 45,
+                    "game-obj": "MonsterAbilities",
+                    "name": "Grab",
+                    "type": "link"
+                  }
+                ],
+                "name": "Claws",
+                "subtype": "ability",
+                "text": "If the creature had hands, it gains a claw Strike (an agile unarmed attack that deals slashing damage plus Grab). If it had any agile attacks, the damage dealt by its claws should be roughly the same as the damage dealt by those attacks. If it had only non-agile attacks, its claws should deal three-quarters that damage.",
+                "type": "stat_block_section"
+              },
+              {
+                "ability_category": "offensive",
+                "ability_type": "ability",
+                "name": "Jaws",
+                "subtype": "ability",
+                "text": "If the creature had a mouth, it gains a jaws Strike (an unarmed attack that deals slashing damage). The damage amount should be the same as the creature's non-agile attacks.",
+                "type": "stat_block_section"
+              },
+              {
+                "ability_category": "offensive",
+                "ability_type": "ability",
+                "action_type": {
+                  "name": "One Action",
+                  "subtype": "action_type",
+                  "type": "stat_block_section"
+                },
+                "effect": "The ghoul devours a chunk of the corpse and regains 1d6 Hit Points plus 1d6 for every 2 levels the ghoul has. It can regain Hit Points from any given corpse only once.",
+                "links": [
+                  {
+                    "alt": "manipulate",
+                    "aonid": 2229,
+                    "game-obj": "Actions",
+                    "name": "manipulate",
+                    "type": "link"
+                  }
+                ],
+                "name": "Consume Flesh",
+                "requirement": "The ghoul is adjacent to the corpse of a creature that died within the last hour",
+                "subtype": "ability",
+                "text": "(manipulate);",
+                "type": "stat_block_section"
+              },
+              {
+                "ability_category": "offensive",
+                "ability_type": "ability",
+                "action_type": {
+                  "name": "One Action",
+                  "subtype": "action_type",
+                  "type": "stat_block_section"
+                },
+                "effect": "The ghoul whispers dark thoughts and vile cravings into the creature's ears. The creature must save against the forbidden cravings curse.",
+                "links": [
+                  {
+                    "alt": "grabbed",
+                    "aonid": 77,
+                    "game-obj": "Conditions",
+                    "name": "grabbed",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "paralyzed",
+                    "aonid": 85,
+                    "game-obj": "Conditions",
+                    "name": "paralyzed",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "restrained",
+                    "aonid": 90,
+                    "game-obj": "Conditions",
+                    "name": "restrained",
+                    "type": "link"
+                  },
+                  {
+                    "alt": "unconscious",
+                    "aonid": 95,
+                    "game-obj": "Conditions",
+                    "name": "unconscious",
+                    "type": "link"
+                  }
+                ],
+                "name": "Ghoul Whispers",
+                "requirement": "A grabbed, paralyzed, restrained, or unconscious creature is within the ghoul's reach",
+                "subtype": "ability",
+                "traits": [
+                  {
+                    "alternate_link": {
+                      "alternate_type": "legacy",
+                      "aonid": 16,
+                      "game-obj": "Traits",
+                      "type": "alternate_link"
+                    },
+                    "edition": "remastered",
+                    "game-id": "84c09922ddd30f2144494f2cb6f19412",
+                    "game-obj": "Traits",
+                    "name": "Auditory",
+                    "sources": [
+                      {
+                        "errata": {
+                          "alt": "2.0",
+                          "aonid": 216,
+                          "game-obj": "Sources",
+                          "name": "2.0",
+                          "type": "link"
+                        },
+                        "link": {
+                          "alt": "Player Core pg. 453",
+                          "aonid": 216,
+                          "game-obj": "Sources",
+                          "name": "Player Core pg. 453",
+                          "type": "link"
+                        },
+                        "name": "Player Core",
+                        "page": 453,
+                        "type": "source"
+                      }
+                    ],
+                    "text": "Auditory actions and effects rely on sound. An action with the auditory trait can be successfully performed only if the creature using the action can speak or otherwise produce the required sounds. A spell or effect with the auditory trait has its effect only if the target can hear it. This applies only to sound-based parts of the effect, as determined by the GM. This is different from a sonic effect, which still affects targets who can\u2019t hear it (such as deaf targets) as long as the effect itself makes sound.",
+                    "type": "trait"
+                  },
+                  {
+                    "alternate_link": {
+                      "alternate_type": "legacy",
+                      "aonid": 101,
+                      "game-obj": "Traits",
+                      "type": "alternate_link"
+                    },
+                    "edition": "remastered",
+                    "game-id": "c1c0a189dd3d1a3d7c5daf9a6bafba49",
+                    "game-obj": "Traits",
+                    "name": "Linguistic",
+                    "sources": [
+                      {
+                        "errata": {
+                          "alt": "2.0",
+                          "aonid": 216,
+                          "game-obj": "Sources",
+                          "name": "2.0",
+                          "type": "link"
+                        },
+                        "link": {
+                          "alt": "Player Core pg. 458",
+                          "aonid": 216,
+                          "game-obj": "Sources",
+                          "name": "Player Core pg. 458",
+                          "type": "link"
+                        },
+                        "name": "Player Core",
+                        "page": 458,
+                        "type": "source"
+                      }
+                    ],
+                    "text": "An effect with this trait depends on language comprehension. A linguistic effect that targets a creature works only if the target understands the language you are using.",
+                    "type": "trait"
+                  },
+                  {
+                    "alternate_link": {
+                      "alternate_type": "legacy",
+                      "aonid": 120,
+                      "game-obj": "Traits",
+                      "type": "alternate_link"
+                    },
+                    "edition": "remastered",
+                    "game-id": "a9126c150baeaac5ec247ce82c9b8ce2",
+                    "game-obj": "Traits",
+                    "name": "Occult",
+                    "sources": [
+                      {
+                        "errata": {
+                          "alt": "2.0",
+                          "aonid": 216,
+                          "game-obj": "Sources",
+                          "name": "2.0",
+                          "type": "link"
+                        },
+                        "link": {
+                          "alt": "Player Core pg. 459",
+                          "aonid": 216,
+                          "game-obj": "Sources",
+                          "name": "Player Core pg. 459",
+                          "type": "link"
+                        },
+                        "name": "Player Core",
+                        "page": 459,
+                        "type": "source"
+                      }
+                    ],
+                    "text": "This magic comes from the occult tradition, calling upon bizarre and ephemeral mysteries. Anything with this trait is magical.  \n  \nA creature with this trait is primarily constituted of or has a strong connection to occult magic.",
+                    "type": "trait"
+                  }
+                ],
+                "type": "stat_block_section"
+              },
+              {
+                "ability_category": "offensive",
+                "ability_type": "affliction",
+                "links": [
+                  {
+                    "alt": "high spell DC for the ghoul's level",
+                    "aonid": 2899,
+                    "game-obj": "Rules",
+                    "name": "high spell DC for the ghoul's level",
+                    "type": "link"
+                  }
+                ],
+                "name": "Forbidden Cravings",
+                "saving_throw": [
+                  {
+                    "save_type": "Will",
+                    "subtype": "save_dc",
+                    "text": "Will, using the high spell DC for the ghoul's level",
+                    "type": "stat_block_section"
+                  }
+                ],
+                "stages": [
+                  {
+                    "name": "Stage 1",
+                    "subtype": "affliction_stage",
+                    "text": "carrier with no ill effects (1 day)",
+                    "type": "stat_block_section"
+                  },
+                  {
+                    "name": "Stage 2",
+                    "subtype": "affliction_stage",
+                    "text": "2d6 void damage and the target is sickened 1 until it consumes raw meat (1 day)",
+                    "type": "stat_block_section"
+                  },
+                  {
+                    "name": "Stage 3",
+                    "subtype": "affliction_stage",
+                    "text": "as stage 2",
+                    "type": "stat_block_section"
+                  },
+                  {
+                    "name": "Stage 4",
+                    "subtype": "affliction_stage",
+                    "text": "as stage 2 unless the target has consumed raw meat in the past 24 hours, then it takes 4d6 void damage and is sickened 2 until it consumes raw meat",
+                    "type": "stat_block_section"
+                  },
+                  {
+                    "name": "Stage 5",
+                    "subtype": "affliction_stage",
+                    "text": "if the creature has eaten raw meat in the past 24 hours, it dies and rises as a ghoul, if not, it returns to stage 4",
+                    "type": "stat_block_section"
+                  }
+                ],
+                "subtype": "ability",
+                "text": "A creature can still eat and drink while sickened by this curse;",
+                "traits": [
+                  {
+                    "alternate_link": {
+                      "alternate_type": "legacy",
+                      "aonid": 38,
+                      "game-obj": "Traits",
+                      "type": "alternate_link"
+                    },
+                    "edition": "remastered",
+                    "game-id": "d108d452587889359960cb6377f62982",
+                    "game-obj": "Traits",
+                    "name": "Curse",
+                    "sources": [
+                      {
+                        "errata": {
+                          "alt": "2.0",
+                          "aonid": 216,
+                          "game-obj": "Sources",
+                          "name": "2.0",
+                          "type": "link"
+                        },
+                        "link": {
+                          "alt": "Player Core pg. 454",
+                          "aonid": 216,
+                          "game-obj": "Sources",
+                          "name": "Player Core pg. 454",
+                          "type": "link"
+                        },
+                        "name": "Player Core",
+                        "page": 454,
+                        "type": "source"
+                      }
+                    ],
+                    "text": "A curse is an effect that places some long-term affliction on a creature. Curses are always magical and are typically the result of a spell or trap. Effects with this trait can be removed only by effects that specifically target curses.",
+                    "type": "trait"
+                  }
+                ],
+                "type": "stat_block_section"
+              },
+              {
+                "ability_category": "offensive",
+                "ability_type": "ability",
+                "effect": "The ghoul calls upon knowledge it retains from one creature it has consumed in the past 7 days. The ghoul attempts a skill check using a skill in which the consumed creature was trained (if it's unclear whether the creature was trained, the GM decides). The ghoul is treated  as trained and uses the high skill modifier for the ghoul's level. This takes the same amount of actions or time as usual for the check.",
+                "frequency": "once per hour",
+                "links": [
+                  {
+                    "alt": "high skill modifier for the ghoul's level",
+                    "aonid": 2885,
+                    "game-obj": "Rules",
+                    "name": "high skill modifier for the ghoul's level",
+                    "type": "link"
+                  }
+                ],
+                "name": "Grave Knowledge",
+                "subtype": "ability",
+                "traits": [
+                  {
+                    "alternate_link": {
+                      "alternate_type": "legacy",
+                      "aonid": 120,
+                      "game-obj": "Traits",
+                      "type": "alternate_link"
+                    },
+                    "edition": "remastered",
+                    "game-id": "a9126c150baeaac5ec247ce82c9b8ce2",
+                    "game-obj": "Traits",
+                    "name": "Occult",
+                    "sources": [
+                      {
+                        "errata": {
+                          "alt": "2.0",
+                          "aonid": 216,
+                          "game-obj": "Sources",
+                          "name": "2.0",
+                          "type": "link"
+                        },
+                        "link": {
+                          "alt": "Player Core pg. 459",
+                          "aonid": 216,
+                          "game-obj": "Sources",
+                          "name": "Player Core pg. 459",
+                          "type": "link"
+                        },
+                        "name": "Player Core",
+                        "page": 459,
+                        "type": "source"
+                      }
+                    ],
+                    "text": "This magic comes from the occult tradition, calling upon bizarre and ephemeral mysteries. Anything with this trait is magical.  \n  \nA creature with this trait is primarily constituted of or has a strong connection to occult magic.",
+                    "type": "trait"
+                  }
+                ],
+                "type": "stat_block_section"
+              },
+              {
+                "ability_category": "offensive",
+                "ability_type": "ability",
+                "action_type": {
+                  "name": "One Action",
+                  "subtype": "action_type",
+                  "type": "stat_block_section"
+                },
+                "name": "Swift Leap",
+                "subtype": "ability",
+                "text": "The ghoul jumps up to half its Speed. This movement doesn't trigger reactions.",
+                "traits": [
+                  {
+                    "alternate_link": {
+                      "alternate_type": "legacy",
+                      "aonid": 114,
+                      "game-obj": "Traits",
+                      "type": "alternate_link"
+                    },
+                    "edition": "remastered",
+                    "game-id": "43fcaf1d1171371e823b967f56d0b7a2",
+                    "game-obj": "Traits",
+                    "name": "Move",
+                    "sources": [
+                      {
+                        "errata": {
+                          "alt": "2.0",
+                          "aonid": 216,
+                          "game-obj": "Sources",
+                          "name": "2.0",
+                          "type": "link"
+                        },
+                        "link": {
+                          "alt": "Player Core pg. 458",
+                          "aonid": 216,
+                          "game-obj": "Sources",
+                          "name": "Player Core pg. 458",
+                          "type": "link"
+                        },
+                        "name": "Player Core",
+                        "page": 458,
+                        "type": "source"
+                      }
+                    ],
+                    "text": "An action with this trait involves moving from one space to another.",
+                    "type": "trait"
+                  }
+                ],
+                "type": "stat_block_section"
+              }
+            ],
+            "links": [
+              {
+                "alt": "high spell DC of the ghoul's level",
+                "aonid": 2899,
+                "game-obj": "Rules",
+                "name": "high spell DC of the ghoul's level",
+                "type": "link"
+              },
+              {
+                "alt": "Darkvision",
+                "aonid": 59,
+                "game-obj": "MonsterAbilities",
+                "name": "Darkvision",
+                "type": "link"
+              },
+              {
+                "alt": "Void Healing",
+                "aonid": 83,
+                "game-obj": "MonsterAbilities",
+                "name": "Void Healing",
+                "type": "link"
+              },
+              {
+                "alt": "death",
+                "aonid": 571,
+                "game-obj": "Traits",
+                "name": "death",
+                "type": "link"
+              },
+              {
+                "alt": "disease",
+                "aonid": 578,
+                "game-obj": "Traits",
+                "name": "disease",
+                "type": "link"
+              },
+              {
+                "alt": "paralyzed",
+                "aonid": 85,
+                "game-obj": "Conditions",
+                "name": "paralyzed",
+                "type": "link"
+              },
+              {
+                "alt": "poison",
+                "aonid": 669,
+                "game-obj": "Traits",
+                "name": "poison",
+                "type": "link"
+              },
+              {
+                "alt": "unconscious",
+                "aonid": 95,
+                "game-obj": "Conditions",
+                "name": "unconscious",
+                "type": "link"
+              },
+              {
+                "alt": "Stench",
+                "aonid": 76,
+                "game-obj": "MonsterAbilities",
+                "name": "Stench",
+                "type": "link"
+              },
+              {
+                "alt": "aura",
+                "aonid": 542,
+                "game-obj": "Traits",
+                "name": "aura",
+                "type": "link"
+              },
+              {
+                "alt": "olfactory",
+                "aonid": 664,
+                "game-obj": "Traits",
+                "name": "olfactory",
+                "type": "link"
+              },
+              {
+                "alt": "moderate spell DC for the ghoul's level",
+                "aonid": 2899,
+                "game-obj": "Rules",
+                "name": "moderate spell DC for the ghoul's level",
+                "type": "link"
+              },
+              {
+                "alt": "agile",
+                "aonid": 526,
+                "game-obj": "Traits",
+                "name": "agile",
+                "type": "link"
+              },
+              {
+                "alt": "unarmed",
+                "aonid": 719,
+                "game-obj": "Traits",
+                "name": "unarmed",
+                "type": "link"
+              },
+              {
+                "alt": "Grab",
+                "aonid": 45,
+                "game-obj": "MonsterAbilities",
+                "name": "Grab",
+                "type": "link"
+              },
+              {
+                "alt": "manipulate",
+                "aonid": 2229,
+                "game-obj": "Actions",
+                "name": "manipulate",
+                "type": "link"
+              },
+              {
+                "alt": "auditory",
+                "aonid": 541,
+                "game-obj": "Traits",
+                "name": "auditory",
+                "type": "link"
+              },
+              {
+                "alt": "linguistic",
+                "aonid": 642,
+                "game-obj": "Traits",
+                "name": "linguistic",
+                "type": "link"
+              },
+              {
+                "alt": "occult",
+                "aonid": 662,
+                "game-obj": "Traits",
+                "name": "occult",
+                "type": "link"
+              },
+              {
+                "alt": "grabbed",
+                "aonid": 77,
+                "game-obj": "Conditions",
+                "name": "grabbed",
+                "type": "link"
+              },
+              {
+                "alt": "paralyzed",
+                "aonid": 85,
+                "game-obj": "Conditions",
+                "name": "paralyzed",
+                "type": "link"
+              },
+              {
+                "alt": "restrained",
+                "aonid": 90,
+                "game-obj": "Conditions",
+                "name": "restrained",
+                "type": "link"
+              },
+              {
+                "alt": "unconscious",
+                "aonid": 95,
+                "game-obj": "Conditions",
+                "name": "unconscious",
+                "type": "link"
+              },
+              {
+                "alt": "curse",
+                "aonid": 566,
+                "game-obj": "Traits",
+                "name": "curse",
+                "type": "link"
+              },
+              {
+                "alt": "high spell DC for the ghoul's level",
+                "aonid": 2899,
+                "game-obj": "Rules",
+                "name": "high spell DC for the ghoul's level",
+                "type": "link"
+              },
+              {
+                "alt": "occult",
+                "aonid": 662,
+                "game-obj": "Traits",
+                "name": "occult",
+                "type": "link"
+              },
+              {
+                "alt": "high skill modifier for the ghoul's level",
+                "aonid": 2885,
+                "game-obj": "Rules",
+                "name": "high skill modifier for the ghoul's level",
+                "type": "link"
+              },
+              {
+                "alt": "move",
+                "aonid": 658,
+                "game-obj": "Traits",
+                "name": "move",
+                "type": "link"
+              }
+            ],
+            "name": "Ghoul Abilities",
+            "sections": [
+              {
+                "name": "Ghoulish Society",
+                "sources": [
+                  {
+                    "errata": {
+                      "alt": "1.1",
+                      "aonid": 221,
+                      "game-obj": "Sources",
+                      "name": "1.1",
+                      "type": "link"
+                    },
+                    "link": {
+                      "alt": "Monster Core pg. 162",
+                      "aonid": 221,
+                      "game-obj": "Sources",
+                      "name": "Monster Core pg. 162",
+                      "type": "link"
+                    },
+                    "name": "Monster Core",
+                    "page": 162,
+                    "type": "source"
+                  }
+                ],
+                "text": "Ghouls are quite intelligent and, more so than almost any other undead, prone to forming societies and cultures (if vile and repugnant ones centered around flesh eating and other acts of depravity) in tangled warrens below boneyards, or even entire cities hidden away in the depths of the Darklands.",
+                "type": "section"
+              }
+            ],
+            "sources": [
+              {
+                "errata": {
+                  "alt": "1.1",
+                  "aonid": 221,
+                  "game-obj": "Sources",
+                  "name": "1.1",
+                  "type": "link"
+                },
+                "link": {
+                  "alt": "Monster Core pg. 162",
+                  "aonid": 221,
+                  "game-obj": "Sources",
+                  "name": "Monster Core pg. 162",
+                  "type": "link"
+                },
+                "name": "Monster Core",
+                "page": 162,
+                "type": "source"
+              }
+            ],
+            "text": "A ghoul gains the undead and ghoul traits, and it usually becomes unholy. If the base creature has any abilities that come from it being a living creature, it loses them. It also loses any traits that represent its life as a living creature, such as human and humanoid. You might also need to adjust abilities that conflict with the theme of a ghoul. All ghouls gain the following abilities. The save DC for all abilities uses the high spell DC of the ghoul's level.  \n  \n**Darkvision**  \n**Void Healing**  \n**Immunities** bleed, death effects, disease, paralyzed, poison, unconscious  \n**Stench** (aura, olfactory) 10 feet. Use the moderate spell DC for the ghoul's level.  \n**Burrow** The ghoul gains a burrow speed of 5 feet.  \n**Claws** If the creature had hands, it gains a claw Strike (an agile unarmed attack that deals slashing damage plus Grab). If it had any agile attacks, the damage dealt by its claws should be roughly the same as the damage dealt by those attacks. If it had only non-agile attacks, its claws should deal three-quarters that damage.  \n**Jaws** If the creature had a mouth, it gains a jaws Strike (an unarmed attack that deals slashing damage). The damage amount should be the same as the creature's non-agile attacks.  \n**Consume Flesh** [#] (manipulate); **Requirements** The ghoul is adjacent to the corpse of a creature that died within the last hour; **Effect** The ghoul devours a chunk of the corpse and regains 1d6 Hit Points plus 1d6 for every 2 levels the ghoul has. It can regain Hit Points from any given corpse only once.  \n**Ghoul Whispers** [#] (auditory, linguistic, occult); **Requirement** A grabbed, paralyzed, restrained, or unconscious creature is within the ghoul's reach; **Effect** The ghoul whispers dark thoughts and vile cravings into the creature's ears. The creature must save against the forbidden cravings curse.  \n**Forbidden Cravings** (curse) A creature can still eat and drink while sickened by this curse; **Saving Throw** Will, using the high spell DC for the ghoul's level; **Stage 1** carrier with no ill effects (1 day); **Stage 2** 2d6 void damage and the target is sickened 1 until it consumes raw meat (1 day); **Stage 3** as stage 2; **Stage 4** as stage 2 unless the target has consumed raw meat in the past 24 hours, then it takes 4d6 void damage and is sickened 2 until it consumes raw meat; **Stage 5** if the creature has eaten raw meat in the past 24 hours, it dies and rises as a ghoul, if not, it returns to stage 4  \n**Grave Knowledge** (occult) **Frequency** once per hour; **Effect** The ghoul calls upon knowledge it retains from one creature it has consumed in the past 7 days. The ghoul attempts a skill check using a skill in which the consumed creature was trained (if it's unclear whether the creature was trained, the GM decides). The ghoul is treated as trained and uses the high skill modifier for the ghoul's level. This takes the same amount of actions or time as usual for the check.  \n  \n The ghoul can instead automatically learn something specific known by a creature it consumed in the last 7 days, like the location of a hidden treasure or the name of a loved one. The ghoul can do this only once for a given creature, no matter how much of its flesh the ghoul consumed.  \n**Swift Leap** [#] (move) The ghoul jumps up to half its Speed. This movement doesn't trigger reactions.",
             "type": "section"
           }
         ],
