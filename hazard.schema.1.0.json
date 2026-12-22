@@ -890,7 +890,7 @@
     },
     "hazard_stealth": {
       "additionalProperties": false,
-      "description": "A hazard's Stealth entry. GM Core 100: a DC to detect a simple hazard, or an initiative modifier for a complex one, with the minimum proficiency rank to detect it if one is given. Which form appears is reported as published and is NOT derived from the complexity: 563 of 588 hazards follow the convention, but 19 Complex hazards publish a DC and 6 Simple ones publish a modifier, so a consumer should read the form present rather than assume it from the complexity field.",
+      "description": "A hazard's Stealth entry. GM Core 100: a DC to detect a simple hazard, or an initiative modifier for a complex one, with the minimum proficiency rank to detect it if one is given. Which form appears is reported as published and is NOT derived from the complexity: 563 of 588 hazards follow the convention, but 19 Complex hazards publish a DC and 6 Simple ones publish a modifier, so a consumer should read the form present rather than assume it from the complexity field. A Stealth that prints no number (\"uses Oggvurm's initiative roll as its Stealth roll\") has only a note: neither dc nor value.",
       "oneOf": [
         {
           "required": [
@@ -900,6 +900,30 @@
         {
           "required": [
             "value"
+          ]
+        },
+        {
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "dc"
+                ]
+              },
+              {
+                "required": [
+                  "value"
+                ]
+              },
+              {
+                "required": [
+                  "proficiency"
+                ]
+              }
+            ]
+          },
+          "required": [
+            "note"
           ]
         }
       ],
@@ -914,7 +938,7 @@
           ]
         },
         "note": {
-          "description": "Anything published after the value.",
+          "description": "Anything published after the value, or the whole entry when it prints no number (\"uses Oggvurm's initiative roll as its Stealth roll\").",
           "type": "string"
         },
         "proficiency": {
@@ -1700,12 +1724,50 @@
       "type": "object"
     }
   },
+  "oneOf": [
+    {
+      "required": [
+        "aonid"
+      ]
+    },
+    {
+      "required": [
+        "corpus"
+      ]
+    }
+  ],
   "properties": {
     "alternate_link": {
       "$ref": "#/definitions/alternate_link"
     },
     "aonid": {
+      "description": "Archives of Nethys id. Exactly one of aonid and corpus is present.",
       "type": "integer"
+    },
+    "corpus": {
+      "additionalProperties": false,
+      "description": "Citation for a hazard converted from the book itself rather than from Archives of Nethys. Exactly one of aonid and corpus is present.",
+      "properties": {
+        "book": {
+          "description": "Paizo product code, e.g. PZO2102 or PZOPFS0101.",
+          "pattern": "^PZO[A-Z0-9]+(-[0-9]+)?$",
+          "type": "string"
+        },
+        "page": {
+          "description": "Printed page number of the stat block.",
+          "type": "integer"
+        },
+        "printing": {
+          "description": "The book's printing as recorded in the corpus printings.tsv, or \"unknown\".",
+          "type": "string"
+        }
+      },
+      "required": [
+        "book",
+        "page",
+        "printing"
+      ],
+      "type": "object"
     },
     "edition": {
       "enum": [
@@ -1752,7 +1814,6 @@
     }
   },
   "required": [
-    "aonid",
     "edition",
     "game-id",
     "game-obj",

@@ -36,9 +36,42 @@
       "type": "object"
     }
   },
+  "oneOf": [
+    {
+      "required": [
+        "aonid"
+      ]
+    },
+    {
+      "required": [
+        "corpus"
+      ]
+    }
+  ],
   "properties": {
     "aonid": {
+      "description": "Archives of Nethys id. Exactly one of aonid and corpus is present.",
       "type": "integer"
+    },
+    "corpus": {
+      "additionalProperties": false,
+      "description": "Citation for a book not on Archives of Nethys, built from the book itself. Exactly one of aonid and corpus is present.",
+      "properties": {
+        "book": {
+          "description": "Paizo product code, e.g. PZO2102 or PZOPFS0101.",
+          "pattern": "^PZO[A-Z0-9]+(-[0-9]+)?$",
+          "type": "string"
+        },
+        "printing": {
+          "description": "The book's printing as recorded in the corpus printings.tsv, or \"unknown\".",
+          "type": "string"
+        }
+      },
+      "required": [
+        "book",
+        "printing"
+      ],
+      "type": "object"
     },
     "edition": {
       "enum": [
@@ -167,7 +200,6 @@
     "type",
     "game-id",
     "game-obj",
-    "aonid",
     "edition",
     "release_date",
     "license",
