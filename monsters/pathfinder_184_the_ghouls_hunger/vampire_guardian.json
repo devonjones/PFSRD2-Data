@@ -34,7 +34,7 @@
   },
   "name": "Vampire Guardian",
   "pfs": {
-    "availability": "Standard",
+    "availability": "Not listed",
     "subtype": "pfs",
     "type": "stat_block_section"
   },
@@ -777,6 +777,109 @@
               ],
               "subtype": "change",
               "text": "- **Bat** The vampire changes into a bat swarm or giant bat. It gains echolocation 40 feet, a land Speed of 20 feet and a fly Speed of 30 feet, and a fangs Strike with the same attack bonus as its highest melee attack. These fangs deal the same amount of damage as the vampire's claws, but deal piercing damage rather than slashing damage.",
+              "type": "stat_block_section"
+            },
+            {
+              "change_category": "abilities",
+              "effects": [
+                {
+                  "operation": "add_items",
+                  "source": "$.sections[?(@.name=='Creating a Vampire')].sections[?(@.name=='Basic Vampire Abilities')].abilities",
+                  "target": "$.defense.automatic_abilities"
+                }
+              ],
+              "subtype": "change",
+              "text": "All vampires gain the following abilities.",
+              "type": "stat_block_section"
+            },
+            {
+              "change_category": "immunities",
+              "effects": [
+                {
+                  "item": {
+                    "name": "death effects",
+                    "subtype": "immunity",
+                    "type": "stat_block_section"
+                  },
+                  "operation": "add_item",
+                  "target": "$.defense.hitpoints[*].immunities"
+                },
+                {
+                  "item": {
+                    "name": "disease",
+                    "subtype": "immunity",
+                    "type": "stat_block_section"
+                  },
+                  "operation": "add_item",
+                  "target": "$.defense.hitpoints[*].immunities"
+                },
+                {
+                  "item": {
+                    "name": "paralyze",
+                    "subtype": "immunity",
+                    "type": "stat_block_section"
+                  },
+                  "operation": "add_item",
+                  "target": "$.defense.hitpoints[*].immunities"
+                },
+                {
+                  "item": {
+                    "name": "poison",
+                    "subtype": "immunity",
+                    "type": "stat_block_section"
+                  },
+                  "operation": "add_item",
+                  "target": "$.defense.hitpoints[*].immunities"
+                },
+                {
+                  "item": {
+                    "name": "sleep",
+                    "subtype": "immunity",
+                    "type": "stat_block_section"
+                  },
+                  "operation": "add_item",
+                  "target": "$.defense.hitpoints[*].immunities"
+                }
+              ],
+              "links": [
+                {
+                  "alt": "death",
+                  "aonid": 40,
+                  "game-obj": "Traits",
+                  "name": "death",
+                  "type": "link"
+                },
+                {
+                  "alt": "disease",
+                  "aonid": 46,
+                  "game-obj": "Traits",
+                  "name": "disease",
+                  "type": "link"
+                },
+                {
+                  "alt": "paralyze",
+                  "aonid": 28,
+                  "game-obj": "Conditions",
+                  "name": "paralyze",
+                  "type": "link"
+                },
+                {
+                  "alt": "poison",
+                  "aonid": 126,
+                  "game-obj": "Traits",
+                  "name": "poison",
+                  "type": "link"
+                },
+                {
+                  "alt": "sleep",
+                  "aonid": 145,
+                  "game-obj": "Traits",
+                  "name": "sleep",
+                  "type": "link"
+                }
+              ],
+              "subtype": "change",
+              "text": "**Immunities** death effects, disease, paralyze, poison, sleep",
               "type": "stat_block_section"
             },
             {
