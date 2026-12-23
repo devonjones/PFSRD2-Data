@@ -589,9 +589,26 @@
     },
     "skill_action": {
       "additionalProperties": false,
+      "dependencies": {
+        "aonid": [
+          "game-id",
+          "game-obj"
+        ],
+        "game-id": [
+          "aonid",
+          "game-obj"
+        ],
+        "game-obj": [
+          "aonid",
+          "game-id"
+        ]
+      },
       "properties": {
         "action_type": {
           "$ref": "#/definitions/action_type"
+        },
+        "aonid": {
+          "type": "integer"
         },
         "cost": {
           "type": "string"
@@ -620,6 +637,14 @@
         },
         "frequency": {
           "type": "string"
+        },
+        "game-id": {
+          "type": "string"
+        },
+        "game-obj": {
+          "enum": [
+            "Actions"
+          ]
         },
         "links": {
           "additionalItems": false,
