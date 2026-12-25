@@ -59,13 +59,16 @@
           "enum": [
             "Actions",
             "Ancestries",
+            "ArcaneSchools",
             "ArcaneThesis",
             "Archetypes",
             "Armor",
             "Backgrounds",
+            "Bloodlines",
             "Causes",
             "Classes",
             "Conditions",
+            "ConsciousMinds",
             "Deities",
             "Diseases",
             "Doctrines",
@@ -74,6 +77,8 @@
             "Equipment",
             "Feats",
             "Heritages",
+            "HybridStudies",
+            "Instincts",
             "Languages",
             "Methodologies",
             "MonsterAbilities",
@@ -81,8 +86,10 @@
             "Monsters",
             "Muses",
             "NPCs",
+            "Patrons",
             "Planes",
             "Practices",
+            "Rackets",
             "ResearchFields",
             "Rituals",
             "Rules",
@@ -455,6 +462,7 @@
             "Causes",
             "Classes",
             "Conditions",
+            "ConsciousMinds",
             "Curses",
             "Deities",
             "DeityCategories",
@@ -666,16 +674,25 @@
           "minItems": 1,
           "type": "array"
         },
+        "access": {
+          "type": "string"
+        },
         "class": {
           "enum": [
             "Alchemist",
             "Animist",
+            "Barbarian",
             "Bard",
             "Champion",
             "Cleric",
             "Druid",
             "Investigator",
+            "Magus",
+            "Psychic",
+            "Rogue",
+            "Sorcerer",
             "Swashbuckler",
+            "Witch",
             "Wizard"
           ]
         },
@@ -683,12 +700,19 @@
           "description": "What the class calls the choice: the name of its class feature, in the singular. Each kind belongs to one class.",
           "enum": [
             "Animistic Practice",
+            "Arcane School",
             "Arcane Thesis",
+            "Bloodline",
             "Cause",
+            "Conscious Mind",
             "Doctrine",
             "Druidic Order",
+            "Hybrid Study",
+            "Instinct",
             "Methodology",
             "Muse",
+            "Patron",
+            "Racket",
             "Research Field",
             "Swashbuckler's Style"
           ]
@@ -717,6 +741,15 @@
         },
         "text": {
           "type": "string"
+        },
+        "traits": {
+          "additionalItems": false,
+          "description": "The rarity, when it is not common.",
+          "items": {
+            "$ref": "#/definitions/trait"
+          },
+          "minItems": 1,
+          "type": "array"
         },
         "type": {
           "enum": [
@@ -880,6 +913,9 @@
           "minItems": 1,
           "type": "array"
         },
+        "sources": {
+          "$ref": "#/definitions/sources"
+        },
         "text": {
           "type": "string"
         },
@@ -975,13 +1011,20 @@
     },
     "game-obj": {
       "enum": [
+        "ArcaneSchools",
         "ArcaneThesis",
+        "Bloodlines",
         "Causes",
+        "ConsciousMinds",
         "Doctrines",
         "DruidicOrders",
+        "HybridStudies",
+        "Instincts",
         "Methodologies",
         "Muses",
+        "Patrons",
         "Practices",
+        "Rackets",
         "ResearchFields",
         "Styles"
       ]
