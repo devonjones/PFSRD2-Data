@@ -74,10 +74,14 @@
             "Doctrines",
             "Domains",
             "DruidicOrders",
+            "Eidolons",
+            "Elements",
             "Equipment",
             "Feats",
             "Heritages",
+            "HuntersEdge",
             "HybridStudies",
+            "Innovations",
             "Instincts",
             "Languages",
             "Methodologies",
@@ -85,6 +89,7 @@
             "MonsterFamilies",
             "Monsters",
             "Muses",
+            "Mysteries",
             "NPCs",
             "Patrons",
             "Planes",
@@ -99,7 +104,9 @@
             "Sources",
             "Spells",
             "Styles",
+            "SubconsciousMinds",
             "Traits",
+            "Ways",
             "WeaponGroups",
             "Weapons"
           ]
@@ -471,6 +478,7 @@
             "Doctrines",
             "Domains",
             "DruidicOrders",
+            "Eidolons",
             "Elements",
             "Equipment",
             "Familiars",
@@ -500,13 +508,16 @@
             "Rituals",
             "Rules",
             "Shields",
+            "SiegeWeapons",
             "Skills",
             "Sources",
             "SpellLists",
             "Spells",
             "Styles",
+            "SubconsciousMinds",
             "Tenets",
             "Traits",
+            "Ways",
             "WeaponGroups",
             "Weapons"
           ]
@@ -664,6 +675,25 @@
     },
     "subclass": {
       "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "text"
+          ]
+        },
+        {
+          "properties": {
+            "kind": {
+              "enum": [
+                "Element"
+              ]
+            }
+          },
+          "required": [
+            "sections"
+          ]
+        }
+      ],
       "description": "One choice of a kind that a class makes, such as a muse of the bard. A class can have more than one kind.",
       "properties": {
         "abilities": {
@@ -686,11 +716,17 @@
             "Champion",
             "Cleric",
             "Druid",
+            "Gunslinger",
+            "Inventor",
             "Investigator",
+            "Kineticist",
             "Magus",
+            "Oracle",
             "Psychic",
+            "Ranger",
             "Rogue",
             "Sorcerer",
+            "Summoner",
             "Swashbuckler",
             "Witch",
             "Wizard"
@@ -707,14 +743,21 @@
             "Conscious Mind",
             "Doctrine",
             "Druidic Order",
+            "Eidolon",
+            "Element",
+            "Hunter's Edge",
             "Hybrid Study",
+            "Innovation",
             "Instinct",
             "Methodology",
             "Muse",
+            "Mystery",
             "Patron",
             "Racket",
             "Research Field",
-            "Swashbuckler's Style"
+            "Subconscious Mind",
+            "Swashbuckler's Style",
+            "Way"
           ]
         },
         "links": {
@@ -744,7 +787,7 @@
         },
         "traits": {
           "additionalItems": false,
-          "description": "The rarity, when it is not common.",
+          "description": "The rarity, when it is not common. For an eidolon, the traits of the creature.",
           "items": {
             "$ref": "#/definitions/trait"
           },
@@ -762,8 +805,7 @@
         "subtype",
         "name",
         "class",
-        "kind",
-        "text"
+        "kind"
       ],
       "type": "object"
     },
@@ -881,6 +923,28 @@
           "required": [
             "sections"
           ]
+        },
+        {
+          "properties": {
+            "links": {
+              "items": {
+                "properties": {
+                  "game-obj": {
+                    "enum": [
+                      "SiegeWeapons"
+                    ]
+                  }
+                },
+                "required": [
+                  "game-obj"
+                ]
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "links"
+          ]
         }
       ],
       "description": "A headed feature, or an entry with a name in bold.",
@@ -918,6 +982,14 @@
         },
         "text": {
           "type": "string"
+        },
+        "traits": {
+          "additionalItems": false,
+          "items": {
+            "$ref": "#/definitions/trait"
+          },
+          "minItems": 1,
+          "type": "array"
         },
         "type": {
           "enum": [
@@ -1018,15 +1090,22 @@
         "ConsciousMinds",
         "Doctrines",
         "DruidicOrders",
+        "Eidolons",
+        "Elements",
+        "HuntersEdge",
         "HybridStudies",
+        "Innovations",
         "Instincts",
         "Methodologies",
         "Muses",
+        "Mysteries",
         "Patrons",
         "Practices",
         "Rackets",
         "ResearchFields",
-        "Styles"
+        "Styles",
+        "SubconsciousMinds",
+        "Ways"
       ]
     },
     "license": {
