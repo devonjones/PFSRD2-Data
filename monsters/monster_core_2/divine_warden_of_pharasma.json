@@ -375,6 +375,161 @@
               "type": "stat_block_section"
             },
             {
+              "change_category": "abilities",
+              "effects": [
+                {
+                  "operation": "add_items",
+                  "source": "$.sections[?(@.name=='Divine Warden Abilities')].abilities",
+                  "target": "$.defense.automatic_abilities"
+                }
+              ],
+              "subtype": "change",
+              "text": "A divine warden retains any abilities it had previously, and it gains the abilities listed below.",
+              "type": "stat_block_section"
+            },
+            {
+              "change_category": "traits",
+              "effects": [
+                {
+                  "operation": "select",
+                  "selection": {
+                    "description": "Divine wardens are often sanctified, gaining the holy or unholy traits as preferred by their deity. If the deity doesn't have a preference, the warden isn't sanctified.",
+                    "max": 1,
+                    "min": 0,
+                    "options": [
+                      {
+                        "effects": [
+                          {
+                            "name": "Holy",
+                            "operation": "add_item",
+                            "target": "$.creature_type.creature_types"
+                          },
+                          {
+                            "item": {
+                              "edition": "remastered",
+                              "entry-id": "b77d476e-50ba-44c6-a484-7a20bd6881d3",
+                              "game-id": "2f3295840cd39bc5926fa41d78f26885",
+                              "game-obj": "Traits",
+                              "links": [
+                                {
+                                  "alt": "unholy",
+                                  "aonid": 521,
+                                  "game-obj": "Traits",
+                                  "name": "unholy",
+                                  "type": "link"
+                                }
+                              ],
+                              "name": "Holy",
+                              "sources": [
+                                {
+                                  "errata": {
+                                    "alt": "2.0",
+                                    "aonid": 216,
+                                    "game-obj": "Sources",
+                                    "name": "2.0",
+                                    "type": "link"
+                                  },
+                                  "link": {
+                                    "alt": "Player Core pg. 457",
+                                    "aonid": 216,
+                                    "game-obj": "Sources",
+                                    "name": "Player Core pg. 457",
+                                    "type": "link"
+                                  },
+                                  "name": "Player Core",
+                                  "page": 457,
+                                  "type": "source"
+                                }
+                              ],
+                              "text": "Effects with the holy trait are tied to powerful magical forces of benevolence and virtue. They often have stronger effects on unholy creatures. Creatures with this trait are strongly devoted to holy causes and often have weakness to unholy. If a creature with weakness to holy uses a holy item or effect, it takes damage from its weakness.",
+                              "type": "trait"
+                            },
+                            "operation": "add_item",
+                            "target": "$.creature_type.traits"
+                          }
+                        ],
+                        "name": "Holy"
+                      },
+                      {
+                        "effects": [
+                          {
+                            "name": "Unholy",
+                            "operation": "add_item",
+                            "target": "$.creature_type.creature_types"
+                          },
+                          {
+                            "item": {
+                              "edition": "remastered",
+                              "entry-id": "91b56c9e-c025-4865-b531-136f2cb2c4d2",
+                              "game-id": "6309897c89780f17449b984cbb6d26cb",
+                              "game-obj": "Traits",
+                              "links": [
+                                {
+                                  "alt": "holy",
+                                  "aonid": 517,
+                                  "game-obj": "Traits",
+                                  "name": "holy",
+                                  "type": "link"
+                                }
+                              ],
+                              "name": "Unholy",
+                              "sources": [
+                                {
+                                  "errata": {
+                                    "alt": "2.0",
+                                    "aonid": 216,
+                                    "game-obj": "Sources",
+                                    "name": "2.0",
+                                    "type": "link"
+                                  },
+                                  "link": {
+                                    "alt": "Player Core pg. 462",
+                                    "aonid": 216,
+                                    "game-obj": "Sources",
+                                    "name": "Player Core pg. 462",
+                                    "type": "link"
+                                  },
+                                  "name": "Player Core",
+                                  "page": 462,
+                                  "type": "source"
+                                }
+                              ],
+                              "text": "Effects with the unholy trait are tied to powerful magical forces of cruelty and sin. They often have stronger effects on holy creatures. Creatures with this trait are strongly devoted to unholy causes, and often have weakness to holy. If a creature with weakness to unholy uses an unholy item or effect, it takes damage from its weakness.",
+                              "type": "trait"
+                            },
+                            "operation": "add_item",
+                            "target": "$.creature_type.traits"
+                          }
+                        ],
+                        "name": "Unholy"
+                      }
+                    ],
+                    "type": "select"
+                  },
+                  "target": "$.creature_type.traits"
+                }
+              ],
+              "links": [
+                {
+                  "alt": "holy",
+                  "aonid": 517,
+                  "game-obj": "Traits",
+                  "name": "holy",
+                  "type": "link"
+                },
+                {
+                  "alt": "unholy",
+                  "aonid": 521,
+                  "game-obj": "Traits",
+                  "name": "unholy",
+                  "type": "link"
+                }
+              ],
+              "subtype": "change",
+              "text": "**Sanctification** Divine wardens are often sanctified, gaining the holy or unholy traits as preferred by their deity. If the deity doesn't have a preference, the warden isn't sanctified.",
+              "type": "stat_block_section"
+            },
+            {
               "change_category": "level",
               "effects": [
                 {
@@ -398,7 +553,7 @@
                   "effects": [
                     {
                       "operation": "add_items",
-                      "source": "$.sections[?(@.name=='Creating a Divine Warden')].abilities",
+                      "source": "$.sections[?(@.name=='Divine Warden Abilities')].abilities",
                       "target": "$.defense.automatic_abilities"
                     }
                   ],
@@ -503,11 +658,153 @@
                     }
                   ],
                   "subtype": "change",
-                  "text": "Creating a Divine Warden",
+                  "text": "Divine Warden Abilities",
+                  "type": "stat_block_section"
+                },
+                {
+                  "change_category": "traits",
+                  "effects": [
+                    {
+                      "operation": "select",
+                      "selection": {
+                        "description": "Divine wardens are often sanctified, gaining the holy or unholy traits as preferred by their deity. If the deity doesn't have a preference, the warden isn't sanctified.",
+                        "max": 1,
+                        "min": 0,
+                        "options": [
+                          {
+                            "effects": [
+                              {
+                                "name": "Holy",
+                                "operation": "add_item",
+                                "target": "$.creature_type.creature_types"
+                              },
+                              {
+                                "item": {
+                                  "edition": "remastered",
+                                  "entry-id": "b77d476e-50ba-44c6-a484-7a20bd6881d3",
+                                  "game-id": "2f3295840cd39bc5926fa41d78f26885",
+                                  "game-obj": "Traits",
+                                  "links": [
+                                    {
+                                      "alt": "unholy",
+                                      "aonid": 521,
+                                      "game-obj": "Traits",
+                                      "name": "unholy",
+                                      "type": "link"
+                                    }
+                                  ],
+                                  "name": "Holy",
+                                  "sources": [
+                                    {
+                                      "errata": {
+                                        "alt": "2.0",
+                                        "aonid": 216,
+                                        "game-obj": "Sources",
+                                        "name": "2.0",
+                                        "type": "link"
+                                      },
+                                      "link": {
+                                        "alt": "Player Core pg. 457",
+                                        "aonid": 216,
+                                        "game-obj": "Sources",
+                                        "name": "Player Core pg. 457",
+                                        "type": "link"
+                                      },
+                                      "name": "Player Core",
+                                      "page": 457,
+                                      "type": "source"
+                                    }
+                                  ],
+                                  "text": "Effects with the holy trait are tied to powerful magical forces of benevolence and virtue. They often have stronger effects on unholy creatures. Creatures with this trait are strongly devoted to holy causes and often have weakness to unholy. If a creature with weakness to holy uses a holy item or effect, it takes damage from its weakness.",
+                                  "type": "trait"
+                                },
+                                "operation": "add_item",
+                                "target": "$.creature_type.traits"
+                              }
+                            ],
+                            "name": "Holy"
+                          },
+                          {
+                            "effects": [
+                              {
+                                "name": "Unholy",
+                                "operation": "add_item",
+                                "target": "$.creature_type.creature_types"
+                              },
+                              {
+                                "item": {
+                                  "edition": "remastered",
+                                  "entry-id": "91b56c9e-c025-4865-b531-136f2cb2c4d2",
+                                  "game-id": "6309897c89780f17449b984cbb6d26cb",
+                                  "game-obj": "Traits",
+                                  "links": [
+                                    {
+                                      "alt": "holy",
+                                      "aonid": 517,
+                                      "game-obj": "Traits",
+                                      "name": "holy",
+                                      "type": "link"
+                                    }
+                                  ],
+                                  "name": "Unholy",
+                                  "sources": [
+                                    {
+                                      "errata": {
+                                        "alt": "2.0",
+                                        "aonid": 216,
+                                        "game-obj": "Sources",
+                                        "name": "2.0",
+                                        "type": "link"
+                                      },
+                                      "link": {
+                                        "alt": "Player Core pg. 462",
+                                        "aonid": 216,
+                                        "game-obj": "Sources",
+                                        "name": "Player Core pg. 462",
+                                        "type": "link"
+                                      },
+                                      "name": "Player Core",
+                                      "page": 462,
+                                      "type": "source"
+                                    }
+                                  ],
+                                  "text": "Effects with the unholy trait are tied to powerful magical forces of cruelty and sin. They often have stronger effects on holy creatures. Creatures with this trait are strongly devoted to unholy causes, and often have weakness to holy. If a creature with weakness to unholy uses an unholy item or effect, it takes damage from its weakness.",
+                                  "type": "trait"
+                                },
+                                "operation": "add_item",
+                                "target": "$.creature_type.traits"
+                              }
+                            ],
+                            "name": "Unholy"
+                          }
+                        ],
+                        "type": "select"
+                      },
+                      "target": "$.creature_type.traits"
+                    }
+                  ],
+                  "links": [
+                    {
+                      "alt": "holy",
+                      "aonid": 517,
+                      "game-obj": "Traits",
+                      "name": "holy",
+                      "type": "link"
+                    },
+                    {
+                      "alt": "unholy",
+                      "aonid": 521,
+                      "game-obj": "Traits",
+                      "name": "unholy",
+                      "type": "link"
+                    }
+                  ],
+                  "subtype": "change",
+                  "text": "**Sanctification** Divine wardens are often sanctified, gaining the holy or unholy traits as preferred by their deity. If the deity doesn't have a preference, the warden isn't sanctified.",
                   "type": "stat_block_section"
                 }
               ],
-              "name": "Creating a Divine Warden",
+              "name": "Divine Warden Abilities",
               "subtype": "monster_family",
               "type": "stat_block_section"
             }
@@ -516,6 +813,25 @@
         },
         "name": "Divine Warden",
         "sections": [
+          {
+            "name": "Creating a Divine Warden",
+            "sources": [
+              {
+                "link": {
+                  "alt": "Monster Core 2 pg. 114",
+                  "aonid": 276,
+                  "game-obj": "Sources",
+                  "name": "Monster Core 2 pg. 114",
+                  "type": "link"
+                },
+                "name": "Monster Core 2",
+                "page": 114,
+                "type": "source"
+              }
+            ],
+            "text": "You can build a divine warden from the ground up using the standard rules for monster creation (which is how the divine warden on the following page was built), or you can turn an existing construct into a divine warden by taking the following steps. In either case, the specific divine warden abilities listed below work the same. \n \n Select the deity who empowered the divine warden. This deity is the divine warden's patron deity. Increase the creature's level by 1 and change its statistics as follows. \n\n| | |\n| --- | --- |\n| **Starting Level** | **HP Increase** |\n| 1 or lower | 10 |\n| 2\u20134 | 15 |\n| 5\u201319 | 20 |\n| 20+ | 30 |",
+            "type": "section"
+          },
           {
             "abilities": [
               {
@@ -787,29 +1103,6 @@
                 "subtype": "ability",
                 "text": "The divine warden is a beacon for its deity's faith. A cleric of the divine warden's patron deity can channel a *heal* spell through a divine warden they can see within 60 feet. The cleric determines any targets or area for the spell as if they were standing in the divine warden's space.",
                 "type": "stat_block_section"
-              },
-              {
-                "ability_type": "ability",
-                "links": [
-                  {
-                    "alt": "holy",
-                    "aonid": 517,
-                    "game-obj": "Traits",
-                    "name": "holy",
-                    "type": "link"
-                  },
-                  {
-                    "alt": "unholy",
-                    "aonid": 521,
-                    "game-obj": "Traits",
-                    "name": "unholy",
-                    "type": "link"
-                  }
-                ],
-                "name": "Sanctification",
-                "subtype": "ability",
-                "text": "Divine wardens are often sanctified, gaining the holy or unholy traits as preferred by their deity. If the deity doesn't have a preference, the warden isn't sanctified.",
-                "type": "stat_block_section"
               }
             ],
             "links": [
@@ -912,7 +1205,7 @@
                 "type": "link"
               }
             ],
-            "name": "Creating a Divine Warden",
+            "name": "Divine Warden Abilities",
             "sections": [
               {
                 "name": "Heroes of the Faith",
@@ -948,7 +1241,7 @@
                 "type": "source"
               }
             ],
-            "text": "You can build a divine warden from the ground up using the standard rules for monster creation (which is how the divine warden on the following page was built), or you can turn an existing construct into a divine warden by taking the following steps. In either case, the specific divine warden abilities listed below work the same. \n \n Select the deity who empowered the divine warden. This deity is the divine warden's patron deity. Increase the creature's level by 1 and change its statistics as follows. \n\n| | |\n| --- | --- |\n| **Starting Level** | **HP Increase** |\n| 1 or lower | 10 |\n| 2\u20134 | 15 |\n| 5\u201319 | 20 |\n| 20+ | 30 |\n\n Divine Warden Abilities A divine warden retains any abilities it had previously, and it gains the abilities listed below. You might need to adjust or remove other abilities that conflict with the construct's new theme as a divine warden. \n \n**Divine Destruction** (divine, spirit) When the divine warden is reduced to 0 HP, it erupts with divine energy in a 30-foot emanation, dealing 1d6 spirit damage per level. Each creature in the area must attempt a Will save with the following outcomes. \n**Critical Success** The creature takes half damage. \n**Success** The creature takes full damage. \n**Failure** The creature takes full damage and becomes temporarily cursed by the patron deity. The creature becomes enfeebled 1 and stupefied 1 for 1 day; this is a curse effect that uses the Will save DC as the counteract DC. \n**Critical Failure** As failure, except the creature becomes enfeebled 2 and stupefied 2. \n \n**Divine Domain Spells** The divine warden selects two of its patron deity's domains. The divine warden can cast the basic domain spell for its chosen domains. The divine warden has a focus pool of 1 Focus Point. It can't Refocus, but its focus pool automatically refills 24 hours after it last used a Focus Point. If the divine warden is at least 10th level, it also gains the advanced domain spells for its chosen domains, and its focus pool increases to 2 Focus Points. \n \n**Divine Innate Spells** A divine warden gains *divine lance* as an innate cantrip. \n \n**Faith Bound** (divine) A divine warden can't attack a creature that openly wears or displays the religious symbol of the divine warden's patron deity unless that creature uses a hostile action against the divine warden first. If the divine warden is intelligent, it can also attack a creature it believes isn't faithful to its deity or who wears the religious symbol as a ruse (typically after succeeding at a Perception check to Sense Motive). \n \n**Faithful Weapon** A divine warden always wields its patron deity's favored weapon. If the weapon is a ranged weapon, the divine warden automatically generates new ammunition with each attack. For a divine warden of 4th level or higher, the deity's favored weapon gains the effects of a *striking* rune while the divine warden wields it; at 12th level, these effects are of a *greater striking* rune, and at 19th level, they're instead of a *major striking* rune. \n \n**Instrument of Faith** The divine warden is a beacon for its deity's faith. A cleric of the divine warden's patron deity can channel a *heal* spell through a divine warden they can see within 60 feet. The cleric determines any targets or area for the spell as if they were standing in the divine warden's space. \n \n**Sanctification** Divine wardens are often sanctified, gaining the holy or unholy traits as preferred by their deity. If the deity doesn't have a preference, the warden isn't sanctified.",
+            "text": "A divine warden retains any abilities it had previously, and it gains the abilities listed below. You might need to adjust or remove other abilities that conflict with the construct's new theme as a divine warden. \n \n**Divine Destruction** (divine, spirit) When the divine warden is reduced to 0 HP, it erupts with divine energy in a 30-foot emanation, dealing 1d6 spirit damage per level. Each creature in the area must attempt a Will save with the following outcomes. \n**Critical Success** The creature takes half damage. \n**Success** The creature takes full damage. \n**Failure** The creature takes full damage and becomes temporarily cursed by the patron deity. The creature becomes enfeebled 1 and stupefied 1 for 1 day; this is a curse effect that uses the Will save DC as the counteract DC. \n**Critical Failure** As failure, except the creature becomes enfeebled 2 and stupefied 2. \n \n**Divine Domain Spells** The divine warden selects two of its patron deity's domains. The divine warden can cast the basic domain spell for its chosen domains. The divine warden has a focus pool of 1 Focus Point. It can't Refocus, but its focus pool automatically refills 24 hours after it last used a Focus Point. If the divine warden is at least 10th level, it also gains the advanced domain spells for its chosen domains, and its focus pool increases to 2 Focus Points. \n \n**Divine Innate Spells** A divine warden gains *divine lance* as an innate cantrip. \n \n**Faith Bound** (divine) A divine warden can't attack a creature that openly wears or displays the religious symbol of the divine warden's patron deity unless that creature uses a hostile action against the divine warden first. If the divine warden is intelligent, it can also attack a creature it believes isn't faithful to its deity or who wears the religious symbol as a ruse (typically after succeeding at a Perception check to Sense Motive). \n \n**Faithful Weapon** A divine warden always wields its patron deity's favored weapon. If the weapon is a ranged weapon, the divine warden automatically generates new ammunition with each attack. For a divine warden of 4th level or higher, the deity's favored weapon gains the effects of a *striking* rune while the divine warden wields it; at 12th level, these effects are of a *greater striking* rune, and at 19th level, they're instead of a *major striking* rune. \n \n**Instrument of Faith** The divine warden is a beacon for its deity's faith. A cleric of the divine warden's patron deity can channel a *heal* spell through a divine warden they can see within 60 feet. The cleric determines any targets or area for the spell as if they were standing in the divine warden's space. \n \n**Sanctification** Divine wardens are often sanctified, gaining the holy or unholy traits as preferred by their deity. If the deity doesn't have a preference, the warden isn't sanctified.",
             "type": "section"
           }
         ],
