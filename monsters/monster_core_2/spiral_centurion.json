@@ -1,0 +1,1140 @@
+{
+  "alternate_link": {
+    "alternate_type": "legacy",
+    "aonid": 815,
+    "game-obj": "Monsters",
+    "type": "alternate_link"
+  },
+  "aonid": 4563,
+  "edition": "remastered",
+  "entry-id": "a7c8de7b-047c-415b-ba23-0b657d5581ab",
+  "game-id": "0b3de2fd091bd8cc4549b3153775f766",
+  "game-obj": "Monsters",
+  "license": {
+    "license": "Open RPG Creative license",
+    "name": "ORC Notice",
+    "sections": [
+      {
+        "name": "Attribution",
+        "sections": [
+          {
+            "name": "Monster Core 2",
+            "text": "***Pathfinder Monster Core 2*** \u00a9 2025 Paizo Inc., Authors: Alexander Augunas, Jesse Benner, Joshua Birdsong, Logan Bonner, Jason Bulmahn, James Case, Jessica Catalan, John Compton, Paris Crenshaw, Adam Daigle, Katina Davis, Jesse Decker, Darrin Drader, Felix Dritz, Brian Duckwitz, Robert N. Emerson, Scott Fernandez, Eleanor Ferron, Hexe Fey, Benjamin U. Fields, Keith Garret, Scott Gladstein, Leo Glass, Matthew Goodall, Alice Grizzle, T.H. Gulliver, Sen H.H.S., Steven Hammond, Tim Hitchcock, Joan Hong, Vanessa Hoskins, James Jacobs, Brian R. James, Michelle Jones, TJ Kahn, Mikko Kallio, Jason Keeley, Joshua Kim, Avi Kool, John Laffan, Lyz Liddell, Luis Loza, Colm Lundberg, Ron Lundeen, Mahpiya, Philippe-Antoine Menard, Jacob W. Michaels, Patchen Mortimer, Dennis Muldoon, Andrew Mullen, Quinn Murphy, Dave Nelson, Jason Nelson, K. Tessa Newton, Tim Nightengale, Samantha Phelan, Randy Price, Stephen Radney-MacFarland, BJ Recio, Jessica Redekop, Mikhail Rekun, Patrick Renie, Alex Riggs, David N. Ross, Simone D. Sall\u00e9, Michael Sayre, David Schwartz, Mark Seifter, Chris S. Sims, Rodney Sloan, Shay Snow, Kendra Leigh Speedling, Amber Stewart, Jeffrey Swank, Tan Shao Han, Russ Taylor, William Thompson, Jason Tondro, Clark Valentine, Ruvaid Virk, Andrew White, Landon Winkler, and Linda Zayas-Palmer",
+            "type": "section"
+          }
+        ],
+        "text": "This product is based on the following Licensed Material:",
+        "type": "section"
+      },
+      {
+        "name": "Attributing us",
+        "sections": [
+          {
+            "name": "Pathfinder Open Reference",
+            "text": "\u00a9 2023 Masterwork Tools LLC, Authors: Devon Jones, Monica Jones.",
+            "type": "section"
+          }
+        ],
+        "text": "If you use our Licensed Material in your own published works, please credit us as follows:",
+        "type": "section"
+      },
+      {
+        "name": "Reserved Material",
+        "text": "Reserved Material elements in this product include, but may not be limited to: [none]",
+        "type": "section"
+      },
+      {
+        "name": "Expressly Designated Licensed Material",
+        "text": "The following elements are owned by the Licensor and would otherwise constitute Reserved Material and are hereby designated as Licensed Material: [None].",
+        "type": "section"
+      }
+    ],
+    "subtype": "license",
+    "text": "This product is licensed under the ORC License to be held in the Library of Congress and available online at various locations including paizo.com/orclicense, azoralaw.com/orclicense, and others. All warranties are disclaimed as set forth therein.",
+    "type": "section"
+  },
+  "name": "Spiral Centurion",
+  "options": [
+    {
+      "changes": [
+        {
+          "change_category": "abilities",
+          "effects": [
+            {
+              "operation": "select",
+              "selection": {
+                "id": "glitch",
+                "max": 1,
+                "min": 1,
+                "options": [
+                  {
+                    "effects": [
+                      {
+                        "operation": "replace",
+                        "target": "$.offense.offensive_actions[?(@.attack.weapon=='blade')].attack.damage",
+                        "value": [
+                          {
+                            "damage_type": "bludgeoning",
+                            "formula": "2d10+5",
+                            "subtype": "attack_damage",
+                            "type": "stat_block_section"
+                          }
+                        ]
+                      }
+                    ],
+                    "id": "dulled-blades",
+                    "name": "Dulled Blades"
+                  },
+                  {
+                    "effects": [
+                      {
+                        "name": "Rev Up",
+                        "operation": "remove_item",
+                        "target": "$.offense.offensive_actions"
+                      },
+                      {
+                        "item": {
+                          "ability_category": "automatic",
+                          "ability_type": "ability",
+                          "name": "Misaligned Gears",
+                          "subtype": "ability",
+                          "text": "It loses Rev Up, and if it Strides more than once per round, it takes 1d10 damage.",
+                          "type": "stat_block_section"
+                        },
+                        "operation": "add_items",
+                        "target": "$.defense.automatic_abilities"
+                      }
+                    ],
+                    "id": "misaligned-gears",
+                    "name": "Misaligned Gears"
+                  },
+                  {
+                    "effects": [
+                      {
+                        "item": {
+                          "ability_category": "automatic",
+                          "ability_type": "ability",
+                          "name": "Stuck in a Rut",
+                          "subtype": "ability",
+                          "text": "It uses the same actions each round, regardless of the circumstances.",
+                          "type": "stat_block_section"
+                        },
+                        "operation": "add_items",
+                        "target": "$.defense.automatic_abilities"
+                      }
+                    ],
+                    "id": "stuck-in-a-rut",
+                    "name": "Stuck in a Rut"
+                  }
+                ],
+                "type": "select"
+              },
+              "target": "$.offense.offensive_actions[?(@.attack.weapon=='blade')].attack.damage"
+            }
+          ],
+          "subtype": "change",
+          "text": "A spiral centurion might have one of the following glitches.",
+          "type": "stat_block_section"
+        }
+      ],
+      "id": "spiral-centurion-glitches",
+      "name": "Spiral Centurion Glitches",
+      "subtype": "creature_option",
+      "text": "A spiral centurion might have one of the following glitches.",
+      "type": "stat_block_section"
+    }
+  ],
+  "pfs": {
+    "availability": "Not listed",
+    "subtype": "pfs",
+    "type": "stat_block_section"
+  },
+  "schema_version": 1.4,
+  "sections": [
+    {
+      "name": "Spiral Centurion",
+      "sections": [
+        {
+          "abilities": [
+            {
+              "ability_type": "ability",
+              "name": "Dulled Blades",
+              "subtype": "ability",
+              "text": "Its blade Strike deals only 2d10+5 bludgeoning damage.",
+              "type": "stat_block_section"
+            },
+            {
+              "ability_type": "ability",
+              "name": "Misaligned Gears",
+              "subtype": "ability",
+              "text": "It loses Rev Up, and if it Strides more than once per round, it takes 1d10 damage.",
+              "type": "stat_block_section"
+            },
+            {
+              "ability_type": "ability",
+              "name": "Stuck in a Rut",
+              "subtype": "ability",
+              "text": "It uses the same actions each round, regardless of the circumstances.",
+              "type": "stat_block_section"
+            }
+          ],
+          "name": "Spiral Centurion Glitches",
+          "sidebar_heading": "Advice and Rules",
+          "sidebar_type": "advice_and_rules",
+          "sources": [
+            {
+              "link": {
+                "alt": "Monster Core 2 pg. 303",
+                "aonid": 276,
+                "game-obj": "Sources",
+                "name": "Monster Core 2 pg. 303",
+                "type": "link"
+              },
+              "name": "Monster Core 2",
+              "page": 303,
+              "type": "source"
+            }
+          ],
+          "subtype": "sidebar",
+          "text": "A spiral centurion might have one of the following glitches.   \n  \n**Dulled Blades** Its blade Strike deals only 2d10+5 bludgeoning damage.   \n  \n**Misaligned Gears** It loses Rev Up, and if it Strides more than once per round, it takes 1d10 damage.   \n  \n**Stuck in a Rut** It uses the same actions each round, regardless of the circumstances.",
+          "type": "section"
+        }
+      ],
+      "sources": [
+        {
+          "link": {
+            "alt": "Monster Core 2 pg. 303",
+            "aonid": 276,
+            "game-obj": "Sources",
+            "name": "Monster Core 2 pg. 303",
+            "type": "link"
+          },
+          "name": "Monster Core 2",
+          "page": 303,
+          "type": "source"
+        }
+      ],
+      "text": "These mechanical constructs were created to serve as guardians in an ancient and bygone era, although exactly who made them and the secrets of their construction have long since been lost to history. From the waist up, they resemble humanoids made of metal, but from the waist down, their bodies take the form of spinning metal tops ringed with blades that excel at cutting down nearby foes. Most spiral centurions can be directed to stand down with a password, but often these command phrases have been lost to the mists of time. In rare cases, a spiral centurion can also wield manufactured weapons or a shield in addition to its built-in weapons, giving it access to additional actions besides those listed below.  \n  \nMost spiral centurions are hundreds or even thousands of years old, only staying functional because of the powerful magic used in their creation. Still, millennia of neglect have caused many spiral centurions to develop small glitches or malfunctions.",
+      "type": "section"
+    }
+  ],
+  "sources": [
+    {
+      "link": {
+        "alt": "Monster Core 2 pg. 303",
+        "aonid": 276,
+        "game-obj": "Sources",
+        "name": "Monster Core 2 pg. 303",
+        "type": "link"
+      },
+      "name": "Monster Core 2",
+      "page": 303,
+      "type": "source"
+    }
+  ],
+  "stat_block": {
+    "creature_type": {
+      "creature_types": [
+        "Construct",
+        "Mindless"
+      ],
+      "knowledge": [
+        {
+          "dc": 28,
+          "link": {
+            "alt": "Recall Knowledge - Construct",
+            "aonid": 2638,
+            "game-obj": "Rules",
+            "name": "Recall Knowledge - Construct",
+            "type": "link"
+          },
+          "name": "Construct",
+          "skills": [
+            {
+              "link": {
+                "alt": "Arcana",
+                "aonid": 35,
+                "game-obj": "Skills",
+                "name": "Arcana",
+                "type": "link"
+              },
+              "name": "Arcana",
+              "subtype": "knowledge_skill",
+              "type": "stat_block_section"
+            },
+            {
+              "link": {
+                "alt": "Crafting",
+                "aonid": 37,
+                "game-obj": "Skills",
+                "name": "Crafting",
+                "type": "link"
+              },
+              "name": "Crafting",
+              "subtype": "knowledge_skill",
+              "type": "stat_block_section"
+            }
+          ],
+          "subtype": "knowledge",
+          "type": "stat_block_section"
+        }
+      ],
+      "level": 11,
+      "name": "creature_type",
+      "rarity": "Common",
+      "size": "Medium",
+      "subtype": "creature_type",
+      "traits": [
+        {
+          "classes": [
+            "size"
+          ],
+          "edition": "remastered",
+          "entry-id": "31abed25-9576-4857-b14c-150b9ab6a755",
+          "game-id": "c2c95a8e61697ffde4833b8ad8fe6fef",
+          "game-obj": "Traits",
+          "name": "Medium",
+          "sources": [
+            {
+              "errata": {
+                "alt": "1.1",
+                "aonid": 221,
+                "game-obj": "Sources",
+                "name": "1.1",
+                "type": "link"
+              },
+              "link": {
+                "alt": "Monster Core pg. 361",
+                "aonid": 221,
+                "game-obj": "Sources",
+                "name": "Monster Core pg. 361",
+                "type": "link"
+              },
+              "name": "Monster Core",
+              "page": 361,
+              "type": "source"
+            }
+          ],
+          "text": "A Medium creature takes up a 5-foot-by-5-foot space (1 square on the grid) and typically has a reach of 5 feet.",
+          "type": "trait"
+        },
+        {
+          "alternate_link": {
+            "alternate_type": "legacy",
+            "aonid": 35,
+            "game-obj": "Traits",
+            "type": "alternate_link"
+          },
+          "classes": [
+            "creature_type"
+          ],
+          "edition": "remastered",
+          "entry-id": "be8f25e4-617d-4515-9717-169138511d2e",
+          "game-id": "ee36f249251dca4d6fd0a126bc920850",
+          "game-obj": "Traits",
+          "name": "Construct",
+          "sources": [
+            {
+              "errata": {
+                "alt": "Spring 2026, 1st Printing",
+                "aonid": 216,
+                "game-obj": "Sources",
+                "name": "Spring 2026, 1st Printing",
+                "type": "link"
+              },
+              "link": {
+                "alt": "Player Core pg. 454",
+                "aonid": 216,
+                "game-obj": "Sources",
+                "name": "Player Core pg. 454",
+                "type": "link"
+              },
+              "name": "Player Core",
+              "page": 454,
+              "type": "source"
+            }
+          ],
+          "text": "A construct is an artificial creature empowered by a force other than vitality or void.",
+          "type": "trait"
+        },
+        {
+          "alternate_link": {
+            "alternate_type": "legacy",
+            "aonid": 108,
+            "game-obj": "Traits",
+            "type": "alternate_link"
+          },
+          "classes": [
+            "monsters"
+          ],
+          "edition": "remastered",
+          "entry-id": "272895b2-022d-43f4-8cb1-494b643ec728",
+          "game-id": "1debc9c19f9ffadf57ee0ebf1bc785cb",
+          "game-obj": "Traits",
+          "name": "Mindless",
+          "sources": [
+            {
+              "errata": {
+                "alt": "Spring 2026, 1st Printing",
+                "aonid": 216,
+                "game-obj": "Sources",
+                "name": "Spring 2026, 1st Printing",
+                "type": "link"
+              },
+              "link": {
+                "alt": "Player Core pg. 458",
+                "aonid": 216,
+                "game-obj": "Sources",
+                "name": "Player Core pg. 458",
+                "type": "link"
+              },
+              "name": "Player Core",
+              "page": 458,
+              "type": "source"
+            }
+          ],
+          "text": "A mindless creature has either programmed or rudimentary mental attributes. Most, if not all, of their mental attribute modifiers are \u20135. They are immune to all mental effects.",
+          "type": "trait"
+        }
+      ],
+      "type": "stat_block_section"
+    },
+    "defense": {
+      "ac": {
+        "subtype": "armor_class",
+        "type": "stat_block_section",
+        "value": 31
+      },
+      "automatic_abilities": [
+        {
+          "ability_type": "automatic",
+          "links": [
+            {
+              "alt": "prone",
+              "aonid": 88,
+              "game-obj": "Conditions",
+              "name": "prone",
+              "type": "link"
+            },
+            {
+              "alt": "Stand",
+              "aonid": 2303,
+              "game-obj": "Actions",
+              "name": "Stand",
+              "type": "link"
+            },
+            {
+              "alt": "Acrobatics",
+              "aonid": 34,
+              "game-obj": "Skills",
+              "name": "Acrobatics",
+              "type": "link"
+            }
+          ],
+          "name": "Top-Heavy",
+          "subtype": "ability",
+          "text": "A spiral centurion's top-like design makes it susceptible to effects that would cause it to fall prone. The DC of any attempt to knock the spiral centurion prone is reduced by 5. If the spiral centurion attempts a check or saving throw to resist being knocked prone, it takes a \u20135 status penalty. A spiral centurion that has been knocked prone can't use any actions other than to attempt to Stand, but it must succeed at a DC 30 Acrobatics check to do so.",
+          "type": "stat_block_section"
+        }
+      ],
+      "hitpoints": [
+        {
+          "hardness": 10,
+          "hp": 170,
+          "immunities": [
+            {
+              "link": {
+                "alt": "bleed",
+                "aonid": 86,
+                "game-obj": "Conditions",
+                "name": "bleed",
+                "type": "link"
+              },
+              "name": "bleed",
+              "subtype": "immunity",
+              "type": "stat_block_section"
+            },
+            {
+              "link": {
+                "alt": "death effects",
+                "aonid": 2331,
+                "game-obj": "Rules",
+                "name": "death effects",
+                "type": "link"
+              },
+              "name": "death effects",
+              "subtype": "immunity",
+              "type": "stat_block_section"
+            },
+            {
+              "link": {
+                "alt": "disease",
+                "aonid": 578,
+                "game-obj": "Traits",
+                "name": "disease",
+                "type": "link"
+              },
+              "name": "disease",
+              "subtype": "immunity",
+              "type": "stat_block_section"
+            },
+            {
+              "link": {
+                "alt": "doomed",
+                "aonid": 67,
+                "game-obj": "Conditions",
+                "name": "doomed",
+                "type": "link"
+              },
+              "name": "doomed",
+              "subtype": "immunity",
+              "type": "stat_block_section"
+            },
+            {
+              "link": {
+                "alt": "drained",
+                "aonid": 68,
+                "game-obj": "Conditions",
+                "name": "drained",
+                "type": "link"
+              },
+              "name": "drained",
+              "subtype": "immunity",
+              "type": "stat_block_section"
+            },
+            {
+              "link": {
+                "alt": "fatigued",
+                "aonid": 73,
+                "game-obj": "Conditions",
+                "name": "fatigued",
+                "type": "link"
+              },
+              "name": "fatigued",
+              "subtype": "immunity",
+              "type": "stat_block_section"
+            },
+            {
+              "link": {
+                "alt": "healing",
+                "aonid": 623,
+                "game-obj": "Traits",
+                "name": "healing",
+                "type": "link"
+              },
+              "name": "healing",
+              "subtype": "immunity",
+              "type": "stat_block_section"
+            },
+            {
+              "link": {
+                "alt": "mental",
+                "aonid": 647,
+                "game-obj": "Traits",
+                "name": "mental",
+                "type": "link"
+              },
+              "name": "mental",
+              "subtype": "immunity",
+              "type": "stat_block_section"
+            },
+            {
+              "link": {
+                "alt": "nonlethal attacks",
+                "aonid": 2311,
+                "game-obj": "Rules",
+                "name": "nonlethal attacks",
+                "type": "link"
+              },
+              "name": "nonlethal attacks",
+              "subtype": "immunity",
+              "type": "stat_block_section"
+            },
+            {
+              "link": {
+                "alt": "paralyzed",
+                "aonid": 85,
+                "game-obj": "Conditions",
+                "name": "paralyzed",
+                "type": "link"
+              },
+              "name": "paralyzed",
+              "subtype": "immunity",
+              "type": "stat_block_section"
+            },
+            {
+              "link": {
+                "alt": "poison",
+                "aonid": 669,
+                "game-obj": "Traits",
+                "name": "poison",
+                "type": "link"
+              },
+              "name": "poison",
+              "subtype": "immunity",
+              "type": "stat_block_section"
+            },
+            {
+              "link": {
+                "alt": "sickened",
+                "aonid": 91,
+                "game-obj": "Conditions",
+                "name": "sickened",
+                "type": "link"
+              },
+              "name": "sickened",
+              "subtype": "immunity",
+              "type": "stat_block_section"
+            },
+            {
+              "link": {
+                "alt": "spirit",
+                "aonid": 737,
+                "game-obj": "Traits",
+                "name": "spirit",
+                "type": "link"
+              },
+              "name": "spirit",
+              "subtype": "immunity",
+              "type": "stat_block_section"
+            },
+            {
+              "link": {
+                "alt": "unconscious",
+                "aonid": 95,
+                "game-obj": "Conditions",
+                "name": "unconscious",
+                "type": "link"
+              },
+              "name": "unconscious",
+              "subtype": "immunity",
+              "type": "stat_block_section"
+            },
+            {
+              "link": {
+                "alt": "vitality",
+                "aonid": 509,
+                "game-obj": "Traits",
+                "name": "vitality",
+                "type": "link"
+              },
+              "name": "vitality",
+              "subtype": "immunity",
+              "type": "stat_block_section"
+            },
+            {
+              "link": {
+                "alt": "void",
+                "aonid": 510,
+                "game-obj": "Traits",
+                "name": "void",
+                "type": "link"
+              },
+              "name": "void",
+              "subtype": "immunity",
+              "type": "stat_block_section"
+            }
+          ],
+          "subtype": "hitpoints",
+          "type": "stat_block_section"
+        }
+      ],
+      "saves": {
+        "fort": {
+          "name": "Fort",
+          "subtype": "save",
+          "type": "stat_block_section",
+          "value": 22
+        },
+        "ref": {
+          "name": "Ref",
+          "subtype": "save",
+          "type": "stat_block_section",
+          "value": 25
+        },
+        "subtype": "saves",
+        "type": "stat_block_section",
+        "will": {
+          "name": "Will",
+          "subtype": "save",
+          "type": "stat_block_section",
+          "value": 16
+        }
+      },
+      "subtype": "defense",
+      "type": "stat_block_section"
+    },
+    "name": "Spiral Centurion",
+    "offense": {
+      "offensive_actions": [
+        {
+          "attack": {
+            "action_type": {
+              "name": "One Action",
+              "subtype": "action_type",
+              "type": "stat_block_section"
+            },
+            "attack_type": "melee",
+            "bonus": {
+              "bonuses": [
+                23,
+                19,
+                15
+              ],
+              "link": {
+                "alt": "+19/+15",
+                "aonid": 322,
+                "game-obj": "Rules",
+                "name": "+19/+15",
+                "type": "link"
+              },
+              "subtype": "attack_bonus",
+              "type": "stat_block_section"
+            },
+            "damage": [
+              {
+                "damage_type": "slashing",
+                "formula": "2d12+12",
+                "subtype": "attack_damage",
+                "type": "stat_block_section"
+              }
+            ],
+            "name": "Melee",
+            "subtype": "attack",
+            "traits": [
+              {
+                "alternate_link": {
+                  "alternate_type": "legacy",
+                  "aonid": 170,
+                  "game-obj": "Traits",
+                  "type": "alternate_link"
+                },
+                "edition": "remastered",
+                "entry-id": "4bd1bc65-b4b9-4f85-bc38-936f83e7a8f0",
+                "game-id": "52e96f4918ed43308370f4576b59947c",
+                "game-obj": "Traits",
+                "name": "Agile",
+                "sources": [
+                  {
+                    "errata": {
+                      "alt": "Spring 2026, 1st Printing",
+                      "aonid": 216,
+                      "game-obj": "Sources",
+                      "name": "Spring 2026, 1st Printing",
+                      "type": "link"
+                    },
+                    "link": {
+                      "alt": "Player Core pg. 282",
+                      "aonid": 216,
+                      "game-obj": "Sources",
+                      "name": "Player Core pg. 282",
+                      "type": "link"
+                    },
+                    "name": "Player Core",
+                    "page": 282,
+                    "type": "source"
+                  }
+                ],
+                "text": "The multiple attack penalty you take with this weapon on the second attack on your turn is \u20134 instead of \u20135, and \u20138 instead of \u201310 on the third and subsequent attacks in the turn.",
+                "type": "trait"
+              },
+              {
+                "alternate_link": {
+                  "alternate_type": "legacy",
+                  "aonid": 194,
+                  "game-obj": "Traits",
+                  "type": "alternate_link"
+                },
+                "edition": "remastered",
+                "entry-id": "ef021ed3-0412-4f41-a89f-ded6f28521eb",
+                "game-id": "435cbfa8d6a3da2e6b53b01082b49f7d",
+                "game-obj": "Traits",
+                "name": "Sweep",
+                "sources": [
+                  {
+                    "errata": {
+                      "alt": "Spring 2026, 1st Printing",
+                      "aonid": 216,
+                      "game-obj": "Sources",
+                      "name": "Spring 2026, 1st Printing",
+                      "type": "link"
+                    },
+                    "link": {
+                      "alt": "Player Core pg. 283",
+                      "aonid": 216,
+                      "game-obj": "Sources",
+                      "name": "Player Core pg. 283",
+                      "type": "link"
+                    },
+                    "name": "Player Core",
+                    "page": 283,
+                    "type": "source"
+                  }
+                ],
+                "text": "This weapon makes wide swinging attacks. When you attack with this weapon, you gain a +1 circumstance bonus to your attack roll if you already attempted to attack a different target this turn using this weapon.",
+                "type": "trait"
+              }
+            ],
+            "type": "stat_block_section",
+            "weapon": "blade"
+          },
+          "name": "Melee",
+          "offensive_action_type": "attack",
+          "subtype": "offensive_action",
+          "type": "stat_block_section"
+        },
+        {
+          "ability": {
+            "ability_type": "offensive",
+            "action_type": {
+              "name": "Two Actions",
+              "subtype": "action_type",
+              "type": "stat_block_section"
+            },
+            "area": [
+              {
+                "shape": "line",
+                "size": 40,
+                "subtype": "area",
+                "text": "40-foot line",
+                "type": "stat_block_section",
+                "unit": "feet"
+              }
+            ],
+            "damage": [
+              {
+                "damage_type": "slashing",
+                "formula": "6d6",
+                "subtype": "attack_damage",
+                "type": "stat_block_section"
+              }
+            ],
+            "links": [
+              {
+                "alt": "line",
+                "aonid": 2388,
+                "game-obj": "Rules",
+                "name": "line",
+                "type": "link"
+              },
+              {
+                "alt": "basic",
+                "aonid": 2297,
+                "game-obj": "Rules",
+                "name": "basic",
+                "type": "link"
+              }
+            ],
+            "name": "Hurl Blade",
+            "saving_throw": [
+              {
+                "basic": true,
+                "dc": 30,
+                "save_type": "Ref",
+                "subtype": "save_dc",
+                "text": "DC 30 basic Reflex save",
+                "type": "stat_block_section"
+              }
+            ],
+            "subtype": "ability",
+            "text": "The spiral centurion hurls one of its blades with an angled spin to ensure a swooping flight path. The blade deals 6d6 slashing damage to each creature in a 40-foot line (DC 30 basic Reflex save). At the start of the spiral centurion's next turn, the blade swoops around and returns along the same flight path, again dealing 6d6 slashing damage (DC 30 basic Reflex save) to each creature along the same line.",
+            "type": "stat_block_section"
+          },
+          "name": "Hurl Blade",
+          "offensive_action_type": "ability",
+          "subtype": "offensive_action",
+          "type": "stat_block_section"
+        },
+        {
+          "ability": {
+            "ability_type": "offensive",
+            "action_type": {
+              "name": "One Action",
+              "subtype": "action_type",
+              "type": "stat_block_section"
+            },
+            "effect": "The spiral centurion Strides up to its Speed. It then gains a +2 circumstance bonus to attack and damage rolls until the end of its turn.",
+            "links": [
+              {
+                "alt": "Strides",
+                "aonid": 2305,
+                "game-obj": "Actions",
+                "name": "Strides",
+                "type": "link"
+              }
+            ],
+            "name": "Rev Up",
+            "requirement": "The spiral centurion hasn't acted yet this turn",
+            "subtype": "ability",
+            "type": "stat_block_section"
+          },
+          "name": "Rev Up",
+          "offensive_action_type": "ability",
+          "subtype": "offensive_action",
+          "type": "stat_block_section"
+        },
+        {
+          "ability": {
+            "ability_type": "offensive",
+            "action_type": {
+              "name": "Three Actions",
+              "subtype": "action_type",
+              "type": "stat_block_section"
+            },
+            "links": [
+              {
+                "alt": "Trample",
+                "aonid": 81,
+                "game-obj": "MonsterAbilities",
+                "name": "Trample",
+                "type": "link"
+              }
+            ],
+            "name": "Trample",
+            "saving_throw": [
+              {
+                "dc": 30,
+                "subtype": "save_dc",
+                "text": "DC 30",
+                "type": "stat_block_section"
+              }
+            ],
+            "subtype": "ability",
+            "target_size": {
+              "or_smaller": true,
+              "size": "Medium"
+            },
+            "text": "Medium or smaller, blade, DC 30",
+            "trample_strike": {
+              "name": "blade"
+            },
+            "type": "stat_block_section",
+            "universal_monster_ability": {
+              "ability_type": "universal_monster_ability",
+              "action_type": {
+                "name": "Three Actions",
+                "subtype": "action_type",
+                "type": "stat_block_section"
+              },
+              "aonid": 81,
+              "edition": "remastered",
+              "entry-id": "9e232b1e-b131-4de8-9861-81cf0f371f94",
+              "game-id": "5cbb67fac546dfc69b9b73a06732a040",
+              "game-obj": "MonsterAbilities",
+              "links": [
+                {
+                  "alt": "basic",
+                  "aonid": 329,
+                  "game-obj": "Rules",
+                  "name": "basic",
+                  "type": "link"
+                }
+              ],
+              "name": "Trample",
+              "sources": [
+                {
+                  "errata": {
+                    "alt": "1.1",
+                    "aonid": 221,
+                    "game-obj": "Sources",
+                    "name": "1.1",
+                    "type": "link"
+                  },
+                  "link": {
+                    "alt": "Monster Core pg. 360",
+                    "aonid": 221,
+                    "game-obj": "Sources",
+                    "name": "Monster Core pg. 360",
+                    "type": "link"
+                  },
+                  "name": "Monster Core",
+                  "page": 360,
+                  "type": "source"
+                }
+              ],
+              "text": "The monster Strides up to double its Speed and can move through the spaces of creatures of the listed size, Trampling each creature whose space it enters. The monster can attempt to Trample the same creature only once in a single use of Trample. The monster deals the damage of the listed Strike, but trampled creatures can attempt a basic Reflex save at the listed DC (no damage on a critical success, half damage on a success, double damage on a critical failure).",
+              "type": "ability"
+            }
+          },
+          "name": "Trample",
+          "offensive_action_type": "ability",
+          "subtype": "offensive_action",
+          "type": "stat_block_section"
+        },
+        {
+          "ability": {
+            "ability_type": "offensive",
+            "action_type": {
+              "name": "Three Actions",
+              "subtype": "action_type",
+              "type": "stat_block_section"
+            },
+            "name": "Whirling Death",
+            "subtype": "ability",
+            "text": "The spiral centurion spins furiously in place, its blades extended to slice through nearby creatures. It makes up to five melee blade Strikes. No single creature can be targeted by more than one blade Strike during one use of this ability. These attacks count toward the spiral centurion's multiple attack penalty, but the multiple attack penalty doesn't increase until after all the attacks are made.",
+            "type": "stat_block_section"
+          },
+          "name": "Whirling Death",
+          "offensive_action_type": "ability",
+          "subtype": "offensive_action",
+          "type": "stat_block_section"
+        }
+      ],
+      "speed": {
+        "movement": [
+          {
+            "movement_type": "walk",
+            "name": "40 feet",
+            "subtype": "speed",
+            "type": "stat_block_section",
+            "value": 40
+          }
+        ],
+        "subtype": "speeds",
+        "type": "stat_block_section"
+      },
+      "subtype": "offense",
+      "type": "stat_block_section"
+    },
+    "senses": {
+      "perception": {
+        "subtype": "perception",
+        "type": "stat_block_section",
+        "value": 20
+      },
+      "special_senses": [
+        {
+          "ability_type": "special_sense",
+          "link": {
+            "alt": "darkvision",
+            "aonid": 59,
+            "game-obj": "MonsterAbilities",
+            "name": "darkvision",
+            "type": "link"
+          },
+          "name": "darkvision",
+          "subtype": "ability",
+          "type": "stat_block_section",
+          "universal_monster_ability": {
+            "ability_type": "universal_monster_ability",
+            "aonid": 59,
+            "edition": "remastered",
+            "entry-id": "e8453505-be6b-4867-8913-74267b91de05",
+            "game-id": "8ec277ab70576ba965a6c33f34a8773e",
+            "game-obj": "MonsterAbilities",
+            "links": [
+              {
+                "alt": "darkvision",
+                "aonid": 415,
+                "game-obj": "Rules",
+                "name": "darkvision",
+                "type": "link"
+              },
+              {
+                "alt": "darkness",
+                "aonid": 409,
+                "game-obj": "Rules",
+                "name": "darkness",
+                "type": "link"
+              },
+              {
+                "alt": "dim light",
+                "aonid": 408,
+                "game-obj": "Rules",
+                "name": "dim light",
+                "type": "link"
+              },
+              {
+                "alt": "darkness",
+                "aonid": 1480,
+                "game-obj": "Spells",
+                "name": "darkness",
+                "type": "link"
+              }
+            ],
+            "name": "Darkvision",
+            "sources": [
+              {
+                "errata": {
+                  "alt": "1.1",
+                  "aonid": 221,
+                  "game-obj": "Sources",
+                  "name": "1.1",
+                  "type": "link"
+                },
+                "link": {
+                  "alt": "Monster Core pg. 359",
+                  "aonid": 221,
+                  "game-obj": "Sources",
+                  "name": "Monster Core pg. 359",
+                  "type": "link"
+                },
+                "name": "Monster Core",
+                "page": 359,
+                "type": "source"
+              }
+            ],
+            "text": "A monster with darkvision can see perfectly well in areas of darkness and dim light, though such vision is in black and white only. Some forms of magical darkness, such as a 4th-level *darkness* spell, block normal darkvision. A monster with greater darkvision, however, can see through even these forms of magical darkness.",
+            "type": "ability"
+          }
+        }
+      ],
+      "subtype": "senses",
+      "type": "stat_block_section"
+    },
+    "sources": [
+      {
+        "link": {
+          "alt": "Monster Core 2 pg. 303",
+          "aonid": 276,
+          "game-obj": "Sources",
+          "name": "Monster Core 2 pg. 303",
+          "type": "link"
+        },
+        "name": "Monster Core 2",
+        "page": 303,
+        "type": "source"
+      }
+    ],
+    "statistics": {
+      "cha": -5,
+      "con": 5,
+      "dex": 6,
+      "int": -5,
+      "skills": [
+        {
+          "link": {
+            "alt": "Acrobatics",
+            "aonid": 34,
+            "game-obj": "Skills",
+            "name": "Acrobatics",
+            "type": "link"
+          },
+          "name": "Acrobatics",
+          "subtype": "skill",
+          "type": "stat_block_section",
+          "value": 23
+        },
+        {
+          "link": {
+            "alt": "Athletics",
+            "aonid": 36,
+            "game-obj": "Skills",
+            "name": "Athletics",
+            "type": "link"
+          },
+          "name": "Athletics",
+          "subtype": "skill",
+          "type": "stat_block_section",
+          "value": 23
+        }
+      ],
+      "str": 6,
+      "subtype": "statistics",
+      "type": "stat_block_section",
+      "wis": 2
+    },
+    "type": "stat_block"
+  },
+  "type": "creature"
+}

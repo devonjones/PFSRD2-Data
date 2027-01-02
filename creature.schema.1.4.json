@@ -1,0 +1,4108 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "definitions": {
+    "abilities": {
+      "additionalItems": false,
+      "items": {
+        "$ref": "#/definitions/ability"
+      },
+      "type": "array"
+    },
+    "ability": {
+      "additionalProperties": false,
+      "properties": {
+        "ability_type": {
+          "type": "string"
+        },
+        "action_type": {
+          "$ref": "#/definitions/action_type"
+        },
+        "area": {
+          "additionalItems": false,
+          "items": {
+            "$ref": "#/definitions/area"
+          },
+          "type": "array"
+        },
+        "as_creature": {
+          "description": "Change Shape: the creature whose shapes this usage borrows, printed as \"as vampire\".",
+          "type": "string"
+        },
+        "context": {
+          "type": "string"
+        },
+        "cost": {
+          "type": "string"
+        },
+        "critical_failure": {
+          "type": "string"
+        },
+        "critical_success": {
+          "type": "string"
+        },
+        "damage": {
+          "additionalItems": false,
+          "items": {
+            "$ref": "#/definitions/attack_damage"
+          },
+          "type": "array"
+        },
+        "dc_separator": {
+          "description": "The separator printed before a UMA usage's DC when it is not a comma.",
+          "enum": [
+            ";"
+          ]
+        },
+        "degree_effects": {
+          "additionalItems": false,
+          "items": {
+            "$ref": "#/definitions/degree_effect"
+          },
+          "type": "array"
+        },
+        "duration": {
+          "type": "string"
+        },
+        "effect": {
+          "type": "string"
+        },
+        "failure": {
+          "type": "string"
+        },
+        "forms": {
+          "additionalItems": false,
+          "description": "Change Shape: the shapes a usage prints in short form.",
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "details": {
+                "description": "What changes in this shape, as printed after \"with\".",
+                "type": "string"
+              },
+              "form": {
+                "type": "string"
+              },
+              "size": {
+                "enum": [
+                  "Tiny",
+                  "Small",
+                  "Medium",
+                  "Large",
+                  "Huge",
+                  "Gargantuan"
+                ]
+              }
+            },
+            "required": [
+              "form",
+              "details"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "frequency": {
+          "type": "string"
+        },
+        "level_value": {
+          "$ref": "#/definitions/level_value"
+        },
+        "link": {
+          "$ref": "#/definitions/link"
+        },
+        "links": {
+          "additionalItems": false,
+          "items": {
+            "$ref": "#/definitions/link"
+          },
+          "type": "array"
+        },
+        "maximum_duration": {
+          "type": "string"
+        },
+        "modifiers": {
+          "$ref": "#/definitions/modifiers"
+        },
+        "name": {
+          "minLength": 2,
+          "pattern": "\\w",
+          "type": "string"
+        },
+        "onset": {
+          "type": "string"
+        },
+        "prerequisite": {
+          "type": "string"
+        },
+        "range": {
+          "$ref": "#/definitions/range"
+        },
+        "requirement": {
+          "type": "string"
+        },
+        "requirements": {
+          "type": "string"
+        },
+        "restricted_to": {
+          "additionalProperties": false,
+          "description": "The one body part this usage works with, and the words that say so, in their printed place (\"tail only, \", \" (grabbed by claws only)\").",
+          "properties": {
+            "body_part": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "printed": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "body_part",
+            "printed"
+          ],
+          "type": "object"
+        },
+        "roll": {
+          "description": "The roll that selects this row of a random table (\"3\", \"1–2\").",
+          "pattern": "^\\d+(–\\d+)?$",
+          "type": "string"
+        },
+        "rupture": {
+          "description": "Swallow Whole's Rupture value.",
+          "type": "integer"
+        },
+        "saving_throw": {
+          "additionalItems": false,
+          "items": {
+            "$ref": "#/definitions/save_dc"
+          },
+          "type": "array"
+        },
+        "sources": {
+          "$ref": "#/definitions/sources"
+        },
+        "special": {
+          "type": "string"
+        },
+        "stages": {
+          "additionalItems": false,
+          "items": {
+            "$ref": "#/definitions/affliction_stage"
+          },
+          "type": "array"
+        },
+        "subtype": {
+          "enum": [
+            "ability"
+          ]
+        },
+        "success": {
+          "type": "string"
+        },
+        "target_size": {
+          "additionalProperties": false,
+          "description": "Largest creature size a UMA usage affects (Swallow Whole, Trample).",
+          "properties": {
+            "or_smaller": {
+              "type": "boolean"
+            },
+            "printed": {
+              "description": "The size as printed, when the book's capitalization differs.",
+              "type": "string"
+            },
+            "size": {
+              "enum": [
+                "Tiny",
+                "Small",
+                "Medium",
+                "Large",
+                "Huge",
+                "Gargantuan"
+              ]
+            }
+          },
+          "required": [
+            "size",
+            "or_smaller"
+          ],
+          "type": "object"
+        },
+        "text": {
+          "type": "string"
+        },
+        "traits": {
+          "$ref": "#/definitions/traits"
+        },
+        "trample_strike": {
+          "additionalProperties": false,
+          "description": "The Strike a Trample usage makes.",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "name"
+          ],
+          "type": "object"
+        },
+        "trigger": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "stat_block_section",
+            "ability"
+          ]
+        },
+        "universal_monster_ability": {
+          "$ref": "#/definitions/universal_monster_ability"
+        },
+        "unparsed_prefix": {
+          "description": "Printed text before the UMA usage parameters that no field captures.",
+          "type": "string"
+        },
+        "unparsed_suffix": {
+          "description": "Printed text after the UMA usage parameters that no field captures.",
+          "type": "string"
+        },
+        "value": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "name",
+        "type",
+        "subtype",
+        "ability_type"
+      ],
+      "type": "object"
+    },
+    "ac": {
+      "additionalProperties": false,
+      "properties": {
+        "modifiers": {
+          "$ref": "#/definitions/modifiers"
+        },
+        "subtype": {
+          "enum": [
+            "armor_class"
+          ]
+        },
+        "type": {
+          "enum": [
+            "stat_block_section"
+          ]
+        },
+        "value": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "type",
+        "subtype",
+        "value"
+      ],
+      "type": "object"
+    },
+    "action_type": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "enum": [
+            "Reaction",
+            "Free Action",
+            "One Action",
+            "Two Actions",
+            "Three Actions",
+            "One to Three Actions",
+            "One or Two Actions",
+            "Two or Three Actions",
+            "Free Action or Single Action",
+            "One or Three Actions",
+            "One Action or more",
+            "Two to Three Actions",
+            "Reaction or One Action"
+          ]
+        },
+        "subtype": {
+          "enum": [
+            "action_type"
+          ]
+        },
+        "type": {
+          "enum": [
+            "stat_block_section"
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "type",
+        "subtype"
+      ],
+      "type": "object"
+    },
+    "adjustment": {
+      "additionalProperties": true,
+      "properties": {
+        "subtype": {
+          "enum": [
+            "adjustment"
+          ]
+        },
+        "type": {
+          "enum": [
+            "stat_block_section"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "affliction_stage": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "subtype": {
+          "enum": [
+            "affliction_stage"
+          ]
+        },
+        "text": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "stat_block_section"
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "type",
+        "subtype",
+        "text"
+      ],
+      "type": "object"
+    },
+    "alternate_link": {
+      "additionalProperties": false,
+      "properties": {
+        "alternate_type": {
+          "enum": [
+            "legacy",
+            "remastered"
+          ]
+        },
+        "aonid": {
+          "type": "integer"
+        },
+        "game-id": {
+          "type": "string"
+        },
+        "game-obj": {
+          "enum": [
+            "Spells",
+            "Sources",
+            "Skills",
+            "Traits",
+            "MonsterAbilities",
+            "Conditions",
+            "Languages",
+            "Weapons",
+            "Armor",
+            "Shields",
+            "Equipment",
+            "Deities",
+            "Feats",
+            "Actions",
+            "Monsters",
+            "Heritages",
+            "Rules",
+            "Diseases",
+            "Rituals",
+            "Planes",
+            "MonsterFamilies",
+            "Domains",
+            "Classes",
+            "Ancestries",
+            "Archetypes",
+            "SiegeWeapons",
+            "WeaponGroups",
+            "NPCs"
+          ]
+        },
+        "type": {
+          "enum": [
+            "alternate_link"
+          ]
+        }
+      },
+      "required": [
+        "game-obj",
+        "aonid"
+      ],
+      "type": "object"
+    },
+    "area": {
+      "additionalProperties": false,
+      "properties": {
+        "shape": {
+          "enum": [
+            "line",
+            "cone",
+            "burst",
+            "emanation",
+            "wall",
+            "cylinder"
+          ]
+        },
+        "size": {
+          "type": "integer"
+        },
+        "subtype": {
+          "enum": [
+            "area"
+          ]
+        },
+        "text": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "stat_block_section"
+          ]
+        },
+        "unit": {
+          "enum": [
+            "feet",
+            "miles"
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "subtype",
+        "text",
+        "shape",
+        "size",
+        "unit"
+      ],
+      "type": "object"
+    },
+    "attack": {
+      "additionalProperties": false,
+      "properties": {
+        "action_type": {
+          "$ref": "#/definitions/action_type"
+        },
+        "attack_type": {
+          "enum": [
+            "melee",
+            "ranged"
+          ]
+        },
+        "bonus": {
+          "$ref": "#/definitions/attack_bonus"
+        },
+        "damage": {
+          "additionalItems": false,
+          "items": {
+            "$ref": "#/definitions/attack_damage"
+          },
+          "type": "array"
+        },
+        "links": {
+          "additionalItems": false,
+          "items": {
+            "$ref": "#/definitions/link"
+          },
+          "type": "array"
+        },
+        "name": {
+          "type": "string"
+        },
+        "requirement": {
+          "type": "string"
+        },
+        "subtype": {
+          "enum": [
+            "attack"
+          ]
+        },
+        "traits": {
+          "$ref": "#/definitions/traits"
+        },
+        "type": {
+          "enum": [
+            "stat_block_section"
+          ]
+        },
+        "weapon": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "type",
+        "subtype",
+        "weapon",
+        "bonus",
+        "damage"
+      ],
+      "type": "object"
+    },
+    "attack_bonus": {
+      "additionalProperties": false,
+      "properties": {
+        "bonuses": {
+          "additionalItems": false,
+          "items": {
+            "type": "integer"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "link": {
+          "$ref": "#/definitions/link"
+        },
+        "subtype": {
+          "enum": [
+            "attack_bonus"
+          ]
+        },
+        "type": {
+          "enum": [
+            "stat_block_section"
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "subtype",
+        "bonuses"
+      ],
+      "type": "object"
+    },
+    "attack_damage": {
+      "additionalProperties": false,
+      "properties": {
+        "damage_type": {
+          "enum": [
+            "slashing",
+            "piercing",
+            "bludgeoning",
+            "nonlethal",
+            "acid",
+            "sonic",
+            "fire",
+            "electricity",
+            "elemental",
+            "cold",
+            "astral",
+            "mental",
+            "poison",
+            "force",
+            "varies",
+            "cold or fire",
+            "positive",
+            "negative",
+            "modular",
+            "positive or negative",
+            "chaotic",
+            "lawful",
+            "good",
+            "evil",
+            "precision",
+            "other",
+            "energy",
+            "bleed",
+            "physical",
+            "split",
+            "spirit",
+            "vitality",
+            "void",
+            "holy",
+            "unholy",
+            "bludgeoning or positive",
+            "piercing or slashing",
+            "bludgeoning, piercing, or slashing",
+            "void or vitality",
+            "acid, cold, or fire",
+            "acid, cold, electricity, or fire",
+            "acid, cold, electricity, fire, or sonic",
+            "of the same type",
+            "of the energy the hexmoth is immune to",
+            "shepherd's touch"
+          ]
+        },
+        "damage_word": {
+          "description": "The print says \"<type> damage\".",
+          "type": "boolean"
+        },
+        "effect": {
+          "type": "string"
+        },
+        "formula": {
+          "type": "string"
+        },
+        "joiner": {
+          "description": "The word joining this damage to the previous entry.",
+          "enum": [
+            "plus",
+            "and"
+          ]
+        },
+        "level_scaling": {
+          "$ref": "#/definitions/level_scaling"
+        },
+        "links": {
+          "additionalItems": false,
+          "items": {
+            "$ref": "#/definitions/link"
+          },
+          "type": "array"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "persistent": {
+          "type": "boolean"
+        },
+        "splash": {
+          "type": "boolean"
+        },
+        "subtype": {
+          "enum": [
+            "attack_damage"
+          ]
+        },
+        "type": {
+          "enum": [
+            "stat_block_section"
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "subtype"
+      ],
+      "type": "object"
+    },
+    "blog_clearance": {
+      "additionalProperties": false,
+      "description": "Present only when this image's own art appeared on the Paizo blog, so it may be shown under the Community Use Policy. Absent means don't show the image.",
+      "properties": {
+        "posts": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "date": {
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "type": {
+                "enum": [
+                  "blog_post"
+                ]
+              },
+              "url": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "type",
+              "url",
+              "date"
+            ],
+            "type": "object"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "type": {
+          "enum": [
+            "blog_clearance"
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "posts"
+      ],
+      "type": "object"
+    },
+    "creature_type": {
+      "additionalProperties": false,
+      "properties": {
+        "alignment": {
+          "enum": [
+            "Lawful Good",
+            "Lawful Neutral",
+            "Lawful Evil",
+            "Neutral Good",
+            "Neutral",
+            "Neutral Evil",
+            "Chaotic Good",
+            "Chaotic Neutral",
+            "Chaotic Evil",
+            "No Alignment",
+            "Any"
+          ]
+        },
+        "creature_subtypes": {
+          "additionalItems": false,
+          "items": {
+            "$ref": "#/definitions/string_value"
+          },
+          "type": "array"
+        },
+        "creature_types": {
+          "additionalItems": false,
+          "items": {
+            "enum": [
+              "Aasimar",
+              "Aberration",
+              "Acid",
+              "Aeon",
+              "Aesir",
+              "Agathion",
+              "Air",
+              "Aiuvarin",
+              "Alchemical",
+              "Amphibious",
+              "Anadi",
+              "Android",
+              "Angel",
+              "Animal",
+              "Anugobu",
+              "Aphorite",
+              "Aquatic",
+              "Arcane",
+              "Archon",
+              "Ardande",
+              "Astral",
+              "Asura",
+              "Athamaru",
+              "Automaton",
+              "Azata",
+              "Azarketi",
+              "Beast",
+              "Beastkin",
+              "Blight",
+              "Boggard",
+              "Bugbear",
+              "Caligni",
+              "Catfolk",
+              "Celestial",
+              "Centaur",
+              "Changeling",
+              "Charau-ka",
+              "Clockwork",
+              "Coatl",
+              "Cold",
+              "Construct",
+              "Couatl",
+              "Daemon",
+              "Darvakka",
+              "Demon",
+              "Dero",
+              "Devil",
+              "Dhampir",
+              "Dinosaur",
+              "Div",
+              "Divine",
+              "Dragon",
+              "Dragonblood",
+              "Dream",
+              "Dromaar",
+              "Drow",
+              "Duergar",
+              "Duskwalker",
+              "Dwarf",
+              "Earth",
+              "Eidolon",
+              "Electricity",
+              "Elemental",
+              "Elf",
+              "Ethereal",
+              "Evil",
+              "Evocation",
+              "Fetchling",
+              "Fey",
+              "Fiend",
+              "Fire",
+              "Force",
+              "Formian",
+              "Fungus",
+              "Ganzi",
+              "Genie",
+              "Ghoran",
+              "Ghost",
+              "Ghoul",
+              "Ghul",
+              "Giant",
+              "Gigas",
+              "Girtablilu",
+              "Gnoll",
+              "Gnome",
+              "Goblin",
+              "Golem",
+              "Graveknight",
+              "Gremlin",
+              "Grioth",
+              "Grippli",
+              "Hag",
+              "Half-Elf",
+              "Half-Orc",
+              "Halfling",
+              "Hantu",
+              "Herald",
+              "Hobgoblin",
+              "Holy",
+              "Hryngar",
+              "Human",
+              "Humanoid",
+              "Ifrit",
+              "Illusion",
+              "Ikeshti",
+              "Incorporeal",
+              "Inevitable",
+              "Jotunborn",
+              "Kaiju",
+              "Kami",
+              "Kashrishi",
+              "Kholo",
+              "Kitsune",
+              "Kobold",
+              "Kovintus",
+              "Leshy",
+              "Light",
+              "Lilu",
+              "Lizardfolk",
+              "Locathah",
+              "Maftet",
+              "Mental",
+              "Merfolk",
+              "Metal",
+              "Mindless",
+              "Minion",
+              "Monitor",
+              "Morlock",
+              "Mortic",
+              "Mummy",
+              "Munavri",
+              "Munsahir",
+              "Mutant",
+              "Mythic",
+              "Naari",
+              "Nagaji",
+              "Necromancy",
+              "Nephilim",
+              "Negative",
+              "Nindoru",
+              "Nymph",
+              "Occult",
+              "Oni",
+              "Ooze",
+              "Orc",
+              "Oread",
+              "Paaridar",
+              "Palinthanos",
+              "Petitioner",
+              "Phantom",
+              "Plant",
+              "Poison",
+              "Poppet",
+              "Positive",
+              "Primal",
+              "Protean",
+              "Psychopomp",
+              "Qlippoth",
+              "Rakshasa",
+              "Ratajin",
+              "Ratfolk",
+              "Sahkil",
+              "Samsaran",
+              "Satyr",
+              "Sea Devil",
+              "Sedacthy",
+              "Seugathi",
+              "Serpentfolk",
+              "Shabti",
+              "Shade",
+              "Shadow",
+              "Shapechanger",
+              "Shoony",
+              "Siktempora",
+              "Skeleton",
+              "Skelm",
+              "Skulk",
+              "Soulbound",
+              "Soulrider",
+              "Spirit",
+              "Sporeborn",
+              "Spriggan",
+              "Sprite",
+              "Stheno",
+              "Strigoi",
+              "Strix",
+              "Suli",
+              "Swarm",
+              "Sylph",
+              "Talos",
+              "Tane",
+              "Tanggal",
+              "Tanuki",
+              "Tengu",
+              "Tiefling",
+              "Time",
+              "Titan",
+              "Tripkee",
+              "Troll",
+              "Troop",
+              "Undead",
+              "Undine",
+              "Unholy",
+              "Urdefhan",
+              "Vampire",
+              "Vanara",
+              "Velstrac",
+              "Vishkanya",
+              "Vitality",
+              "Void",
+              "Water",
+              "Wayang",
+              "Werecreature",
+              "Wight",
+              "Wild Hunt",
+              "Wood",
+              "Wraith",
+              "Wraithvine",
+              "Wyrwood",
+              "Xulgath",
+              "Zombie"
+            ]
+          },
+          "type": "array"
+        },
+        "family": {
+          "$ref": "#/definitions/family"
+        },
+        "grafts": {
+          "additionalItems": false,
+          "items": {
+            "$ref": "#/definitions/graft"
+          },
+          "type": "array"
+        },
+        "knowledge": {
+          "$ref": "#/definitions/knowledges"
+        },
+        "level": {
+          "type": "integer"
+        },
+        "name": {
+          "enum": [
+            "creature_type"
+          ]
+        },
+        "rarity": {
+          "enum": [
+            "Common",
+            "Uncommon",
+            "Rare",
+            "Unique"
+          ]
+        },
+        "size": {
+          "enum": [
+            "Fine",
+            "Diminutive",
+            "Tiny",
+            "Small",
+            "Medium",
+            "Large",
+            "Huge",
+            "Gargantuan",
+            "Colossal"
+          ]
+        },
+        "subtype": {
+          "enum": [
+            "creature_type"
+          ]
+        },
+        "traits": {
+          "$ref": "#/definitions/traits"
+        },
+        "type": {
+          "enum": [
+            "stat_block_section"
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "type",
+        "subtype",
+        "creature_types",
+        "size",
+        "level",
+        "traits"
+      ],
+      "type": "object"
+    },
+    "defense": {
+      "additionalProperties": false,
+      "properties": {
+        "ac": {
+          "$ref": "#/definitions/ac"
+        },
+        "automatic_abilities": {
+          "$ref": "#/definitions/abilities"
+        },
+        "hitpoints": {
+          "$ref": "#/definitions/hitpoints"
+        },
+        "reactive_abilities": {
+          "$ref": "#/definitions/abilities"
+        },
+        "saves": {
+          "$ref": "#/definitions/saves"
+        },
+        "subtype": {
+          "enum": [
+            "defense"
+          ]
+        },
+        "type": {
+          "enum": [
+            "stat_block_section"
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "subtype",
+        "ac",
+        "saves",
+        "hitpoints"
+      ],
+      "type": "object"
+    },
+    "degree_effect": {
+      "additionalProperties": false,
+      "description": "Structure extracted from one degree of success's text. A degree is a string field on its parent ability, so anything modelled about it lives here rather than on the degree itself. Deliberately extensible: `damage` is the only structured key today. saving_throw and skill_check wait on PFSRD2-Parser-2cby, because well under half the DCs that appear in degree text are saving throws at all -- most are Escape DCs or flat checks -- so typing a degree's DC as save_dc would claim something the source did not say. (The exact census lives on that ticket rather than here: it is measured from the corpus and moves whenever extraction changes, and a figure frozen into ten published descriptions has now gone stale twice.) `damage` is a CONSERVATIVE reading of the degree's text, not a complete one. Dice are omitted when the degree states them but they are not what it deals: an alternative (\"2d6 ... or 6d6 if legendary\" keeps only the base), Hit Points regained, dice carrying their own nested save, a per-unit rate rather than an amount, and a short list of degrees named in the parser where the damage lands on someone other than the degree's subject. Flat and splash damage are never extracted at all (PFSRD2-Parser-a1p7), and scaling stated inside a degree gives the base case only (PFSRD2-Parser-bsw3). So an absent entry means no DICE THIS DEGREE DEALS, not no damage, and a present entry is a floor rather than a total.",
+      "properties": {
+        "damage": {
+          "additionalItems": false,
+          "items": {
+            "$ref": "#/definitions/attack_damage"
+          },
+          "type": "array"
+        },
+        "degree": {
+          "enum": [
+            "critical_success",
+            "success",
+            "failure",
+            "critical_failure"
+          ]
+        },
+        "subtype": {
+          "enum": [
+            "degree_effect"
+          ]
+        },
+        "type": {
+          "enum": [
+            "stat_block_section"
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "subtype",
+        "degree"
+      ],
+      "type": "object"
+    },
+    "equivalent_link": {
+      "additionalProperties": false,
+      "properties": {
+        "edition": {
+          "enum": [
+            "legacy",
+            "remastered"
+          ]
+        },
+        "entry_id": {
+          "format": "uuid",
+          "type": "string"
+        },
+        "entry_type": {
+          "enum": [
+            "monster_templates",
+            "monster_families"
+          ]
+        },
+        "game_id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "equivalent_link"
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "game_id",
+        "entry_type",
+        "name",
+        "edition"
+      ],
+      "type": "object"
+    },
+    "family": {
+      "additionalProperties": false,
+      "properties": {
+        "alternate_link": {
+          "$ref": "#/definitions/alternate_link"
+        },
+        "aonid": {
+          "type": "integer"
+        },
+        "edition": {
+          "enum": [
+            "legacy",
+            "remastered"
+          ]
+        },
+        "entry-id": {
+          "format": "uuid",
+          "type": "string"
+        },
+        "equivalent_link": {
+          "$ref": "#/definitions/equivalent_link"
+        },
+        "game-id": {
+          "type": "string"
+        },
+        "game-obj": {
+          "enum": [
+            "MonsterFamilies"
+          ]
+        },
+        "image": {
+          "$ref": "#/definitions/image"
+        },
+        "license": {
+          "$ref": "#/definitions/license"
+        },
+        "link": {
+          "$ref": "#/definitions/link"
+        },
+        "links": {
+          "additionalItems": false,
+          "items": {
+            "$ref": "#/definitions/link"
+          },
+          "type": "array"
+        },
+        "monster_family": {
+          "additionalProperties": false,
+          "properties": {
+            "abilities": {
+              "additionalItems": false,
+              "items": {
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "adjustments": {
+              "additionalItems": false,
+              "items": {
+                "$ref": "#/definitions/adjustment"
+              },
+              "type": "array"
+            },
+            "changes": {
+              "additionalItems": false,
+              "items": {
+                "$ref": "#/definitions/monster_family_change"
+              },
+              "type": "array"
+            },
+            "name": {
+              "type": "string"
+            },
+            "subtype": {
+              "enum": [
+                "monster_family"
+              ]
+            },
+            "subtypes": {
+              "additionalItems": false,
+              "items": {
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "text": {
+              "type": "string"
+            },
+            "type": {
+              "enum": [
+                "stat_block_section"
+              ]
+            }
+          },
+          "required": [
+            "name",
+            "type",
+            "subtype"
+          ],
+          "type": "object"
+        },
+        "name": {
+          "type": "string"
+        },
+        "sections": {
+          "type": "array"
+        },
+        "sources": {
+          "$ref": "#/definitions/sources"
+        },
+        "text": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "monster_family"
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "type",
+        "aonid",
+        "game-obj",
+        "sources"
+      ],
+      "type": "object"
+    },
+    "gear": {
+      "additionalItems": false,
+      "items": {
+        "$ref": "#/definitions/item"
+      },
+      "type": "array"
+    },
+    "gear_ammunition": {
+      "additionalProperties": false,
+      "dependencies": {
+        "entry_id": [
+          "game_id"
+        ],
+        "entry_type": [
+          "game_id"
+        ],
+        "game_id": [
+          "entry_type"
+        ]
+      },
+      "description": "Ammunition carried with a weapon. game_id, pending or neither (never an item); never both (PFSRD2-Parser-ow0r).",
+      "not": {
+        "required": [
+          "game_id",
+          "pending"
+        ]
+      },
+      "properties": {
+        "entry_id": {
+          "format": "uuid",
+          "type": "string"
+        },
+        "entry_type": {
+          "description": "The type of the record game_id names, as pf2_entry_ids keys it (PFSRD2-Parser-ow0r).",
+          "enum": [
+            "armor",
+            "equipment",
+            "shields",
+            "weapons"
+          ]
+        },
+        "game_id": {
+          "description": "The game-id of the record this names, in the creature's edition: the linked record's one counterpart by alternate_link (renamed ones too), else the linked record (521-Architect and PM, PFSRD2-Parser-ow0r 2026-12-31).",
+          "pattern": "^[0-9a-f]{32}$",
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "pending": {
+          "enum": [
+            "ammunition"
+          ]
+        },
+        "qty": {
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "name",
+        "qty"
+      ],
+      "type": "object"
+    },
+    "gear_attached": {
+      "additionalProperties": false,
+      "dependencies": {
+        "differs": [
+          "game_id"
+        ],
+        "entry_id": [
+          "game_id"
+        ],
+        "entry_type": [
+          "game_id"
+        ],
+        "game_id": [
+          "qty",
+          "entry_type"
+        ],
+        "material": [
+          "game_id"
+        ],
+        "qty": [
+          "game_id"
+        ],
+        "runes": [
+          "game_id"
+        ],
+        "variant": [
+          "game_id"
+        ],
+        "choices": [
+          "game_id"
+        ]
+      },
+      "description": "An item printed as fixed to the entry's item, with its own runes. game_id, pending or neither (a piece that is never an item); never both (PFSRD2-Parser-jnvc).",
+      "not": {
+        "required": [
+          "game_id",
+          "pending"
+        ]
+      },
+      "properties": {
+        "differs": {
+          "$ref": "#/definitions/gear_differs"
+        },
+        "entry_id": {
+          "format": "uuid",
+          "type": "string"
+        },
+        "entry_type": {
+          "description": "The type of the record game_id names, as pf2_entry_ids keys it (PFSRD2-Parser-ow0r).",
+          "enum": [
+            "armor",
+            "equipment",
+            "shields",
+            "weapons"
+          ]
+        },
+        "game_id": {
+          "description": "The base item's game-id, in the creature's edition: the linked record's one counterpart by alternate_link (renamed ones too), else, or when its variant does not read on that counterpart, the linked record (521-Architect and PM, PFSRD2-Parser-ow0r 2026-12-31).",
+          "pattern": "^[0-9a-f]{32}$",
+          "type": "string"
+        },
+        "material": {
+          "$ref": "#/definitions/gear_material"
+        },
+        "name": {
+          "type": "string"
+        },
+        "pending": {
+          "description": "pfsrd2 expects to describe this piece later; the entry's own item is still described. Never with game_id, and a pending piece carries no partial fields.",
+          "enum": [
+            "spell",
+            "material",
+            "rune",
+            "link"
+          ]
+        },
+        "qty": {
+          "description": "How many of the item; 1 unless a count is printed.",
+          "minimum": 1,
+          "type": "integer"
+        },
+        "runes": {
+          "additionalItems": false,
+          "items": {
+            "$ref": "#/definitions/gear_rune"
+          },
+          "type": "array"
+        },
+        "variant": {
+          "description": "The exact name in the item's stat_block.variants. On a counterpart it is read there, never copied: the variant at the linked variant's level, and where several share it, the one whose name adds the same words (form, grade); with not exactly one, the entry keeps the linked record and its variant (PFSRD2-Parser-ow0r 2026-12-31).",
+          "type": "string"
+        },
+        "choices": {
+          "$ref": "#/definitions/gear_choices"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    },
+    "gear_choices": {
+      "additionalProperties": false,
+      "description": "A choice the item's rules leave open, as print makes it: the word the item's own rules use, lower case (\"lightning-resistant\" is electricity). Left out when print states no choice; an item whose choice is its variant (aeon stones) has none. The keys are a closed list: one fixed key per item (521-Architect via PM, PFSRD2-Parser-xr15).",
+      "minProperties": 1,
+      "properties": {
+        "additive": {
+          "$ref": "#/definitions/gear_choice_answer",
+          "description": "The additive chosen when the item is made (fury cocktail)."
+        },
+        "creature_trait": {
+          "$ref": "#/definitions/gear_choice_answer",
+          "description": "The creature trait chosen (bane)."
+        },
+        "damage_type": {
+          "$ref": "#/definitions/gear_choice_answer",
+          "description": "The damage type chosen (energy-resistant, energy-absorbing, resistance rings, charms and potions, energy mutagen)."
+        }
+      },
+      "type": "object"
+    },
+    "gear_choice_answer": {
+      "description": "One answer to a gear choice: a string, or a list of 1-20 strings, 1-100 characters each.",
+      "oneOf": [
+        {
+          "maxLength": 100,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "additionalItems": false,
+          "items": {
+            "maxLength": 100,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 20,
+          "minItems": 1,
+          "type": "array"
+        }
+      ]
+    },
+    "gear_differs": {
+      "description": "How the item printed differs from the record game_id names (PFSRD2-Parser-jnvc): stand_in, printed as working as that record (\"oar, functions as mace\"); broken, shoddy, large (its size) and temporary (infused, can't be sold).",
+      "items": {
+        "enum": [
+          "stand_in",
+          "broken",
+          "shoddy",
+          "large",
+          "temporary"
+        ]
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "gear_material": {
+      "additionalProperties": false,
+      "dependencies": {
+        "entry_id": [
+          "game_id"
+        ],
+        "entry_type": [
+          "game_id"
+        ],
+        "game_id": [
+          "entry_type"
+        ]
+      },
+      "description": "The precious material an entry's item is made of, as its record for that kind of item (Cold Iron Weapon, Silver Armor). grade only where printed. A shield is never given one: each precious-material shield is a record of its own (521-Architect, PFSRD2-Parser-ow0r 2026-12-30).",
+      "properties": {
+        "entry_id": {
+          "format": "uuid",
+          "type": "string"
+        },
+        "entry_type": {
+          "description": "The type of the record game_id names, as pf2_entry_ids keys it (PFSRD2-Parser-ow0r).",
+          "enum": [
+            "armor",
+            "equipment",
+            "shields",
+            "weapons"
+          ]
+        },
+        "game_id": {
+          "description": "The game-id of the record this names, in the creature's edition: the linked record's one counterpart by alternate_link (renamed ones too), else the linked record (521-Architect and PM, PFSRD2-Parser-ow0r 2026-12-31).",
+          "pattern": "^[0-9a-f]{32}$",
+          "type": "string"
+        },
+        "grade": {
+          "enum": [
+            "low",
+            "standard",
+            "high"
+          ]
+        }
+      },
+      "required": [
+        "game_id",
+        "entry_type"
+      ],
+      "type": "object"
+    },
+    "gear_rune": {
+      "additionalProperties": false,
+      "dependencies": {
+        "entry_id": [
+          "game_id"
+        ],
+        "entry_type": [
+          "game_id"
+        ],
+        "game_id": [
+          "entry_type"
+        ]
+      },
+      "description": "A rune on a gear entry's item: grade is the LEVEL of the rune's variant, omitted for a rune with no variants (PFSRD2-Parser-ow0r).",
+      "properties": {
+        "entry_id": {
+          "format": "uuid",
+          "type": "string"
+        },
+        "entry_type": {
+          "description": "The type of the record game_id names, as pf2_entry_ids keys it (PFSRD2-Parser-ow0r).",
+          "enum": [
+            "armor",
+            "equipment",
+            "shields",
+            "weapons"
+          ]
+        },
+        "game_id": {
+          "description": "The game-id of the record this names, in the creature's edition: the linked record's one counterpart by alternate_link (renamed ones too), else the linked record (521-Architect and PM, PFSRD2-Parser-ow0r 2026-12-31).",
+          "pattern": "^[0-9a-f]{32}$",
+          "type": "string"
+        },
+        "grade": {
+          "type": "integer"
+        },
+        "choices": {
+          "$ref": "#/definitions/gear_choices"
+        }
+      },
+      "required": [
+        "game_id"
+      ],
+      "type": "object"
+    },
+    "gear_spell": {
+      "additionalProperties": false,
+      "dependencies": {
+        "entry_id": [
+          "game_id"
+        ]
+      },
+      "description": "The spell on a scroll or wand; the entry's game_id is the scroll or wand and its variant is this rank's. rank is printed, else the spell's lowest (PM, PFSRD2-Parser-ow0r 2026-12-30). game_id is the linked spell, moved to its counterpart in the creature's edition when the link names the other edition's spell and it has one; with none, the linked spell stays. With no spell link, it is the one spell of that exact name in the creature's edition.",
+      "properties": {
+        "entry_id": {
+          "format": "uuid",
+          "type": "string"
+        },
+        "entry_type": {
+          "description": "The type of the record game_id names, as pf2_entry_ids keys it (PFSRD2-Parser-ow0r).",
+          "enum": [
+            "spells"
+          ]
+        },
+        "game_id": {
+          "description": "The game-id of the spell (PFSRD2-Parser-ow0r).",
+          "pattern": "^[0-9a-f]{32}$",
+          "type": "string"
+        },
+        "rank": {
+          "maximum": 10,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "game_id",
+        "entry_type",
+        "rank"
+      ],
+      "type": "object"
+    },
+    "graft": {
+      "additionalProperties": false,
+      "properties": {
+        "links": {
+          "additionalItems": false,
+          "items": {
+            "$ref": "#/definitions/link"
+          },
+          "type": "array"
+        },
+        "modifiers": {
+          "$ref": "#/definitions/modifiers"
+        },
+        "name": {
+          "type": "string"
+        },
+        "subtype": {
+          "enum": [
+            "graft"
+          ]
+        },
+        "type": {
+          "enum": [
+            "stat_block_section"
+          ]
+        },
+        "value": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "type",
+        "subtype",
+        "name"
+      ],
+      "type": "object"
+    },
+    "hitpoints": {
+      "additionalItems": false,
+      "items": {
+        "$ref": "#/definitions/hp"
+      },
+      "type": "array"
+    },
+    "hp": {
+      "additionalProperties": false,
+      "properties": {
+        "automatic_abilities": {
+          "$ref": "#/definitions/abilities"
+        },
+        "hardness": {
+          "type": "integer"
+        },
+        "hp": {
+          "type": "integer"
+        },
+        "immunities": {
+          "$ref": "#/definitions/protections"
+        },
+        "name": {
+          "type": "string"
+        },
+        "resistances": {
+          "$ref": "#/definitions/protections"
+        },
+        "segments": {
+          "type": "integer"
+        },
+        "squares": {
+          "type": "integer"
+        },
+        "subtype": {
+          "enum": [
+            "hitpoints"
+          ]
+        },
+        "thresholds": {
+          "$ref": "#/definitions/thresholds"
+        },
+        "type": {
+          "enum": [
+            "stat_block_section"
+          ]
+        },
+        "weaknesses": {
+          "$ref": "#/definitions/protections"
+        }
+      },
+      "required": [
+        "type",
+        "subtype",
+        "hp"
+      ],
+      "type": "object"
+    },
+    "image": {
+      "additionalProperties": false,
+      "properties": {
+        "blog_clearance": {
+          "$ref": "#/definitions/blog_clearance"
+        },
+        "game-obj": {
+          "type": "string"
+        },
+        "image": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "image"
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "type",
+        "image"
+      ],
+      "type": "object"
+    },
+    "item": {
+      "additionalProperties": false,
+      "dependencies": {
+        "ammunition": [
+          "game_id"
+        ],
+        "attached": [
+          "game_id"
+        ],
+        "differs": [
+          "game_id"
+        ],
+        "entry_id": [
+          "game_id"
+        ],
+        "entry_type": [
+          "game_id"
+        ],
+        "game_id": [
+          "qty",
+          "entry_type"
+        ],
+        "material": [
+          "game_id"
+        ],
+        "qty": [
+          "game_id"
+        ],
+        "runes": [
+          "game_id"
+        ],
+        "spell": [
+          "game_id",
+          "variant"
+        ],
+        "variant": [
+          "game_id"
+        ],
+        "choices": [
+          "game_id"
+        ]
+      },
+      "not": {
+        "required": [
+          "game_id",
+          "pending"
+        ]
+      },
+      "properties": {
+        "ammunition": {
+          "additionalItems": false,
+          "description": "One object per kind of ammunition printed in a modifier (\"20 arrows\").",
+          "items": {
+            "$ref": "#/definitions/gear_ammunition"
+          },
+          "type": "array"
+        },
+        "attached": {
+          "additionalItems": false,
+          "description": "Items printed as fixed to this one (\"steel shield with shield spikes\"), each its own piece with its own runes (PFSRD2-Parser-jnvc).",
+          "items": {
+            "$ref": "#/definitions/gear_attached"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "differs": {
+          "$ref": "#/definitions/gear_differs"
+        },
+        "entry_id": {
+          "format": "uuid",
+          "type": "string"
+        },
+        "entry_type": {
+          "description": "The type of the record game_id names, as pf2_entry_ids keys it (PFSRD2-Parser-ow0r).",
+          "enum": [
+            "armor",
+            "equipment",
+            "shields",
+            "weapons"
+          ]
+        },
+        "game_id": {
+          "description": "The base item's game-id, in the creature's edition: the linked record's one counterpart by alternate_link (renamed ones too), else, or when its variant does not read on that counterpart, the linked record (521-Architect and PM, PFSRD2-Parser-ow0r 2026-12-31).",
+          "pattern": "^[0-9a-f]{32}$",
+          "type": "string"
+        },
+        "links": {
+          "additionalItems": false,
+          "items": {
+            "$ref": "#/definitions/link"
+          },
+          "type": "array"
+        },
+        "material": {
+          "$ref": "#/definitions/gear_material"
+        },
+        "modifiers": {
+          "$ref": "#/definitions/modifiers"
+        },
+        "name": {
+          "type": "string"
+        },
+        "pending": {
+          "description": "pfsrd2 expects to describe the whole entry later; consumers wait. Never with game_id, and a pending entry carries no partial fields.",
+          "enum": [
+            "spell",
+            "material",
+            "rune",
+            "link"
+          ]
+        },
+        "qty": {
+          "description": "How many of the item; 1 unless a count is printed.",
+          "minimum": 1,
+          "type": "integer"
+        },
+        "runes": {
+          "additionalItems": false,
+          "items": {
+            "$ref": "#/definitions/gear_rune"
+          },
+          "type": "array"
+        },
+        "spell": {
+          "$ref": "#/definitions/gear_spell"
+        },
+        "subtype": {
+          "enum": [
+            "item"
+          ]
+        },
+        "type": {
+          "enum": [
+            "stat_block_section"
+          ]
+        },
+        "variant": {
+          "description": "The exact name in the item's stat_block.variants. On a counterpart it is read there, never copied: the variant at the linked variant's level, and where several share it, the one whose name adds the same words (form, grade); with not exactly one, the entry keeps the linked record and its variant (PFSRD2-Parser-ow0r 2026-12-31).",
+          "type": "string"
+        },
+        "choices": {
+          "$ref": "#/definitions/gear_choices"
+        }
+      },
+      "required": [
+        "name",
+        "type",
+        "subtype"
+      ],
+      "type": "object"
+    },
+    "knowledge": {
+      "additionalProperties": false,
+      "properties": {
+        "dc": {
+          "type": "integer"
+        },
+        "link": {
+          "$ref": "#/definitions/link"
+        },
+        "name": {
+          "type": "string"
+        },
+        "skills": {
+          "additionalItems": false,
+          "items": {
+            "properties": {
+              "link": {
+                "$ref": "#/definitions/link"
+              },
+              "name": {
+                "type": "string"
+              },
+              "subtype": {
+                "enum": [
+                  "knowledge_skill"
+                ]
+              },
+              "type": {
+                "enum": [
+                  "stat_block_section"
+                ]
+              }
+            },
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "subtype": {
+          "enum": [
+            "knowledge"
+          ]
+        },
+        "type": {
+          "enum": [
+            "stat_block_section"
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "type",
+        "subtype"
+      ],
+      "type": "object"
+    },
+    "knowledges": {
+      "additionalItems": false,
+      "items": {
+        "$ref": "#/definitions/knowledge"
+      },
+      "type": "array"
+    },
+    "language": {
+      "additionalProperties": false,
+      "properties": {
+        "link": {
+          "$ref": "#/definitions/link"
+        },
+        "modifiers": {
+          "$ref": "#/definitions/modifiers"
+        },
+        "name": {
+          "type": "string"
+        },
+        "subtype": {
+          "enum": [
+            "language"
+          ]
+        },
+        "type": {
+          "enum": [
+            "stat_block_section"
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "type",
+        "subtype"
+      ],
+      "type": "object"
+    },
+    "languages": {
+      "additionalProperties": false,
+      "properties": {
+        "communication_abilities": {
+          "$ref": "#/definitions/abilities"
+        },
+        "languages": {
+          "additionalItems": false,
+          "items": {
+            "$ref": "#/definitions/language"
+          },
+          "type": "array"
+        },
+        "modifiers": {
+          "$ref": "#/definitions/modifiers"
+        },
+        "subtype": {
+          "enum": [
+            "languages"
+          ]
+        },
+        "type": {
+          "enum": [
+            "stat_block_section"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "level_scaling": {
+      "additionalProperties": false,
+      "description": "How the damage formula grows with the creature's level, as printed in the ability text. Either steps (explicit thresholds: the formula from min_level up) or an increment (damage = (base if additive else nothing) + k * increment, where k counts start_level, start_level + per_levels, ... reached). minimum is a printed floor on the dice count; below_start is the printed formula used below start_level.",
+      "oneOf": [
+        {
+          "required": [
+            "steps"
+          ]
+        },
+        {
+          "required": [
+            "increment",
+            "per_levels",
+            "start_level",
+            "additive"
+          ]
+        }
+      ],
+      "properties": {
+        "additive": {
+          "type": "boolean"
+        },
+        "below_start": {
+          "type": "string"
+        },
+        "increment": {
+          "type": "string"
+        },
+        "minimum": {
+          "type": "string"
+        },
+        "per_levels": {
+          "type": "integer"
+        },
+        "start_level": {
+          "type": "integer"
+        },
+        "steps": {
+          "additionalItems": false,
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "formula": {
+                "type": "string"
+              },
+              "min_level": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "min_level",
+              "formula"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "subtype": {
+          "enum": [
+            "level_scaling"
+          ]
+        },
+        "type": {
+          "enum": [
+            "stat_block_section"
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "subtype"
+      ],
+      "type": "object"
+    },
+    "level_value": {
+      "additionalProperties": false,
+      "description": "A number print makes equal to the creature's level, half of it or twice it: times x level, rounded down, never below minimum (0 when absent). An item with it follows every later level change. On a creature it stands beside value; in an effect it stands in place of it.",
+      "properties": {
+        "minimum": {
+          "type": "integer"
+        },
+        "times": {
+          "enum": [
+            0.5,
+            1,
+            2
+          ]
+        }
+      },
+      "required": [
+        "times"
+      ],
+      "type": "object"
+    },
+    "license": {
+      "additionalProperties": false,
+      "properties": {
+        "license": {
+          "enum": [
+            "OPEN GAME LICENSE Version 1.0a",
+            "Open RPG Creative license"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "sections": {
+          "$ref": "#/definitions/sections"
+        },
+        "subtype": {
+          "enum": [
+            "license"
+          ]
+        },
+        "text": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "section"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "link": {
+      "additionalProperties": false,
+      "properties": {
+        "alt": {
+          "type": "string"
+        },
+        "aonid": {
+          "type": "integer"
+        },
+        "game-obj": {
+          "enum": [
+            "Actions",
+            "Ancestries",
+            "AnimalCompanions",
+            "Archetypes",
+            "Armor",
+            "Backgrounds",
+            "Bloodlines",
+            "Causes",
+            "Classes",
+            "Conditions",
+            "Curses",
+            "Deities",
+            "DeityCategories",
+            "Diseases",
+            "Doctrines",
+            "Domains",
+            "DruidicOrders",
+            "Equipment",
+            "Familiars",
+            "Feats",
+            "Hazards",
+            "Heritages",
+            "HuntersEdge",
+            "HybridStudies",
+            "Innovations",
+            "Instincts",
+            "Languages",
+            "MonsterAbilities",
+            "MonsterFamilies",
+            "MonsterTemplates",
+            "Monsters",
+            "Muses",
+            "Mysteries",
+            "NPCs",
+            "Patrons",
+            "Planes",
+            "Rackets",
+            "Relics",
+            "ResearchFields",
+            "Rituals",
+            "Rules",
+            "Shields",
+            "Skills",
+            "Sources",
+            "Spells",
+            "Traits",
+            "WeaponGroups",
+            "Weapons",
+            "WeatherHazards"
+          ]
+        },
+        "href": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "note": {
+          "$ref": "#/definitions/link"
+        },
+        "type": {
+          "enum": [
+            "link"
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "type",
+        "alt"
+      ],
+      "type": "object"
+    },
+    "modifier": {
+      "additionalProperties": false,
+      "properties": {
+        "links": {
+          "additionalItems": false,
+          "items": {
+            "$ref": "#/definitions/link"
+          },
+          "type": "array"
+        },
+        "name": {
+          "type": "string"
+        },
+        "subtype": {
+          "enum": [
+            "modifier"
+          ]
+        },
+        "type": {
+          "enum": [
+            "stat_block_section"
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "type",
+        "subtype"
+      ],
+      "type": "object"
+    },
+    "modifiers": {
+      "additionalItems": false,
+      "items": {
+        "$ref": "#/definitions/modifier"
+      },
+      "type": "array"
+    },
+    "monster_family_change": {
+      "additionalProperties": false,
+      "properties": {
+        "change_category": {
+          "enum": [
+            "abilities",
+            "attributes",
+            "combat_stats",
+            "damage",
+            "gear",
+            "hit_points",
+            "immunities",
+            "languages",
+            "level",
+            "resistances",
+            "senses",
+            "size",
+            "skills",
+            "speed",
+            "spells",
+            "strikes",
+            "traits",
+            "weaknesses",
+            "unknown"
+          ]
+        },
+        "effects": {
+          "additionalItems": false,
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "links": {
+          "additionalItems": false,
+          "items": {
+            "$ref": "#/definitions/link"
+          },
+          "type": "array"
+        },
+        "subtype": {
+          "enum": [
+            "change"
+          ]
+        },
+        "text": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "stat_block_section"
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "subtype",
+        "text"
+      ],
+      "type": "object"
+    },
+    "mythic_ability": {
+      "additionalProperties": false,
+      "properties": {
+        "mythic_activations": {
+          "$ref": "#/definitions/mythic_activations"
+        },
+        "mythic_points": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "subtype": {
+          "enum": [
+            "mythic_ability"
+          ]
+        },
+        "type": {
+          "enum": [
+            "stat_block_section"
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "type",
+        "subtype",
+        "mythic_points"
+      ],
+      "type": "object"
+    },
+    "mythic_activation": {
+      "properties": {
+        "action_type": {
+          "$ref": "#/definitions/action_type"
+        },
+        "cost": {
+          "type": "string"
+        },
+        "effect": {
+          "type": "string"
+        },
+        "mythic_type": {
+          "enum": [
+            "Mythic Skill",
+            "Recharge Ability",
+            "Recharge Spell",
+            "Remove A Condition",
+            "Undying Myth"
+          ]
+        },
+        "subtype": {
+          "enum": [
+            "mythic_activation"
+          ]
+        },
+        "text": {
+          "type": "string"
+        },
+        "traits": {
+          "$ref": "#/definitions/traits"
+        },
+        "trigger": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "stat_block_section"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "mythic_activations": {
+      "additionalItems": false,
+      "items": {
+        "$ref": "#/definitions/mythic_activation"
+      },
+      "type": "array"
+    },
+    "number_and_string_with_modifiers": {
+      "additionalProperties": false,
+      "properties": {
+        "links": {
+          "additionalItems": false,
+          "items": {
+            "$ref": "#/definitions/link"
+          },
+          "type": "array"
+        },
+        "modifiers": {
+          "$ref": "#/definitions/modifiers"
+        },
+        "subtype": {
+          "enum": [
+            "sr",
+            "dr",
+            "resistance"
+          ]
+        },
+        "text": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "stat_block_section"
+          ]
+        },
+        "value": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "type",
+        "subtype",
+        "value"
+      ],
+      "type": "object"
+    },
+    "number_with_modifiers": {
+      "additionalProperties": false,
+      "properties": {
+        "modifiers": {
+          "$ref": "#/definitions/modifiers"
+        },
+        "subtype": {
+          "enum": [
+            "perception"
+          ]
+        },
+        "type": {
+          "enum": [
+            "stat_block_section"
+          ]
+        },
+        "value": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "type",
+        "subtype",
+        "value"
+      ],
+      "type": "object"
+    },
+    "offense": {
+      "additionalProperties": false,
+      "properties": {
+        "offensive_actions": {
+          "$ref": "#/definitions/offensive_actions"
+        },
+        "speed": {
+          "$ref": "#/definitions/speeds"
+        },
+        "subtype": {
+          "enum": [
+            "offense"
+          ]
+        },
+        "type": {
+          "enum": [
+            "stat_block_section"
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "subtype",
+        "speed"
+      ],
+      "type": "object"
+    },
+    "offensive_action": {
+      "additionalProperties": false,
+      "properties": {
+        "ability": {
+          "$ref": "#/definitions/ability"
+        },
+        "attack": {
+          "$ref": "#/definitions/attack"
+        },
+        "mythic_ability": {
+          "$ref": "#/definitions/mythic_ability"
+        },
+        "name": {
+          "type": "string"
+        },
+        "offensive_action_type": {
+          "enum": [
+            "attack",
+            "spells",
+            "ability",
+            "mythic_ability"
+          ]
+        },
+        "spells": {
+          "$ref": "#/definitions/spells"
+        },
+        "subtype": {
+          "enum": [
+            "offensive_action"
+          ]
+        },
+        "type": {
+          "enum": [
+            "stat_block_section"
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "type",
+        "subtype"
+      ],
+      "type": "object"
+    },
+    "offensive_actions": {
+      "additionalItems": false,
+      "items": {
+        "$ref": "#/definitions/offensive_action"
+      },
+      "type": "array"
+    },
+    "pfs": {
+      "additionalProperties": false,
+      "properties": {
+        "availability": {
+          "enum": [
+            "Standard",
+            "Limited",
+            "Restricted",
+            "Not listed"
+          ]
+        },
+        "note": {
+          "type": "string"
+        },
+        "subtype": {
+          "enum": [
+            "pfs"
+          ]
+        },
+        "type": {
+          "enum": [
+            "stat_block_section"
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "subtype",
+        "availability"
+      ],
+      "type": "object"
+    },
+    "protection": {
+      "additionalProperties": false,
+      "properties": {
+        "level_value": {
+          "$ref": "#/definitions/level_value"
+        },
+        "link": {
+          "$ref": "#/definitions/link"
+        },
+        "modifiers": {
+          "$ref": "#/definitions/modifiers"
+        },
+        "name": {
+          "type": "string"
+        },
+        "subtype": {
+          "enum": [
+            "immunity",
+            "resistance",
+            "weakness"
+          ]
+        },
+        "type": {
+          "enum": [
+            "stat_block_section"
+          ]
+        },
+        "value": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "name",
+        "type",
+        "subtype"
+      ],
+      "type": "object"
+    },
+    "protections": {
+      "additionalItems": false,
+      "items": {
+        "$ref": "#/definitions/protection"
+      },
+      "type": "array"
+    },
+    "range": {
+      "additionalProperties": false,
+      "properties": {
+        "modifiers": {
+          "$ref": "#/definitions/modifiers"
+        },
+        "range": {
+          "type": "integer"
+        },
+        "subtype": {
+          "enum": [
+            "range"
+          ]
+        },
+        "text": {
+          "type": "string"
+        },
+        "touch": {
+          "type": "boolean"
+        },
+        "type": {
+          "enum": [
+            "stat_block_section"
+          ]
+        },
+        "unit": {
+          "enum": [
+            "feet",
+            "miles"
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "subtype",
+        "text",
+        "range",
+        "unit"
+      ],
+      "type": "object"
+    },
+    "save": {
+      "additionalProperties": false,
+      "properties": {
+        "modifiers": {
+          "$ref": "#/definitions/modifiers"
+        },
+        "name": {
+          "enum": [
+            "Fort",
+            "Ref",
+            "Will"
+          ]
+        },
+        "subtype": {
+          "enum": [
+            "save"
+          ]
+        },
+        "type": {
+          "enum": [
+            "stat_block_section"
+          ]
+        },
+        "value": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "name",
+        "type",
+        "subtype",
+        "value"
+      ],
+      "type": "object"
+    },
+    "save_dc": {
+      "additionalProperties": false,
+      "properties": {
+        "basic": {
+          "type": "boolean"
+        },
+        "dc": {
+          "type": "integer"
+        },
+        "dc_text": {
+          "type": "string"
+        },
+        "modifiers": {
+          "$ref": "#/definitions/modifiers"
+        },
+        "result": {
+          "type": "string"
+        },
+        "save_type": {
+          "enum": [
+            "Fort",
+            "Ref",
+            "Will",
+            "Flat Check"
+          ]
+        },
+        "subtype": {
+          "enum": [
+            "save_dc"
+          ]
+        },
+        "text": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "stat_block_section"
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "subtype",
+        "text"
+      ],
+      "type": "object"
+    },
+    "saves": {
+      "additionalProperties": false,
+      "properties": {
+        "fort": {
+          "$ref": "#/definitions/save"
+        },
+        "modifiers": {
+          "$ref": "#/definitions/modifiers"
+        },
+        "ref": {
+          "$ref": "#/definitions/save"
+        },
+        "subtype": {
+          "enum": [
+            "saves"
+          ]
+        },
+        "type": {
+          "enum": [
+            "stat_block_section"
+          ]
+        },
+        "will": {
+          "$ref": "#/definitions/save"
+        }
+      },
+      "required": [
+        "type",
+        "subtype",
+        "fort",
+        "ref",
+        "will"
+      ],
+      "type": "object"
+    },
+    "section": {
+      "additionalProperties": false,
+      "properties": {
+        "abilities": {
+          "$ref": "#/definitions/abilities"
+        },
+        "action_type": {
+          "$ref": "#/definitions/action_type"
+        },
+        "image": {
+          "$ref": "#/definitions/image"
+        },
+        "links": {
+          "additionalItems": false,
+          "items": {
+            "$ref": "#/definitions/link"
+          },
+          "type": "array"
+        },
+        "name": {
+          "type": "string"
+        },
+        "sections": {
+          "$ref": "#/definitions/sections"
+        },
+        "sidebar_heading": {
+          "type": "string"
+        },
+        "sidebar_type": {
+          "enum": [
+            "treasure_and_rewards",
+            "related_creatures",
+            "locations",
+            "additional_lore",
+            "advice_and_rules",
+            "geb"
+          ]
+        },
+        "sources": {
+          "$ref": "#/definitions/sources"
+        },
+        "subtype": {
+          "enum": [
+            "sidebar",
+            "index"
+          ]
+        },
+        "text": {
+          "type": "string"
+        },
+        "traits": {
+          "$ref": "#/definitions/traits"
+        },
+        "type": {
+          "enum": [
+            "section"
+          ]
+        },
+        "spells": {
+          "additionalItems": false,
+          "items": {
+            "$ref": "#/definitions/spells"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "sections": {
+      "additionalItems": false,
+      "items": {
+        "$ref": "#/definitions/section"
+      },
+      "type": "array"
+    },
+    "senses": {
+      "additionalProperties": false,
+      "properties": {
+        "link": {
+          "$ref": "#/definitions/link"
+        },
+        "perception": {
+          "$ref": "#/definitions/number_with_modifiers"
+        },
+        "special_senses": {
+          "$ref": "#/definitions/abilities"
+        },
+        "subtype": {
+          "enum": [
+            "senses"
+          ]
+        },
+        "type": {
+          "enum": [
+            "stat_block_section"
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "subtype",
+        "perception"
+      ],
+      "type": "object"
+    },
+    "skill": {
+      "additionalProperties": false,
+      "properties": {
+        "link": {
+          "$ref": "#/definitions/link"
+        },
+        "modifiers": {
+          "$ref": "#/definitions/modifiers"
+        },
+        "name": {
+          "type": "string"
+        },
+        "subtype": {
+          "enum": [
+            "skill"
+          ]
+        },
+        "type": {
+          "enum": [
+            "stat_block_section"
+          ]
+        },
+        "value": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "name",
+        "type",
+        "subtype"
+      ],
+      "type": "object"
+    },
+    "skills": {
+      "additionalItems": false,
+      "items": {
+        "$ref": "#/definitions/skill"
+      },
+      "type": "array"
+    },
+    "source": {
+      "$comment": "A book citation has a page. Masterwork Tools is the source of our own text, which has none.",
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "page"
+          ]
+        },
+        {
+          "properties": {
+            "name": {
+              "const": "Masterwork Tools"
+            }
+          }
+        }
+      ],
+      "properties": {
+        "errata": {
+          "$ref": "#/definitions/link"
+        },
+        "link": {
+          "$ref": "#/definitions/link"
+        },
+        "name": {
+          "type": "string"
+        },
+        "note": {
+          "$ref": "#/definitions/link"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "type": {
+          "enum": [
+            "source"
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "type",
+        "link"
+      ],
+      "type": "object"
+    },
+    "sources": {
+      "additionalItems": false,
+      "items": {
+        "$ref": "#/definitions/source"
+      },
+      "type": "array"
+    },
+    "special_sense": {
+      "additionalProperties": false,
+      "properties": {
+        "link": {
+          "$ref": "#/definitions/link"
+        },
+        "modifiers": {
+          "$ref": "#/definitions/modifiers"
+        },
+        "name": {
+          "type": "string"
+        },
+        "range": {
+          "$ref": "#/definitions/range"
+        },
+        "subtype": {
+          "enum": [
+            "special_sense"
+          ]
+        },
+        "type": {
+          "enum": [
+            "stat_block_section"
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "type",
+        "subtype"
+      ],
+      "type": "object"
+    },
+    "speed": {
+      "additionalProperties": false,
+      "properties": {
+        "link": {
+          "$ref": "#/definitions/link"
+        },
+        "modifiers": {
+          "$ref": "#/definitions/modifiers"
+        },
+        "movement_type": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "subtype": {
+          "enum": [
+            "speed"
+          ]
+        },
+        "type": {
+          "enum": [
+            "stat_block_section"
+          ]
+        },
+        "value": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "name",
+        "type",
+        "subtype"
+      ],
+      "type": "object"
+    },
+    "speeds": {
+      "additionalProperties": false,
+      "properties": {
+        "modifiers": {
+          "$ref": "#/definitions/modifiers"
+        },
+        "movement": {
+          "additionalItems": false,
+          "items": {
+            "$ref": "#/definitions/speed"
+          },
+          "type": "array"
+        },
+        "subtype": {
+          "enum": [
+            "speeds"
+          ]
+        },
+        "type": {
+          "enum": [
+            "stat_block_section"
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "subtype"
+      ],
+      "type": "object"
+    },
+    "spell": {
+      "additionalProperties": false,
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "count_text": {
+          "type": "string"
+        },
+        "links": {
+          "additionalItems": false,
+          "items": {
+            "$ref": "#/definitions/link"
+          },
+          "type": "array"
+        },
+        "name": {
+          "type": "string"
+        },
+        "subtype": {
+          "enum": [
+            "spell"
+          ]
+        },
+        "type": {
+          "enum": [
+            "stat_block_section"
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "type",
+        "subtype"
+      ],
+      "type": "object"
+    },
+    "spell_list": {
+      "additionalProperties": false,
+      "properties": {
+        "cantrips": {
+          "type": "boolean"
+        },
+        "constant": {
+          "type": "boolean"
+        },
+        "level": {
+          "type": "integer"
+        },
+        "level_text": {
+          "type": "string"
+        },
+        "spells": {
+          "additionalItems": false,
+          "items": {
+            "$ref": "#/definitions/spell"
+          },
+          "type": "array"
+        },
+        "subtype": {
+          "enum": [
+            "spell_list"
+          ]
+        },
+        "type": {
+          "enum": [
+            "stat_block_section"
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "subtype"
+      ],
+      "type": "object"
+    },
+    "spells": {
+      "additionalProperties": false,
+      "properties": {
+        "bloodline": {
+          "enum": [
+            "Aberrant",
+            "Angelic",
+            "Demonic",
+            "Diabolic",
+            "Draconic",
+            "Elemental",
+            "Fey",
+            "Genie",
+            "Hag",
+            "Harrow",
+            "Imperial",
+            "Nymph",
+            "Phoenix",
+            "Psychopomp",
+            "Shadow",
+            "Undead",
+            "Wyrmblessed"
+          ]
+        },
+        "focus_points": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "notes": {
+          "additionalItems": false,
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "saving_throw": {
+          "$ref": "#/definitions/save_dc"
+        },
+        "spell_attack": {
+          "type": "integer"
+        },
+        "spell_attack_text": {
+          "type": "string"
+        },
+        "spell_list": {
+          "additionalItems": false,
+          "items": {
+            "$ref": "#/definitions/spell_list"
+          },
+          "type": "array"
+        },
+        "spell_tradition": {
+          "enum": [
+            "Occult",
+            "Arcane",
+            "Divine",
+            "Primal",
+            "Unique"
+          ]
+        },
+        "spell_type": {
+          "enum": [
+            "Spells",
+            "Spells Known",
+            "Spells Prepared",
+            "Innate Spells",
+            "Focus Spells",
+            "Spontaneous Spells",
+            "Prepared Spells",
+            "Rituals",
+            "Alchemical Formulas",
+            "Bard Composition Spells",
+            "Bard Spontaneous Spells",
+            "Cleric Domain Spells",
+            "Cleric Prepared Spells",
+            "Champion Devotion Spells",
+            "Champion Focus Spells",
+            "Druid Animal Order Spells",
+            "Druid Focus Spells",
+            "Druid Order Spells",
+            "Druid Prepared Spells",
+            "Druid Order Focus Spells",
+            "Magus Conflux Spells",
+            "Magus Focus Spells",
+            "Monk Focus Spells",
+            "Monk Ki Spells",
+            "Oracle Revelation Spells",
+            "Oracle Focus Spells",
+            "Primordial Flame Spells",
+            "Ranger Warden Spells",
+            "Red Mantis Focus Spells",
+            "Red Mantis Prepared Spells",
+            "Sorcerer Bloodline Spells",
+            "Summoner Conduit Spells",
+            "Witch Hexes",
+            "Witch Hex Cantrips",
+            "Wizard Spells Prepared",
+            "Wizard School Spells",
+            "Envy Spells",
+            "Gluttony Spells",
+            "Greed Spells",
+            "Lust Spells",
+            "Pride Spells",
+            "Sloth Spells",
+            "Wrath Spells"
+          ]
+        },
+        "subtype": {
+          "enum": [
+            "spells"
+          ]
+        },
+        "type": {
+          "enum": [
+            "stat_block_section"
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "type",
+        "subtype"
+      ],
+      "type": "object"
+    },
+    "stat_block": {
+      "additionalProperties": false,
+      "properties": {
+        "creature_type": {
+          "$ref": "#/definitions/creature_type"
+        },
+        "defense": {
+          "$ref": "#/definitions/defense"
+        },
+        "gear": {
+          "$ref": "#/definitions/gear"
+        },
+        "image": {
+          "items": {
+            "$ref": "#/definitions/image"
+          }
+        },
+        "interaction_abilities": {
+          "$ref": "#/definitions/abilities"
+        },
+        "name": {
+          "type": "string"
+        },
+        "offense": {
+          "$ref": "#/definitions/offense"
+        },
+        "senses": {
+          "$ref": "#/definitions/senses"
+        },
+        "sources": {
+          "$ref": "#/definitions/sources"
+        },
+        "statistics": {
+          "$ref": "#/definitions/statistics"
+        },
+        "type": {
+          "enum": [
+            "stat_block"
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "type",
+        "sources",
+        "senses",
+        "statistics",
+        "defense",
+        "offense"
+      ],
+      "type": "object"
+    },
+    "statistics": {
+      "additionalProperties": false,
+      "properties": {
+        "cha": {
+          "type": "integer"
+        },
+        "con": {
+          "type": "integer"
+        },
+        "dex": {
+          "type": "integer"
+        },
+        "int": {
+          "type": "integer"
+        },
+        "languages": {
+          "$ref": "#/definitions/languages"
+        },
+        "skills": {
+          "$ref": "#/definitions/skills"
+        },
+        "str": {
+          "type": "integer"
+        },
+        "subtype": {
+          "enum": [
+            "statistics"
+          ]
+        },
+        "type": {
+          "enum": [
+            "stat_block_section"
+          ]
+        },
+        "wis": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "type",
+        "subtype",
+        "str",
+        "dex",
+        "con",
+        "int",
+        "wis",
+        "cha"
+      ],
+      "type": "object"
+    },
+    "string_with_modifiers": {
+      "additionalProperties": false,
+      "properties": {
+        "links": {
+          "additionalItems": false,
+          "items": {
+            "$ref": "#/definitions/link"
+          },
+          "type": "array"
+        },
+        "modifiers": {
+          "$ref": "#/definitions/modifiers"
+        },
+        "name": {
+          "type": "string"
+        },
+        "subtype": {
+          "enum": [
+            "special_attack",
+            "offensive_ability",
+            "defensive_ability",
+            "immunity",
+            "weakness",
+            "graft",
+            "communication_ability",
+            "other_ability"
+          ]
+        },
+        "type": {
+          "enum": [
+            "stat_block_section"
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "subtype",
+        "name"
+      ],
+      "type": "object"
+    },
+    "threshold": {
+      "additionalProperties": false,
+      "properties": {
+        "segments": {
+          "type": "integer"
+        },
+        "squares": {
+          "type": "integer"
+        },
+        "subtype": {
+          "enum": [
+            "threshold"
+          ]
+        },
+        "type": {
+          "enum": [
+            "stat_block_section"
+          ]
+        },
+        "value": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "type",
+        "subtype",
+        "value"
+      ],
+      "type": "object"
+    },
+    "thresholds": {
+      "additionalItems": false,
+      "items": {
+        "$ref": "#/definitions/threshold"
+      },
+      "type": "array"
+    },
+    "trait": {
+      "additionalProperties": false,
+      "properties": {
+        "alternate_link": {
+          "$ref": "#/definitions/alternate_link"
+        },
+        "classes": {
+          "additionalItems": false,
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "edition": {
+          "enum": [
+            "legacy",
+            "remastered"
+          ]
+        },
+        "entry-id": {
+          "format": "uuid",
+          "type": "string"
+        },
+        "game-id": {
+          "type": "string"
+        },
+        "game-obj": {
+          "enum": [
+            "Traits"
+          ]
+        },
+        "link": {
+          "$ref": "#/definitions/link"
+        },
+        "links": {
+          "additionalItems": false,
+          "items": {
+            "$ref": "#/definitions/link"
+          },
+          "type": "array"
+        },
+        "name": {
+          "type": "string"
+        },
+        "sections": {
+          "$ref": "#/definitions/sections"
+        },
+        "sources": {
+          "$ref": "#/definitions/sources"
+        },
+        "subtype": {
+          "enum": [
+            "trait"
+          ]
+        },
+        "text": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "trait",
+            "stat_block_section"
+          ]
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "type"
+      ],
+      "type": "object"
+    },
+    "traits": {
+      "additionalItems": false,
+      "items": {
+        "$ref": "#/definitions/trait"
+      },
+      "type": "array"
+    },
+    "universal_monster_ability": {
+      "additionalProperties": false,
+      "properties": {
+        "ability_type": {
+          "enum": [
+            "universal_monster_ability"
+          ]
+        },
+        "action_type": {
+          "$ref": "#/definitions/action_type"
+        },
+        "alternate_link": {
+          "$ref": "#/definitions/alternate_link"
+        },
+        "aonid": {
+          "type": "integer"
+        },
+        "critical_failure": {
+          "type": "string"
+        },
+        "critical_success": {
+          "type": "string"
+        },
+        "degree_effects": {
+          "additionalItems": false,
+          "items": {
+            "$ref": "#/definitions/degree_effect"
+          },
+          "type": "array"
+        },
+        "edition": {
+          "enum": [
+            "legacy",
+            "remastered"
+          ]
+        },
+        "effect": {
+          "type": "string"
+        },
+        "entry-id": {
+          "format": "uuid",
+          "type": "string"
+        },
+        "failure": {
+          "type": "string"
+        },
+        "game-id": {
+          "type": "string"
+        },
+        "game-obj": {
+          "enum": [
+            "MonsterAbilities"
+          ]
+        },
+        "links": {
+          "additionalItems": false,
+          "items": {
+            "$ref": "#/definitions/link"
+          },
+          "type": "array"
+        },
+        "name": {
+          "type": "string"
+        },
+        "requirement": {
+          "type": "string"
+        },
+        "sources": {
+          "$ref": "#/definitions/sources"
+        },
+        "success": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "traits": {
+          "$ref": "#/definitions/traits"
+        },
+        "trigger": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "ability"
+          ]
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "type",
+        "game-id",
+        "game-obj"
+      ],
+      "type": "object"
+    },
+    "change": {
+      "additionalProperties": false,
+      "properties": {
+        "abilities": {
+          "additionalItems": false,
+          "items": {
+            "$ref": "#/definitions/ability"
+          },
+          "type": "array"
+        },
+        "change_category": {
+          "enum": [
+            "abilities",
+            "attributes",
+            "combat_stats",
+            "damage",
+            "gear",
+            "hit_points",
+            "immunities",
+            "languages",
+            "level",
+            "resistances",
+            "senses",
+            "size",
+            "skills",
+            "speed",
+            "spells",
+            "strikes",
+            "traits",
+            "weaknesses",
+            "unknown"
+          ]
+        },
+        "effects": {
+          "additionalItems": false,
+          "items": {
+            "$ref": "#/definitions/effect"
+          },
+          "type": "array"
+        },
+        "links": {
+          "additionalItems": false,
+          "items": {
+            "$ref": "#/definitions/link"
+          },
+          "type": "array"
+        },
+        "subtype": {
+          "enum": [
+            "change"
+          ]
+        },
+        "text": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "stat_block_section"
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "subtype",
+        "text"
+      ],
+      "type": "object"
+    },
+    "creature_option": {
+      "additionalProperties": false,
+      "description": "An option the creature's page prints, as changes to its stat block (PFSRD2-Parser-4xjv; 521-architect monster-lab.md section 1).",
+      "properties": {
+        "changes": {
+          "additionalItems": false,
+          "items": {
+            "$ref": "#/definitions/change"
+          },
+          "type": "array"
+        },
+        "id": {
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "sidebars": {
+          "additionalItems": false,
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "subtype": {
+          "enum": [
+            "creature_option"
+          ]
+        },
+        "templates": {
+          "additionalItems": false,
+          "items": {
+            "$ref": "#/definitions/link"
+          },
+          "type": "array"
+        },
+        "text": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "stat_block_section"
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "subtype",
+        "id",
+        "name",
+        "text",
+        "changes"
+      ],
+      "type": "object"
+    },
+    "effect": {
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "item": {
+            "required": [
+              "level_value"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "item"
+        ]
+      },
+      "properties": {
+        "conditional": {
+          "type": "string"
+        },
+        "item": {
+          "not": {
+            "required": [
+              "level_value",
+              "value"
+            ],
+            "type": "object"
+          },
+          "properties": {
+            "level_value": {
+              "$ref": "#/definitions/level_value"
+            }
+          },
+          "type": [
+            "object",
+            "string"
+          ]
+        },
+        "minimum": {
+          "type": "integer"
+        },
+        "modifier": {
+          "type": "object"
+        },
+        "movement_type": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "names": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "operation": {
+          "enum": [
+            "adjustment",
+            "add_item",
+            "add_items",
+            "add_modifier",
+            "add_strike",
+            "no_op",
+            "replace",
+            "remove_all_except",
+            "remove_item",
+            "replace_highest_with",
+            "replace_one_die",
+            "select",
+            "set_moral_axis",
+            "set_reach",
+            "size_increment",
+            "set_tradition_skill",
+            "raise_to"
+          ]
+        },
+        "selection": {
+          "$ref": "#/definitions/selection"
+        },
+        "source": {
+          "type": "string"
+        },
+        "target": {
+          "type": "string"
+        },
+        "value": {},
+        "value_from": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "target",
+        "operation"
+      ],
+      "then": {
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "minimum"
+              ]
+            },
+            {
+              "required": [
+                "value"
+              ]
+            },
+            {
+              "required": [
+                "value_from"
+              ]
+            }
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "selection": {
+      "additionalProperties": false,
+      "description": "A select effect's choices. Each selection and each choice has an id (PFSRD2-Parser-4xjv).",
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "type": "string"
+        },
+        "max": {
+          "type": "integer"
+        },
+        "min": {
+          "type": "integer"
+        },
+        "options": {
+          "additionalItems": false,
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "effects": {
+                "additionalItems": false,
+                "items": {
+                  "$ref": "#/definitions/effect"
+                },
+                "type": "array"
+              },
+              "id": {
+                "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "templates": {
+                "additionalItems": false,
+                "description": "Templates print applies with this pick only (PFSRD2-Parser-pnrr; monster-lab.md section 1, 'A choice can have templates too').",
+                "items": {
+                  "$ref": "#/definitions/link"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "effects"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "type": {
+          "enum": [
+            "select"
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "id",
+        "min",
+        "max",
+        "options"
+      ],
+      "type": "object"
+    }
+  },
+  "oneOf": [
+    {
+      "required": [
+        "aonid"
+      ]
+    },
+    {
+      "required": [
+        "corpus"
+      ]
+    }
+  ],
+  "properties": {
+    "alternate_link": {
+      "$ref": "#/definitions/alternate_link"
+    },
+    "aonid": {
+      "description": "Archives of Nethys id. Exactly one of aonid and corpus is present.",
+      "type": "integer"
+    },
+    "corpus": {
+      "additionalProperties": false,
+      "description": "Citation for a creature converted from the book itself rather than from Archives of Nethys. Exactly one of aonid and corpus is present.",
+      "properties": {
+        "book": {
+          "description": "Paizo product code, e.g. PZO2102 or PZOPFS0101.",
+          "pattern": "^PZO[A-Z0-9]+(-[0-9]+)?$",
+          "type": "string"
+        },
+        "page": {
+          "description": "Printed page number of the stat block.",
+          "type": "integer"
+        },
+        "printing": {
+          "description": "The book's printing as recorded in the corpus printings.tsv, or \"unknown\".",
+          "type": "string"
+        }
+      },
+      "required": [
+        "book",
+        "page",
+        "printing"
+      ],
+      "type": "object"
+    },
+    "edition": {
+      "enum": [
+        "legacy",
+        "remastered"
+      ]
+    },
+    "entry-id": {
+      "format": "uuid",
+      "type": "string"
+    },
+    "game-id": {
+      "type": "string"
+    },
+    "game-obj": {
+      "enum": [
+        "Monsters",
+        "NPCs"
+      ]
+    },
+    "license": {
+      "$ref": "#/definitions/license"
+    },
+    "name": {
+      "type": "string"
+    },
+    "pfs": {
+      "$ref": "#/definitions/pfs"
+    },
+    "schema_version": {
+      "enum": [
+        1.4
+      ]
+    },
+    "sections": {
+      "$ref": "#/definitions/sections"
+    },
+    "sources": {
+      "$ref": "#/definitions/sources"
+    },
+    "stat_block": {
+      "$ref": "#/definitions/stat_block"
+    },
+    "type": {
+      "enum": [
+        "creature",
+        "npc"
+      ]
+    },
+    "options": {
+      "additionalItems": false,
+      "items": {
+        "$ref": "#/definitions/creature_option"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "name",
+    "type",
+    "game-obj",
+    "sources",
+    "sections",
+    "pfs",
+    "license",
+    "schema_version"
+  ],
+  "type": "object"
+}

@@ -1,0 +1,192 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "bytes": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "content_type": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "crawled_at": {
+      "type": "string"
+    },
+    "image": {
+      "type": "string"
+    },
+    "license": {
+      "additionalProperties": false,
+      "properties": {
+        "notes": {
+          "type": "string"
+        },
+        "policy": {
+          "type": "string"
+        },
+        "policy_url": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "policy",
+        "policy_url"
+      ],
+      "type": "object"
+    },
+    "name": {
+      "type": "string"
+    },
+    "provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "alt": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "asset_description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "asset_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "caption": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "dates_seen": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "image_role": {
+          "description": "Where the post shows the image",
+          "enum": [
+            "header",
+            "body"
+          ]
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "post_authors": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "post_date": {
+          "type": "string"
+        },
+        "post_slug": {
+          "type": "string"
+        },
+        "post_tags": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "post_title": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "post_url": {
+          "type": "string"
+        },
+        "post_year": {
+          "type": "integer"
+        },
+        "raw_src": {
+          "type": "string"
+        },
+        "referenced_entities": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "codename": {
+                "type": "string"
+              },
+              "kind": {
+                "type": "string"
+              },
+              "title": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "kind",
+              "codename"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "source": {
+          "description": "How the post was read: the CMS API (pass 1) or its public page",
+          "enum": [
+            "kontent_cms",
+            "public_page"
+          ]
+        }
+      },
+      "required": [
+        "post_slug",
+        "post_url",
+        "post_year",
+        "image_url"
+      ],
+      "type": "object"
+    },
+    "schema_version": {
+      "enum": [
+        "1.0"
+      ]
+    },
+    "sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "subject": {
+      "description": "Pass 2: what the image depicts + CUP eligibility",
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "type": {
+      "const": "blog_image"
+    }
+  },
+  "required": [
+    "type",
+    "name",
+    "image",
+    "sha256",
+    "bytes",
+    "provenance",
+    "license",
+    "crawled_at"
+  ],
+  "title": "blog_image",
+  "type": "object"
+}
